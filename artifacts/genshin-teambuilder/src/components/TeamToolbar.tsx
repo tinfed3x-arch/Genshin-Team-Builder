@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
+import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -97,6 +98,66 @@ export default function TeamToolbar({ team, onLoad }: TeamToolbarProps) {
   const handleClear = () => {
     onLoad(defaultTeam());
     toast({ title: "Team cleared" });
+  };
+
+  const handleExportFarmingList = () => {
+    const headers = [
+      "Slot",
+      "Character",
+      "Weapon",
+      "Weapon Refinement",
+      "Artifact Mode",
+      "Artifact Set 1",
+      "Artifact Set 2",
+      "Sands Main Stat",
+      "Goblet Main Stat",
+      "Circlet Main Stat",
+    ];
+    const rows = team.flatMap((slot, index) => {
+      const hasBuildData =
+        slot.characterName ||
+        slot.weaponName ||
+        slot.artifactSet1 ||
+        slot.artifactSet2 ||
+        slot.sandsMain ||
+        slot.gobletMain ||
+        slot.circletMain;
+      if (!hasBuildData) return [];
+      return [
+        [
+          String(index + 1),
+          slot.characterName ?? "",
+          slot.weaponName ?? "",
+          slot.weaponName ? `R${slot.weaponRefinement}` : "",
+          slot.artifactMode,
+          slot.artifactSet1 ?? "",
+          slot.artifactSet2 ?? "",
+          slot.sandsMain,
+          slot.gobletMain,
+          slot.circletMain,
+        ],
+      ];
+    });
+    const escapeCsv = (value: string) =>
+      /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+    const csv = [headers, ...rows]
+      .map((row) => row.map(escapeCsv).join(","))
+      .join("\r\n");
+    const blob = new Blob([`\uFEFF${csv}\r\n`], {
+      type: "text/csv;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "genshin-team-farming-list.csv";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+    toast({
+      title: "Farming list exported",
+      description: `${rows.length} team ${rows.length === 1 ? "slot" : "slots"} exported as CSV.`,
+    });
   };
 
   return (
@@ -198,6 +259,16 @@ export default function TeamToolbar({ team, onLoad }: TeamToolbarProps) {
 
       <Button variant="ghost" onClick={handleClear} data-testid="button-clear-team">
         Clear
+      </Button>
+
+      <Button
+        variant="outline"
+        onClick={handleExportFarmingList}
+        data-testid="button-export-farming-list"
+        title="Download weapons and artifact main stats for this team as CSV"
+      >
+        <Download className="mr-2 h-4 w-4" aria-hidden />
+        Export Farming CSV
       </Button>
 
       <Link href="/inventory">
