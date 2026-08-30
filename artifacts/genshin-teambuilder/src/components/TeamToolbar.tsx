@@ -102,11 +102,8 @@ export default function TeamToolbar({ team, onLoad }: TeamToolbarProps) {
 
   const handleExportFarmingList = () => {
     const headers = [
-      "Slot",
       "Character",
       "Weapon",
-      "Weapon Refinement",
-      "Artifact Mode",
       "Artifact Set 1",
       "Artifact Set 2",
       "Sands Main Stat",
@@ -125,11 +122,8 @@ export default function TeamToolbar({ team, onLoad }: TeamToolbarProps) {
       if (!hasBuildData) return [];
       return [
         [
-          String(index + 1),
           slot.characterName ?? "",
           slot.weaponName ?? "",
-          slot.weaponName ? `R${slot.weaponRefinement}` : "",
-          slot.artifactMode,
           slot.artifactSet1 ?? "",
           slot.artifactSet2 ?? "",
           slot.sandsMain,
