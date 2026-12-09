@@ -320,6 +320,73 @@ const pushBuff = (b) => {
   buffs.push(b);
 };
 
+// ---------------------------------------------------------------------------
+// Self infusion: which of a character's own Normal / Charged / Plunging
+// Attacks their kit can turn elemental (Yoimiya's skill, Arlecchino, Mavuika's
+// Flamestrider...). GO writes these either as `infusion: { overridableSelf |
+// nonOverridableSelf }` or per hit, as dmgNode(..., 'normal', { hit: { ele } }).
+// Constellation-gated ones are skipped so C0 defaults stay right.
+// ---------------------------------------------------------------------------
+
+const AUTO_MOVES = { normal: "normal", charged: "charged", plunging_collision: "plunging", plunging_impact: "plunging" };
+const DMG_FNS = new Set(["dmgNode", "customDmgNode", "plungingDmgNodes", "splitScaleDmgNode"]);
+const selfInfusion = {};
+
+const elementIn = (text, fallback) => {
+  const m = text.match(/(?:constant|equalStr|greaterEqStr|compareEq)?\(?[^)]*?'(pyro|hydro|electro|cryo|anemo|geo|dendro)'/);
+  return m ? m[1] : fallback;
+};
+
+const readSelfInfusion = (sf, decls) => {
+  const ownEl = decls.get("elementKey");
+  const charElement = ownEl && ts.isStringLiteral(ownEl) ? ownEl.text : null;
+  const out = {};
+  const mark = (type, el) => {
+    if (el && el !== "physical" && !out[type]) out[type] = el;
+  };
+  walk(sf, (n) => {
+    // infusion: { overridableSelf: x, nonOverridableSelf: y } outside teamBuff
+    if (ts.isPropertyAssignment(n) && propName(n) === "infusion" && ts.isObjectLiteralExpression(n.initializer)) {
+      let p = n.parent;
+      while (p && !(ts.isPropertyAssignment(p) && propName(p) === "teamBuff")) p = p.parent;
+      if (p) return;
+      for (const prop of n.initializer.properties) {
+        const key = propName(prop);
+        if (key !== "overridableSelf" && key !== "nonOverridableSelf") continue;
+        const node = ts.isPropertyAssignment(prop) ? prop.initializer : prop.name;
+        if (gateOf(node, decls)?.c) continue;
+        const el = elementIn(closureText(node, decls), charElement);
+        for (const t of ["normal", "charged", "plunging"]) mark(t, el);
+      }
+    }
+    // dmgNode('atk', mv, 'normal', { hit: { ele: ... } })
+    if (ts.isCallExpression(n) && DMG_FNS.has(calleeName(n))) {
+      const move = calleeName(n) === "plungingDmgNodes"
+        ? "plunging"
+        : n.arguments.map((a) => (ts.isStringLiteral(a) ? AUTO_MOVES[a.text] : null)).find(Boolean);
+      if (!move) return;
+      const extra = n.arguments
+        .slice(1)
+        .map((a) => (ts.isIdentifier(a) && decls.has(a.text) ? decls.get(a.text).getText() : a.getText()))
+        .join("\n");
+      const m = extra.match(/\bele:\s*([^\n}]+)/);
+      if (!m) return;
+      const eleExpr = m[1];
+      if (/^\s*constant\('physical'\)/.test(eleExpr)) return;
+      if (/input\.constellation/.test(eleExpr)) return;
+      // Skip hits that only exist behind a gate in the enclosing expression:
+      // Witch homework / locked passives, or a constellation.
+      let anc = n.parent;
+      for (let i = 0; anc && i < 4; i++, anc = anc.parent) {
+        if (ts.isCallExpression(anc) && anc.arguments.slice(0, 2).some((a) => /Homework|lockedPassive|input\.constellation/i.test(a.getText())))
+          return;
+      }
+      mark(move, elementIn(eleExpr, charElement));
+    }
+  });
+  return out;
+};
+
 const charDir = join(SHEETS, "Characters");
 const travelerName = (key) => {
   const m = key.match(/^Traveler(Anemo|Geo|Electro|Dendro|Hydro|Pyro|Cryo)F$/);
@@ -347,6 +414,8 @@ for (const key of readdirSync(charDir)) {
   const sf = parse(file);
   const decls = collectDecls(sf);
   const sections = readSections(sf, /TalentSheet/);
+  const infusion = readSelfInfusion(sf, decls);
+  if (Object.keys(infusion).length) selfInfusion[name] = infusion;
   for (const { stat, node } of readTeamBuff(sf, decls).flatMap((e) => splitSum(e.node, decls).map((node) => ({ ...e, node })))) {
     const gate = gateOf(node, decls);
     // The talent whose numbers the buff reads (dm.passive2.x, dm.burst.y) is
@@ -469,6 +538,7 @@ const out = {
   source: { repo: GO_REPO, commit: goCommit, commitDate: goCommitDate, license: "MIT" },
   buffs,
   witch: { hexerei, revelation },
+  selfInfusion,
 };
 writeFileSync(OUT_PATH, JSON.stringify(out, null, 1) + "\n");
 
@@ -477,6 +547,7 @@ for (const b of buffs) statCounts[b.stat] = (statCounts[b.stat] ?? 0) + 1;
 console.log(`GO ${goCommit.slice(0, 10)} (${goCommitDate})`);
 console.log(`Sheets: ${charSheets} characters, ${weaponSheets} weapons, ${artifactSheets} artifact sets`);
 console.log(`Party buffs: ${buffs.length} (${new Set(buffs.map((b) => b.source)).size} sources)`);
+console.log(`Self-infusing kits: ${Object.keys(selfInfusion).length}`);
 console.log(`Witch passives: ${Object.keys(hexerei).length} Hexerei, ${Object.keys(revelation).length} Revelation`);
 if (process.argv.includes("--stats"))
   console.log(Object.entries(statCounts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${v}`).join("  "));

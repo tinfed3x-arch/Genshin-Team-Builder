@@ -73,7 +73,14 @@ export type Hit = {
   attackType: AttackType;
   scalings: ScalingStat[];
   element: DamageElement;
+  /** Element comes from the character's own infusion (stance, skill state). */
+  infused?: boolean;
 };
+
+// Kits whose own Normal / Charged / Plunging Attacks can turn elemental,
+// extracted from Genshin Optimizer (C0, no Witch-passive gates).
+const SELF_INFUSION = (goData as { selfInfusion?: Record<string, Partial<Record<"normal" | "charged" | "plunging", DamageElement>>> })
+  .selfInfusion ?? {};
 
 const NON_DAMAGE_LABEL =
   /bonus|reduction|increase|decrease|\bres\b|absorption|heal|restor|regenerat|shield|interval|duration|cost|\bcd\b|stamina|energy|hp loss|hp consumption|limit|count|\bratio\b|spd|speed|crit|\brate\b|chance|threshold|maximum|inherited|bond of life|mitigation|life drain/i;
@@ -138,7 +145,14 @@ export const getHits = (character: string, elementOverride?: DamageElement | nul
         attackType === "burst" ||
         isCatalyst ||
         (isBow && attackType === "charged" && !/^aimed shot$/i.test(label.trim()));
-      const hitElement = elemental ? element : "physical";
+      let hitElement: DamageElement = elemental ? element : "physical";
+      let infused = false;
+      const infusion = SELF_INFUSION[character]?.[attackType as "normal" | "charged" | "plunging"];
+      // A bow's plain uncharged "Aimed Shot" stays physical.
+      if (hitElement === "physical" && infusion && !(isBow && /^aimed shot$/i.test(label.trim()))) {
+        hitElement = infusion;
+        infused = true;
+      }
       hits.push({
         id: `${talentKey}:${i}`,
         talentKey,
@@ -147,6 +161,7 @@ export const getHits = (character: string, elementOverride?: DamageElement | nul
         attackType,
         scalings,
         element: hitElement,
+        infused,
       });
     });
   }

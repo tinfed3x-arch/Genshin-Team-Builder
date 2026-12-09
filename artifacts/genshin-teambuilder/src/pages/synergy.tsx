@@ -353,6 +353,11 @@ export default function Synergy() {
                         {ELEMENT_LABEL[hit.element]}
                       </Badge>
                       <Badge variant="outline">{ATTACK_TYPE_LABEL[hit.attackType]}</Badge>
+                      {hit.infused && !elementOverride && (
+                        <Badge variant="secondary" title="Their kit infuses this attack (e.g. during their Skill or Burst). Set Element to Physical if you're not using it.">
+                          Kit infusion
+                        </Badge>
+                      )}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
                       Change "Counts as" or "Element" when a kit converts the hit, e.g. an infused

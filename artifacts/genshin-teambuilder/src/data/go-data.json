@@ -4316,5 +4316,154 @@
     "description": "When Yumemizuki Mizuki triggers a Swirl or Stellar Swirl reaction while in the Dreamdrifter state, the next instance of periodic AoE Anemo DMG she deals to nearby enemies during that same state will be increased by 1,000% of her Elemental Mastery. The aforementioned effect can trigger once every 2.5s.\nRadiance: Stellar Swirl: When Yumemizuki Mizuki deals to an opponent the above enhanced AoE Anemo DMG, she will also deal an additional instance of Anemo DMG at 1,000% of her Elemental Mastery. This DMG is considered Stellar Swirl reaction DMG.\n\nAdditionally, while Yumemizuki Mizuki is in the Dreamdrifter state, the Elemental Mastery of nearby party characters is also increased by 10% of her Elemental Mastery.\nYumemizuki Mizuki will also enter the Radiance: Stellar Swirl state for 8s when a nearby party member triggers a Stellar Swirl reaction."
    }
   }
+ },
+ "selfInfusion": {
+  "Alhaitham": {
+   "normal": "dendro",
+   "charged": "dendro",
+   "plunging": "dendro"
+  },
+  "Aloy": {
+   "normal": "cryo",
+   "charged": "cryo"
+  },
+  "Amber": {
+   "charged": "pyro"
+  },
+  "Arataki Itto": {
+   "normal": "geo",
+   "charged": "geo",
+   "plunging": "geo"
+  },
+  "Arlecchino": {
+   "normal": "pyro",
+   "charged": "pyro",
+   "plunging": "pyro"
+  },
+  "Chiori": {
+   "normal": "geo",
+   "charged": "geo",
+   "plunging": "geo"
+  },
+  "Clorinde": {
+   "normal": "electro"
+  },
+  "Collei": {
+   "charged": "dendro"
+  },
+  "Cyno": {
+   "normal": "electro",
+   "charged": "electro"
+  },
+  "Diluc": {
+   "normal": "pyro",
+   "charged": "pyro",
+   "plunging": "pyro"
+  },
+  "Diona": {
+   "charged": "cryo"
+  },
+  "Faruzan": {
+   "charged": "anemo"
+  },
+  "Fischl": {
+   "charged": "electro"
+  },
+  "Flins": {
+   "normal": "electro",
+   "charged": "electro",
+   "plunging": "electro"
+  },
+  "Gaming": {
+   "plunging": "pyro"
+  },
+  "Ganyu": {
+   "charged": "cryo"
+  },
+  "Gorou": {
+   "charged": "geo"
+  },
+  "Hu Tao": {
+   "normal": "pyro",
+   "charged": "pyro",
+   "plunging": "pyro"
+  },
+  "Iansan": {
+   "charged": "electro"
+  },
+  "Kaedehara Kazuha": {
+   "plunging": "anemo"
+  },
+  "Kamisato Ayaka": {
+   "normal": "cryo",
+   "charged": "cryo",
+   "plunging": "cryo"
+  },
+  "Kamisato Ayato": {
+   "normal": "hydro"
+  },
+  "Kaveh": {
+   "normal": "dendro",
+   "charged": "dendro",
+   "plunging": "dendro"
+  },
+  "Keqing": {
+   "normal": "electro",
+   "charged": "electro",
+   "plunging": "electro"
+  },
+  "Kujou Sara": {
+   "charged": "electro"
+  },
+  "Lyney": {
+   "charged": "pyro"
+  },
+  "Navia": {
+   "normal": "geo",
+   "charged": "geo",
+   "plunging": "geo"
+  },
+  "Noelle": {
+   "normal": "geo",
+   "charged": "geo",
+   "plunging": "geo"
+  },
+  "Tartaglia": {
+   "charged": "hydro",
+   "normal": "hydro"
+  },
+  "Tighnari": {
+   "charged": "dendro"
+  },
+  "Traveler (Cryo)": {
+   "normal": "cryo",
+   "charged": "cryo",
+   "plunging": "cryo"
+  },
+  "Venti": {
+   "charged": "anemo"
+  },
+  "Vesna": {
+   "normal": "anemo",
+   "charged": "anemo",
+   "plunging": "anemo"
+  },
+  "Xiao": {
+   "normal": "anemo",
+   "charged": "anemo",
+   "plunging": "anemo"
+  },
+  "Xilonen": {
+   "normal": "geo",
+   "charged": "geo",
+   "plunging": "geo"
+  },
+  "Yelan": {
+   "charged": "hydro"
+  },
+  "Yoimiya": {
+   "normal": "pyro",
+   "charged": "pyro"
+  }
  }
 }
