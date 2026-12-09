@@ -22,7 +22,10 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   and lists the teammates, weapons and artifact sets whose party buffs help
   it, grouped by category (scaling stat, elemental DMG%, talent DMG%,
   universal DMG%, CRIT, flat DMG, RES/DEF shred, reactions, energy, utility).
-  Filters for teammate constellations and your inventory.
+  Filters for teammate constellations and your inventory. Kits that infuse
+  their own attacks (Arlecchino, Yoimiya, Navia...) default to their element.
+- Inventory profiles: keep separate owned characters / weapons /
+  constellations / refinements per account and switch between them.
 - Installable as a PWA, works offline after first load.
 - Game data updates automatically: a precomputed snapshot ships with each
   build, and the app falls back to that snapshot when no API is reachable
@@ -76,6 +79,16 @@ This keeps a shallow, sparse GO checkout in
 `teamBuff` block plus the `lockedPassive` text, and prints warnings for
 characters genshin-db has that GO doesn't yet. Review the diff of
 `go-data.json` before committing.
+
+### Automatic weekly refresh
+
+`.github/workflows/refresh-data.yml` runs every Monday (and on demand from
+the Actions tab). It updates genshin-db within its version range, re-runs
+`sync:go -- --pull` and `sync:manekin`, typechecks and builds, and if any
+data changed opens a pull request from the `data-refresh` branch. Merging it
+deploys. Opening the PR requires Settings → Actions → General → "Allow
+GitHub Actions to create and approve pull requests"; without it the
+changes are still pushed to `data-refresh`.
 
 ## Deploying
 

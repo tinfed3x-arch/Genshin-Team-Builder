@@ -1,0 +1,99 @@
+name: Refresh game data
+
+# Weekly: update genshin-db (within its semver range), re-extract the
+# Genshin Optimizer buffs / Witch passives / self infusions, and re-fetch the
+# Manekin kit. If anything changed and the app still typechecks and builds,
+# open (or update) a pull request from the `data-refresh` branch for review.
+# Merging it deploys as usual.
+#
+# Opening the PR needs: Settings -> Actions -> General -> Workflow
+# permissions -> "Allow GitHub Actions to create and approve pull requests".
+# Without it the changes are still pushed to the `data-refresh` branch.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Update genshin-db
+        run: pnpm --filter @workspace/genshin-teambuilder update genshin-db
+
+      - name: Re-extract Genshin Optimizer data
+        run: pnpm --filter @workspace/genshin-teambuilder run sync:go -- --pull
+
+      - name: Re-fetch Manekin / Manekina kit
+        run: pnpm --filter @workspace/genshin-teambuilder run sync:manekin
+
+      - name: Typecheck and build (also regenerates genshin-data.json)
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+          NODE_ENV: production
+        run: |
+          pnpm --filter @workspace/genshin-teambuilder run typecheck
+          pnpm --filter @workspace/genshin-teambuilder run build:gh-pages
+
+      - name: Summarise changes
+        id: summary
+        run: |
+          manekin=artifacts/genshin-teambuilder/src/data/manekin-kit.json
+          # The Manekin file's fetchedAt changes every run: only count real edits.
+          other=$(git status --porcelain -- . ":(exclude)$manekin")
+          kit=$(git diff -U0 -- "$manekin" | grep -E '^[+-] ' | grep -v fetchedAt || true)
+          if [ -z "$other" ] && [ -z "$kit" ]; then
+            echo "No data changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git status --short
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            { echo "### Changed files"; git status --short | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Open pull request
+        if: steps.summary.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: data-refresh
+          delete-branch: true
+          commit-message: "Refresh game data (genshin-db, Genshin Optimizer, Manekin kit)"
+          title: "Refresh game data"
+          body: |
+            Automated weekly refresh from `.github/workflows/refresh-data.yml`:
+            genshin-db (within its version range), Genshin Optimizer party buffs /
+            Witch passives / self infusions, and the Manekin kit from Project Amber.
+            Typecheck and the GitHub Pages build passed. Review the JSON diffs,
+            then merge to deploy.
+          add-paths: |
+            artifacts/genshin-teambuilder/package.json
+            pnpm-lock.yaml
+            artifacts/genshin-teambuilder/src/data/*.json
