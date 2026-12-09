@@ -295,7 +295,9 @@ const scanKeys = (node, decls) => {
   for (const m of text.matchAll(/`\$\{(\w+)\}(_[A-Za-z_]+)`/g)) {
     let elements = null;
     const v = decls.get(m[1]);
-    if (v && ts.isStringLiteral(v)) elements = [v.text];
+    // Only an element name counts: an arrow parameter can shadow the sheet's
+    // own `const key = 'HakushinRing'` (objKeyValMap(nonElectroEle, (key) => ...)).
+    if (v && ts.isStringLiteral(v) && [...ELEMENTS, "physical"].includes(v.text)) elements = [v.text];
     if (!elements) elements = (ELEMENT_LISTS.find(([re]) => re.test(text)) ?? [null, ELEMENTS])[1];
     for (const e of elements) keys.add(`${e}${m[2]}`);
   }

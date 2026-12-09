@@ -743,6 +743,55 @@
   {
    "sourceType": "character",
    "source": "Citlali",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "anemo_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "cryo_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "dendro_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "electro_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "geo_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "hydro_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "pyro_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
    "talent": "constellation2",
    "constellation": 2,
    "stat": "eleMas"
@@ -4188,7 +4237,49 @@
    "source": "Hakushin Ring",
    "talent": "weapon",
    "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hakushin Ring",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hakushin Ring",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hakushin Ring",
+   "talent": "weapon",
+   "constellation": null,
    "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hakushin Ring",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hakushin Ring",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hakushin Ring",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_"
   },
   {
    "sourceType": "weapon",
@@ -4245,6 +4336,55 @@
    "talent": "weapon",
    "constellation": null,
    "stat": "lunarbloom_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_"
   },
   {
    "sourceType": "weapon",
