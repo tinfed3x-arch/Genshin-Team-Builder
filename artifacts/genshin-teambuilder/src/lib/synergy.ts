@@ -184,11 +184,21 @@ export type GoBuff = {
   requires?: BuffRequirement;
 };
 
-export type BuffRequirement = { elements?: string[]; hexerei?: boolean; moonsign?: boolean };
+export type BuffRequirement = { elements?: string[]; weapons?: string[]; hexerei?: boolean; moonsign?: boolean };
+
+// GO weapon keys for genshin-db's weaponType.
+const GO_WEAPON: Record<string, string> = {
+  WEAPON_SWORD_ONE_HAND: "sword",
+  WEAPON_CLAYMORE: "claymore",
+  WEAPON_POLE: "polearm",
+  WEAPON_BOW: "bow",
+  WEAPON_CATALYST: "catalyst",
+};
 
 export const requirementLabel = (r: BuffRequirement): string =>
   [
     r.elements?.map((e) => e.charAt(0).toUpperCase() + e.slice(1)).join(" / "),
+    r.weapons && `${r.weapons.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" / ")} users`,
     r.hexerei && "Hexerei",
     r.moonsign && "Moonsign",
   ]
@@ -487,6 +497,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
   const targetElement = (opts.manekinElement?.toLowerCase() as DamageElement | undefined) ?? elementOfCharacter(target);
   const receives = (r: BuffRequirement): boolean =>
     (!r.elements || (!!targetElement && r.elements.includes(targetElement))) &&
+    (!r.weapons || r.weapons.includes(GO_WEAPON[String(getEffectiveCharacterData(target)?.weaponType)] ?? "")) &&
     (!r.hexerei || HEXEREI_CHARACTERS.has(target)) &&
     (!r.moonsign || MOONSIGN_CHARACTERS.has(target));
   const targetIsTraveler = target.startsWith("Traveler (");

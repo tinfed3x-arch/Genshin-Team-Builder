@@ -625,9 +625,16 @@
   {
    "sourceType": "character",
    "source": "Bennett",
-   "talent": "burst",
-   "constellation": null,
-   "stat": "infusion"
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "infusion",
+   "requires": {
+    "weapons": [
+     "sword",
+     "claymore",
+     "polearm"
+    ]
+   }
   },
   {
    "sourceType": "character",
@@ -641,7 +648,14 @@
    "source": "Candace",
    "talent": "burst",
    "constellation": null,
-   "stat": "infusion"
+   "stat": "infusion",
+   "requires": {
+    "weapons": [
+     "sword",
+     "claymore",
+     "polearm"
+    ]
+   }
   },
   {
    "sourceType": "character",
@@ -717,7 +731,14 @@
    "source": "Chongyun",
    "talent": "skill",
    "constellation": null,
-   "stat": "infusion"
+   "stat": "infusion",
+   "requires": {
+    "weapons": [
+     "sword",
+     "claymore",
+     "polearm"
+    ]
+   }
   },
   {
    "sourceType": "character",
@@ -2950,7 +2971,14 @@
    "source": "Somnia",
    "talent": "burst",
    "constellation": null,
-   "stat": "infusion"
+   "stat": "infusion",
+   "requires": {
+    "weapons": [
+     "sword",
+     "claymore",
+     "polearm"
+    ]
+   }
   },
   {
    "sourceType": "character",

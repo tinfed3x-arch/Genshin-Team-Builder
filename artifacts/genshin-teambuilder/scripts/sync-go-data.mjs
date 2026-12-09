@@ -115,6 +115,7 @@ const numberOf = (node, decls) => {
 // Order gates from "available earliest" to latest: ascension, then
 // constellation, lowest first.
 const gateRank = (g) => (g.asc ? g.asc : g.c ? 10 + g.c : g.set ? 20 + g.set : 99);
+const strongest = (a, b) => (!a ? b : !b ? a : gateRank(a) >= gateRank(b) ? a : b);
 const weakest = (gates) =>
   gates.length && gates.every(Boolean) ? [...gates].sort((a, b) => gateRank(a) - gateRank(b))[0] : null;
 
@@ -163,7 +164,9 @@ const gateOf = (node, decls, seen = new Set(), depth = 0) => {
     return next(args[2]);
   }
   if (SPINE_FIRST.has(name)) return next(args[0]);
-  if (SPINE_VALUE.has(name)) return next(args[2]);
+  // The test can hold the gate too: equalStr(c6AndCorrectWep, 1, infusion)
+  // (Bennett C6). Both must pass, so the later-unlocking gate wins.
+  if (SPINE_VALUE.has(name)) return strongest(gateOf(args[0], decls, new Set(seen), depth + 1), next(args[2]));
   if (SPINE_ANY.has(name))
     return any(ts.isPropertyAccessExpression(node.expression) ? [...args, node.expression.expression] : args);
   if (name === "sum" || name === "max") return weakest(args.map((a) => gateOf(a, decls, new Set(seen), depth + 1)));
@@ -183,6 +186,7 @@ const mergeReq = (a, b) => {
   if (!b) return a;
   const out = { ...a, ...b };
   if (a.elements && b.elements) out.elements = a.elements.filter((e) => b.elements.includes(e));
+  if (a.weapons && b.weapons) out.weapons = a.weapons.filter((e) => b.weapons.includes(e));
   return out;
 };
 const sameReq = (reqs) => {
@@ -235,7 +239,7 @@ const restrictOf = (node, decls, seen = new Set(), depth = 0) => {
     return mergeReq(subjectReq, next(args[2]));
   }
   if (SPINE_FIRST.has(name)) return next(args[0]);
-  if (SPINE_VALUE.has(name)) return next(args[2]);
+  if (SPINE_VALUE.has(name)) return mergeReq(restrictOf(args[0], decls, new Set(seen), depth + 1), next(args[2]));
   if (name === "prod") return args.reduce((acc, a) => mergeReq(acc, restrictOf(a, decls, new Set(seen), depth + 1)), null);
   if (SPINE_ANY.has(name)) {
     // objKeyMap(keys, fn): the restriction sits in the function, not the keys.
@@ -246,6 +250,9 @@ const restrictOf = (node, decls, seen = new Set(), depth = 0) => {
     return null;
   }
   if (name === "sum" || name === "max") return all([...args]);
+  // lookup(target.weaponType, { sword: 1, claymore: 1, polearm: 1 }, 0)
+  if (name === "lookup" && args[0]?.getText() === "target.weaponType" && args[1] && ts.isObjectLiteralExpression(args[1]))
+    return { weapons: args[1].properties.map((p) => propName(p)).filter(Boolean) };
   if (name === "lookup" && args[1] && ts.isObjectLiteralExpression(args[1]))
     return all(args[1].properties.filter(ts.isPropertyAssignment).map((p) => p.initializer));
   return null;
@@ -394,7 +401,8 @@ const buffs = [];
 const seenBuff = new Map();
 const pushBuff = (b) => {
   if (b.requires?.selfOnly) return; // holder only: not a party buff
-  if (!b.requires || !Object.keys(b.requires).length || b.requires.elements?.length === 0) delete b.requires;
+  if (!b.requires || !Object.keys(b.requires).length || b.requires.elements?.length === 0 || b.requires.weapons?.length === 0)
+    delete b.requires;
   const id = [b.sourceType, b.source, b.talent, b.stat].join("|");
   const existing = seenBuff.get(id);
   if (existing) {
