@@ -401,8 +401,22 @@ const findSection = (node, decls, sections, order) => {
 
 const buffs = [];
 const seenBuff = new Map();
+// Receiver limits the game text states but GO's sheet doesn't encode (or
+// encodes in a way restrictOf can't read). Found by checking the in-game text
+// with a local model; each was confirmed against the text by hand.
+const REQUIRES_OVERRIDES = {
+  // A1: "Sword, Claymore, or Polearm-wielding characters within the field".
+  // GO checks the weapon only for the infusion, not the ATK SPD.
+  "Chongyun|passive1|atkSPD_": { weapons: ["sword", "claymore", "polearm"] },
+  // A4: the active character gains EM only if they're Moonsign. GO tests
+  // active.flags.isMoonsign, which is the receiver here.
+  "Linnea|passive2|eleMas": { moonsign: true },
+};
+
 const pushBuff = (b) => {
   if (b.requires?.selfOnly) return; // holder only: not a party buff
+  const override = REQUIRES_OVERRIDES[[b.source, b.talent, b.stat].join("|")];
+  if (override) b.requires = { ...b.requires, ...override };
   if (!b.requires || !Object.keys(b.requires).length || b.requires.elements?.length === 0 || b.requires.weapons?.length === 0)
     delete b.requires;
   const id = [b.sourceType, b.source, b.talent, b.stat].join("|");
