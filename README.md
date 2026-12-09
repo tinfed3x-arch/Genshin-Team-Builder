@@ -22,9 +22,9 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   and lists the teammates, weapons, artifact sets, Elemental Resonances and
   Moonsign bonus whose party buffs help it, grouped by category (scaling
   stat, elemental DMG%, talent DMG%, universal DMG%, CRIT, flat DMG, RES/DEF shred, reactions, energy, utility).
-  Buffs that only reach some teammates (an element, Hexerei or Moonsign
-  characters, per Genshin Optimizer) are hidden when the target does not
-  qualify.
+  Buffs that only reach some teammates (an element, weapon type, Hexerei
+  or Moonsign characters, per Genshin Optimizer) are hidden when the target
+  does not qualify.
   Group results by category or by teammate (one card per character with
   everything they give the hit, broadest first).
   Filters for teammate constellations and your inventory. Kits that infuse

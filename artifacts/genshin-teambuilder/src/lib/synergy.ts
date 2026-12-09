@@ -195,15 +195,6 @@ const GO_WEAPON: Record<string, string> = {
   WEAPON_CATALYST: "catalyst",
 };
 
-export const requirementLabel = (r: BuffRequirement): string =>
-  [
-    r.elements?.map((e) => e.charAt(0).toUpperCase() + e.slice(1)).join(" / "),
-    r.weapons && `${r.weapons.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" / ")} users`,
-    r.hexerei && "Hexerei",
-    r.moonsign && "Moonsign",
-  ]
-    .filter(Boolean)
-    .join(" + ") + " only";
 
 export const GO_SOURCE = goData.source;
 
@@ -459,11 +450,7 @@ export type SourceRef = {
   constellation: number | null;
 };
 
-export type Finding = SourceRef & {
-  labels: string[];
-  /** Set when part of this source only reaches some teammates (target qualifies). */
-  restrictions?: string[];
-};
+export type Finding = SourceRef & { labels: string[] };
 export type CategoryResult = { category: Category; findings: Finding[] };
 
 export type SynergyOptions = {
@@ -528,11 +515,8 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     if (!byKey) groups.set(c.category, (byKey = new Map()));
     const key = [b.sourceType, b.source, b.talent].join("|");
     const existing = byKey.get(key);
-    const restriction = b.requires ? `${c.label}: ${requirementLabel(b.requires)}` : null;
     if (existing) {
       if (!existing.labels.includes(c.label)) existing.labels.push(c.label);
-      if (restriction && !existing.restrictions?.includes(restriction))
-        existing.restrictions = [...(existing.restrictions ?? []), restriction];
     } else {
       byKey.set(key, {
         sourceType: b.sourceType,
@@ -540,7 +524,6 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
         talent: b.talent,
         constellation: b.constellation,
         labels: [c.label],
-        ...(restriction ? { restrictions: [restriction] } : {}),
       });
     }
   }
@@ -583,13 +566,12 @@ const collect = (items: { category: Category; finding: Finding }[]): SourceEntry
     if (!e.categories.includes(category)) e.categories.push(category);
     const part = e.byTalent.get(f.talent);
     if (!part) {
-      const copy = { ...f, labels: [...f.labels], restrictions: f.restrictions ? [...f.restrictions] : undefined };
+      const copy = { ...f, labels: [...f.labels] };
       e.byTalent.set(f.talent, copy);
       e.parts.push(copy);
       continue;
     }
     for (const l of f.labels) if (!part.labels.includes(l)) part.labels.push(l);
-    for (const r of f.restrictions ?? []) if (!part.restrictions?.includes(r)) part.restrictions = [...(part.restrictions ?? []), r];
   }
   return [...bySource.values()].map(({ byTalent: _, ...e }) => ({
     ...e,

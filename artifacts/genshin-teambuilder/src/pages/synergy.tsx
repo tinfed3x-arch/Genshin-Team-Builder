@@ -172,11 +172,6 @@ function SourceRow({
                     {l}
                   </Badge>
                 ))}
-                {part.restrictions?.map((r) => (
-                  <span key={r} className="w-full text-[11px] text-muted-foreground">
-                    {r} (this character qualifies)
-                  </span>
-                ))}
               </div>
             ))}
           </div>
