@@ -486,35 +486,40 @@
    "source": "Albedo",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "burst_dmg_"
+   "stat": "burst_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Albedo",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "charged_dmg_"
+   "stat": "charged_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Albedo",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "normal_dmg_"
+   "stat": "normal_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Albedo",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "plunging_dmg_"
+   "stat": "plunging_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Albedo",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "skill_dmg_"
+   "stat": "skill_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
@@ -3182,63 +3187,72 @@
    "source": "Sucrose",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "cryo_dmg_"
+   "stat": "cryo_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Sucrose",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "electro_dmg_"
+   "stat": "electro_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Sucrose",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "hydro_dmg_"
+   "stat": "hydro_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Sucrose",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "pyro_dmg_"
+   "stat": "pyro_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Sucrose",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "burst_dmg_"
+   "stat": "burst_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Sucrose",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "charged_dmg_"
+   "stat": "charged_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Sucrose",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "normal_dmg_"
+   "stat": "normal_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Sucrose",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "plunging_dmg_"
+   "stat": "plunging_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
    "source": "Sucrose",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "skill_dmg_"
+   "stat": "skill_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "character",
@@ -4203,7 +4217,8 @@
    "source": "Angelos' Heptades",
    "talent": "weapon",
    "constellation": null,
-   "stat": "all_dmg_"
+   "stat": "all_dmg_",
+   "hexereiBonus": true
   },
   {
    "sourceType": "weapon",

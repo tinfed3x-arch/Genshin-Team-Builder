@@ -182,6 +182,8 @@ export type GoBuff = {
   stat: string;
   /** Only these teammates receive it (from GO's target checks). */
   requires?: BuffRequirement;
+  /** Everyone gets it, but Hexerei characters get a bigger version. */
+  hexereiBonus?: boolean;
 };
 
 export type BuffRequirement = { elements?: string[]; weapons?: string[]; hexerei?: boolean; moonsign?: boolean };
@@ -481,6 +483,8 @@ const knownSource = (b: GoBuff): boolean => {
   return !!getArtifactData(b.source);
 };
 
+const HEXEREI_BONUS_LABEL = "Stronger for Hexerei";
+
 export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): CategoryResult[] => {
   const groups = new Map<Category, Map<string, Finding>>();
   const targetElement = (opts.manekinElement?.toLowerCase() as DamageElement | undefined) ?? elementOfCharacter(target);
@@ -516,18 +520,21 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     let byKey = groups.get(c.category);
     if (!byKey) groups.set(c.category, (byKey = new Map()));
     const key = [b.sourceType, b.source, b.talent].join("|");
-    const existing = byKey.get(key);
-    if (existing) {
-      if (!existing.labels.includes(c.label)) existing.labels.push(c.label);
+    let finding = byKey.get(key);
+    if (finding) {
+      if (!finding.labels.includes(c.label)) finding.labels.push(c.label);
     } else {
-      byKey.set(key, {
+      finding = {
         sourceType: b.sourceType,
         source: b.source,
         talent: b.talent,
         constellation: b.constellation,
         labels: [c.label],
-      });
+      };
+      byKey.set(key, finding);
     }
+    if (b.hexereiBonus && HEXEREI_CHARACTERS.has(target) && !finding.labels.includes(HEXEREI_BONUS_LABEL))
+      finding.labels.push(HEXEREI_BONUS_LABEL);
   }
   const typeOrder: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3 };
   return CATEGORY_ORDER.filter((c) => groups.has(c)).map((category) => ({

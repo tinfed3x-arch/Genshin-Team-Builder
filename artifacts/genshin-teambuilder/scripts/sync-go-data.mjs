@@ -417,7 +417,22 @@ const REQUIRES_OVERRIDES = {
   "Linnea|passive2|eleMas": { moonsign: true },
 };
 
+// A buff everyone gets, with a bigger Hexerei-only branch (Albedo's and
+// Sucrose's Witch passives: Solar vs Silver / Small vs Large Wind Spirit;
+// Sucrose C6). restrictOf drops a limit only some branches carry, so mark it.
+const reqOf = (node, decls) => {
+  const requires = restrictOf(node, decls);
+  const out = { requires };
+  if (!requires?.hexerei && /target\.flags\.isHexerei/.test(closureText(node, decls))) out.hexereiBonus = true;
+  return out;
+};
+// Same, where GO doesn't encode the Hexerei branch: Sucrose's Witch passive
+// (Large Wind Spirit: "nearby Hexerei party members" get the bigger bonus).
+const HEXEREI_BONUS_OVERRIDES = new Set(["Sucrose|lockedPassive"]);
+
 const pushBuff = (b) => {
+  if (HEXEREI_BONUS_OVERRIDES.has(`${b.source}|${b.talent}`)) b.hexereiBonus = true;
+  if (!b.hexereiBonus) delete b.hexereiBonus;
   if (b.requires?.selfOnly) return; // holder only: not a party buff
   const override = REQUIRES_OVERRIDES[[b.source, b.talent, b.stat].join("|")];
   if (override) b.requires = { ...b.requires, ...override };
@@ -427,7 +442,12 @@ const pushBuff = (b) => {
   const existing = seenBuff.get(id);
   if (existing) {
     // Same stat from two branches: keep the looser restriction.
-    if (existing.requires && JSON.stringify(existing.requires) !== JSON.stringify(b.requires)) delete existing.requires;
+    if (JSON.stringify(existing.requires) !== JSON.stringify(b.requires)) {
+      // One branch Hexerei-only, the other open to all (Angelos Heptades).
+      if (existing.requires?.hexerei || b.requires?.hexerei) existing.hexereiBonus = true;
+      delete existing.requires;
+    }
+    if (b.hexereiBonus) existing.hexereiBonus = true;
     return;
   }
   seenBuff.set(id, b);
@@ -547,7 +567,7 @@ for (const key of readdirSync(charDir)) {
     else if (gate?.asc) talent = gate.asc >= 4 ? "passive2" : "passive1";
     else talent = findSection(node, decls, sections, CHAR_SECTION_ORDER) ?? dmSection ?? "kit";
     if (!constellation && /^constellation(\d)$/.test(talent)) constellation = Number(talent.slice(-1));
-    pushBuff({ sourceType: "character", source: name, goKey: key, talent, constellation, stat, requires: restrictOf(node, decls) });
+    pushBuff({ sourceType: "character", source: name, goKey: key, talent, constellation, stat, ...reqOf(node, decls) });
   }
 }
 
@@ -568,7 +588,7 @@ for (const type of readdirSync(weaponDir)) {
     const sf = parse(file);
     const decls = collectDecls(sf);
     for (const { stat, node } of readTeamBuff(sf, decls))
-      pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, requires: restrictOf(node, decls) });
+      pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, ...reqOf(node, decls) });
   }
 }
 
@@ -589,7 +609,7 @@ for (const key of readdirSync(artifactDir)) {
   for (const { stat, node } of readTeamBuff(sf, decls)) {
     const gate = gateOf(node, decls);
     const pieces = gate?.set ?? (findSection(node, decls, sections, ["4", "2"]) === "2" ? 2 : 4);
-    pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat, requires: restrictOf(node, decls) });
+    pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat, ...reqOf(node, decls) });
   }
 }
 
