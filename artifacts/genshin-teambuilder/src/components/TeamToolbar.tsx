@@ -271,6 +271,12 @@ export default function TeamToolbar({ team, onLoad }: TeamToolbarProps) {
         </Button>
       </Link>
 
+      <Link href="/synergy">
+        <Button variant="outline" size="sm" data-testid="link-synergy">
+          Synergy Finder
+        </Button>
+      </Link>
+
       <Dialog open={shareOpen} onOpenChange={setShareOpen}>
         <DialogContent>
           <DialogHeader>

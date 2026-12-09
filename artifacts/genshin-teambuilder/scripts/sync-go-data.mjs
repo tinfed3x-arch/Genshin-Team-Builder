@@ -1,0 +1,484 @@
+// Extracts party-buff metadata and Witch passives from Genshin Optimizer
+// (https://github.com/frzyc/genshin-optimizer, MIT) into
+// src/data/go-data.json, which is committed so normal builds never need GO.
+//
+// Run:  pnpm --filter @workspace/genshin-teambuilder run sync:go [-- --pull]
+//
+// GO is checked out (sparse, shallow) into .cache/genshin-optimizer. Pass
+// --pull to fetch GO's latest master before extracting.
+//
+// What it reads:
+//   - libs/gi/sheets/src/{Characters,Weapons,Artifacts}: every `teamBuff`
+//     block. We statically parse the TSX with the TypeScript compiler and
+//     record WHICH stat each source buffs for the party and what gates it
+//     (constellation, ascension, set pieces). Values are not evaluated: they
+//     live in GO's formula engine, so the UI shows the source text instead.
+//   - libs/gi/dm-localization/assets/locales/en: names and the
+//     `lockedPassive` text used for Witch's Eve Rite / Witch's Revelation.
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync, writeFileSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const APP_DIR = resolve(__dirname, "..");
+const GO_DIR = join(APP_DIR, ".cache", "genshin-optimizer");
+const OUT_PATH = join(APP_DIR, "src", "data", "go-data.json");
+const GENSHIN_DATA = join(APP_DIR, "src", "data", "genshin-data.json");
+const GO_REPO = "https://github.com/frzyc/genshin-optimizer";
+const SPARSE = ["libs/gi/sheets/src", "libs/gi/dm-localization/assets/locales/en"];
+
+const git = (...args) =>
+  execFileSync("git", ["-C", GO_DIR, ...args], { encoding: "utf8" }).trim();
+
+if (!existsSync(join(GO_DIR, ".git"))) {
+  console.log(`Cloning ${GO_REPO} (sparse) into ${GO_DIR} ...`);
+  execFileSync(
+    "git",
+    ["clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", GO_REPO, GO_DIR],
+    { stdio: "inherit" },
+  );
+  git("sparse-checkout", "set", ...SPARSE);
+} else if (process.argv.includes("--pull")) {
+  console.log("Updating Genshin Optimizer checkout ...");
+  git("fetch", "-q", "--depth", "1", "origin", "HEAD");
+  git("reset", "-q", "--hard", "FETCH_HEAD");
+}
+const goCommit = git("rev-parse", "HEAD");
+const goCommitDate = git("log", "-1", "--format=%cI");
+
+const SHEETS = join(GO_DIR, "libs/gi/sheets/src");
+const LOCALE = join(GO_DIR, "libs/gi/dm-localization/assets/locales/en");
+const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
+
+const charNames = readJson(join(LOCALE, "charNames_gen.json"));
+// GO keys whose locale file has no name (typos in GO's keys).
+const NAME_ALIASES = { StaresealedEdict: "Starsealed Edict" };
+const weaponNames = { ...NAME_ALIASES, ...readJson(join(LOCALE, "weaponNames_gen.json")) };
+const artifactNames = readJson(join(LOCALE, "artifactNames_gen.json"));
+const genshinData = readJson(GENSHIN_DATA);
+
+const ELEMENTS = ["pyro", "hydro", "electro", "cryo", "anemo", "geo", "dendro"];
+const ELEMENT_LISTS = [
+  [/\babsorbableEle\b/, ["pyro", "hydro", "electro", "cryo"]],
+  [/\ballElementWithPhyKeys\b/, [...ELEMENTS, "physical"]],
+  [/\ballElementKeys\b/, ELEMENTS],
+];
+
+const warnings = [];
+
+// ---------------------------------------------------------------------------
+// TSX helpers
+// ---------------------------------------------------------------------------
+
+const parse = (file) =>
+  ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+
+const walk = (node, fn) => {
+  fn(node);
+  ts.forEachChild(node, (c) => walk(c, fn));
+};
+
+// name -> initializer for every `const x = ...` in the file (incl. nested
+// scopes, which is how the Traveler sheets are written) plus destructured
+// array bindings like `const [condPath, cond] = cond(...)`.
+const collectDecls = (sf) => {
+  const decls = new Map();
+  walk(sf, (n) => {
+    if (!ts.isVariableDeclaration(n) || !n.initializer) return;
+    if (ts.isIdentifier(n.name)) {
+      if (!decls.has(n.name.text)) decls.set(n.name.text, n.initializer);
+    } else if (ts.isArrayBindingPattern(n.name)) {
+      for (const el of n.name.elements)
+        if (ts.isBindingElement(el) && ts.isIdentifier(el.name) && !decls.has(el.name.text))
+          decls.set(el.name.text, n.initializer);
+    }
+  });
+  return decls;
+};
+
+const calleeName = (call) => {
+  const e = call.expression;
+  if (ts.isIdentifier(e)) return e.text;
+  if (ts.isPropertyAccessExpression(e)) return e.name.text;
+  return "";
+};
+
+const numberOf = (node, decls) => {
+  if (!node) return null;
+  if (ts.isNumericLiteral(node)) return Number(node.text);
+  if (ts.isIdentifier(node) && decls.has(node.text)) return numberOf(decls.get(node.text), decls);
+  return null;
+};
+
+// Order gates from "available earliest" to latest: ascension, then
+// constellation, lowest first.
+const gateRank = (g) => (g.asc ? g.asc : g.c ? 10 + g.c : g.set ? 20 + g.set : 99);
+const weakest = (gates) =>
+  gates.length && gates.every(Boolean) ? [...gates].sort((a, b) => gateRank(a) - gateRank(b))[0] : null;
+
+// Find what gates a buff node: { c: N } constellation, { asc: N } ascension,
+// { set: N } artifact pieces. Only follows the node's "spine" (the value a
+// conditional passes through, the factors of a product), so a C1 term that
+// merely raises a cap deep inside (e.g. Furina's max Fanfare) doesn't mark the
+// whole burst buff as C1. A sum/max/lookup is gated only if every branch is.
+const SPINE_FIRST = new Set(["infoMut", "percent", "constant", "frac"]);
+const SPINE_VALUE = new Set(["equal", "equalStr", "unequal", "unequalStr", "compareEq", "lessThan"]);
+const SPINE_ANY = new Set(["prod", "fromEntries", "map", "objMap", "objKeyMap", "objKeyValMap"]);
+const gateOf = (node, decls, seen = new Set(), depth = 0) => {
+  if (!node || depth > 25) return null;
+  const next = (n) => gateOf(n, decls, seen, depth + 1);
+  const any = (nodes) => {
+    for (const n of nodes) {
+      const g = next(n);
+      if (g) return g;
+    }
+    return null;
+  };
+  if (ts.isIdentifier(node)) {
+    if (seen.has(node.text) || !decls.has(node.text)) return null;
+    seen.add(node.text);
+    return next(decls.get(node.text));
+  }
+  if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)) return next(node.expression);
+  if (ts.isElementAccessExpression(node) || ts.isPropertyAccessExpression(node)) return next(node.expression);
+  if (ts.isArrowFunction(node)) return next(node.body);
+  if (ts.isBlock(node)) {
+    const ret = node.statements.find(ts.isReturnStatement);
+    return ret ? next(ret.expression) : null;
+  }
+  if (ts.isArrayLiteralExpression(node)) return any(node.elements);
+  if (ts.isObjectLiteralExpression(node))
+    return any(node.properties.map((p) => (ts.isSpreadAssignment(p) ? p.expression : p.initializer)).filter(Boolean));
+  if (!ts.isCallExpression(node)) return null;
+  const name = calleeName(node);
+  const args = node.arguments;
+  if ((name === "greaterEq" || name === "greaterEqStr") && args.length >= 3) {
+    const subject = args[0].getText();
+    const n = numberOf(args[1], decls) ?? 1;
+    if (/input\.constellation$/.test(subject)) return { c: n };
+    if (/input\.asc$/.test(subject)) return { asc: n };
+    if (/input\.artSet\./.test(subject)) return { set: n };
+    return next(args[2]);
+  }
+  if (SPINE_FIRST.has(name)) return next(args[0]);
+  if (SPINE_VALUE.has(name)) return next(args[2]);
+  if (SPINE_ANY.has(name))
+    return any(ts.isPropertyAccessExpression(node.expression) ? [...args, node.expression.expression] : args);
+  if (name === "sum" || name === "max") return weakest(args.map((a) => gateOf(a, decls, new Set(seen), depth + 1)));
+  if (name === "lookup" && args[1] && ts.isObjectLiteralExpression(args[1]))
+    return weakest(args[1].properties.filter(ts.isPropertyAssignment).map((p) => gateOf(p.initializer, decls, new Set(seen), depth + 1)));
+  return null;
+};
+
+// A buff written as sum(a, b) (e.g. Albedo: A4 EM + C2 EM) is really two
+// buffs with different sources; split it (following up to two aliases).
+const splitSum = (node, decls) => {
+  let n = node;
+  for (let i = 0; i < 3 && ts.isIdentifier(n) && decls.has(n.text); i++) n = decls.get(n.text);
+  if (ts.isCallExpression(n) && calleeName(n) === "sum" && n.arguments.length > 1) return [...n.arguments];
+  return [node];
+};
+
+// Every identifier reachable from a node through local declarations.
+const closureIdents = (node, decls, maxDepth = 4) => {
+  const out = new Set();
+  const visit = (n, d) => {
+    walk(n, (x) => {
+      if (!ts.isIdentifier(x) || out.has(x.text)) return;
+      out.add(x.text);
+      if (d < maxDepth && decls.has(x.text)) visit(decls.get(x.text), d + 1);
+    });
+  };
+  visit(node, 0);
+  return out;
+};
+
+const closureText = (node, decls) =>
+  [node.getText(), ...[...closureIdents(node, decls, 3)].filter((i) => decls.has(i)).map((i) => decls.get(i).getText())].join("\n");
+
+const STAT_KEY = /^(atk|hp|def|eleMas|[a-z][A-Za-z]*_[A-Za-z_]*)$/;
+
+// Stat keys mentioned in an expression we can't read structurally (spreads,
+// objMap(...), Object.fromEntries(...)): literal keys and `${ele}_x_` templates.
+const scanKeys = (node, decls) => {
+  const text = closureText(node, decls);
+  const keys = new Set();
+  for (const m of text.matchAll(/['"]([a-z][A-Za-z]*_[A-Za-z_]*)['"]\s*[,:\]]/g)) keys.add(m[1]);
+  for (const m of text.matchAll(/`\$\{(\w+)\}(_[A-Za-z_]+)`/g)) {
+    let elements = null;
+    const v = decls.get(m[1]);
+    if (v && ts.isStringLiteral(v)) elements = [v.text];
+    if (!elements) elements = (ELEMENT_LISTS.find(([re]) => re.test(text)) ?? [null, ELEMENTS])[1];
+    for (const e of elements) keys.add(`${e}${m[2]}`);
+  }
+  return [...keys];
+};
+
+const propName = (p, decls) => {
+  const n = p.name;
+  if (!n) return null;
+  if (ts.isIdentifier(n) || ts.isStringLiteral(n) || ts.isNumericLiteral(n)) return n.text;
+  if (ts.isComputedPropertyName(n)) {
+    const e = n.expression;
+    if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return e.text;
+  }
+  return null;
+};
+
+// teamBuff: { premod: {...}, total: {...}, infusion: { team }, ... }
+const SKIP_SECTIONS = new Set(["nonStacking", "tally"]);
+const readTeamBuff = (sf, decls) => {
+  const entries = []; // { stat, node }
+  walk(sf, (n) => {
+    if (!ts.isPropertyAssignment(n) || propName(n) !== "teamBuff") return;
+    if (!ts.isObjectLiteralExpression(n.initializer)) return; // `teamBuff: true` in UI
+    for (const section of n.initializer.properties) {
+      const sectionName = propName(section, decls);
+      if (SKIP_SECTIONS.has(sectionName)) continue;
+      if (sectionName === "infusion") {
+        const init = ts.isPropertyAssignment(section) ? section.initializer : null;
+        if (init) entries.push({ stat: "infusion", node: init });
+        continue;
+      }
+      const init = ts.isPropertyAssignment(section)
+        ? section.initializer
+        : ts.isShorthandPropertyAssignment(section)
+          ? section.name
+          : null;
+      if (!init) continue;
+      if (!ts.isObjectLiteralExpression(init)) {
+        for (const stat of scanKeys(init, decls)) entries.push({ stat, node: init });
+        continue;
+      }
+      for (const p of init.properties) {
+        if (ts.isSpreadAssignment(p)) {
+          for (const stat of scanKeys(p.expression, decls)) entries.push({ stat, node: p.expression });
+        } else if (ts.isShorthandPropertyAssignment(p)) {
+          entries.push({ stat: p.name.text, node: p.name });
+        } else if (ts.isPropertyAssignment(p)) {
+          const stat = propName(p, decls);
+          if (stat) entries.push({ stat, node: p.initializer });
+          else for (const s of scanKeys(p.initializer, decls)) entries.push({ stat: s, node: p.initializer });
+        }
+      }
+    }
+  });
+  return entries.filter((e) => STAT_KEY.test(e.stat) || e.stat === "infusion");
+};
+
+// The talent sheet object (`const sheet: TalentSheet = { skill: ..., ... }`)
+// mapped to the identifiers each section references.
+const readSections = (sf, typeRe) => {
+  const sections = new Map();
+  walk(sf, (n) => {
+    if (sections.size || !ts.isVariableDeclaration(n) || !n.type) return;
+    if (!typeRe.test(n.type.getText()) || !n.initializer || !ts.isObjectLiteralExpression(n.initializer)) return;
+    for (const p of n.initializer.properties) {
+      const name = propName(p);
+      if (!name || !ts.isPropertyAssignment(p)) continue;
+      const ids = new Set();
+      walk(p.initializer, (x) => ts.isIdentifier(x) && ids.add(x.text));
+      sections.set(name, ids);
+    }
+  });
+  return sections;
+};
+
+const CHAR_SECTION_ORDER = [
+  "skill", "burst", "passive1", "passive2", "passive3", "lockedPassive", "auto",
+  "constellation1", "constellation2", "constellation3", "constellation4", "constellation5", "constellation6",
+];
+
+// Which sheet section displays this buff? Only file-local node names count,
+// and names shown in 3+ sections (dm, ct, shared helpers) are ignored.
+const findSection = (node, decls, sections, order) => {
+  const freq = new Map();
+  for (const ids of sections.values()) for (const i of ids) freq.set(i, (freq.get(i) ?? 0) + 1);
+  const useful = (i) => decls.has(i) && (freq.get(i) ?? 0) < 3;
+  const direct = new Set();
+  walk(node, (x) => ts.isIdentifier(x) && direct.add(x.text));
+  for (const pool of [direct, closureIdents(node, decls, 3)])
+    for (const s of order) {
+      const ids = sections.get(s);
+      if (ids && [...pool].some((i) => useful(i) && ids.has(i))) return s;
+    }
+  return null;
+};
+
+// ---------------------------------------------------------------------------
+// Extract
+// ---------------------------------------------------------------------------
+
+const buffs = [];
+const seenBuff = new Set();
+const pushBuff = (b) => {
+  const id = [b.sourceType, b.source, b.talent, b.stat].join("|");
+  if (seenBuff.has(id)) return;
+  seenBuff.add(id);
+  buffs.push(b);
+};
+
+const charDir = join(SHEETS, "Characters");
+const travelerName = (key) => {
+  const m = key.match(/^Traveler(Anemo|Geo|Electro|Dendro|Hydro|Pyro|Cryo)F$/);
+  return m ? `Traveler (${m[1]})` : null;
+};
+let charSheets = 0;
+for (const key of readdirSync(charDir)) {
+  const dir = join(charDir, key);
+  if (!statSync(dir).isDirectory() || key === "Traveler") continue;
+  if (/^Traveler.*M$/.test(key)) continue; // F and M sheets are identical
+  let file = join(dir, "index.tsx");
+  let name = charNames[key];
+  if (key.startsWith("Traveler")) {
+    name = travelerName(key);
+    const elementFile = readdirSync(dir).find((f) => f !== "index.tsx" && f.endsWith(".tsx"));
+    if (!name || !elementFile) continue;
+    file = join(dir, elementFile);
+  }
+  if (!existsSync(file)) continue;
+  if (!name) {
+    warnings.push(`No display name for GO character ${key}`);
+    continue;
+  }
+  charSheets++;
+  const sf = parse(file);
+  const decls = collectDecls(sf);
+  const sections = readSections(sf, /TalentSheet/);
+  for (const { stat, node } of readTeamBuff(sf, decls).flatMap((e) => splitSum(e.node, decls).map((node) => ({ ...e, node })))) {
+    const gate = gateOf(node, decls);
+    // The talent whose numbers the buff reads (dm.passive2.x, dm.burst.y) is
+    // the strongest signal when it's unambiguous.
+    const dmSections = new Set(
+      [...closureText(node, decls).matchAll(/\bdm\.(skill|burst|passive[123]|lockedPassive|constellation[1-6])\b/g)].map((m) => m[1]),
+    );
+    const dmSection = dmSections.size === 1 ? [...dmSections][0] : null;
+    let talent;
+    let constellation = null;
+    if (gate?.c) {
+      talent = `constellation${gate.c}`;
+      constellation = gate.c;
+    } else if (dmSection && !dmSection.startsWith("constellation")) talent = dmSection;
+    else if (gate?.asc) talent = gate.asc >= 4 ? "passive2" : "passive1";
+    else talent = findSection(node, decls, sections, CHAR_SECTION_ORDER) ?? dmSection ?? "kit";
+    if (!constellation && /^constellation(\d)$/.test(talent)) constellation = Number(talent.slice(-1));
+    pushBuff({ sourceType: "character", source: name, goKey: key, talent, constellation, stat });
+  }
+}
+
+const weaponDir = join(SHEETS, "Weapons");
+let weaponSheets = 0;
+for (const type of readdirSync(weaponDir)) {
+  const typeDir = join(weaponDir, type);
+  if (!statSync(typeDir).isDirectory()) continue;
+  for (const key of readdirSync(typeDir)) {
+    const file = join(typeDir, key, "index.tsx");
+    if (!existsSync(file)) continue;
+    weaponSheets++;
+    const name = weaponNames[key];
+    if (!name) {
+      warnings.push(`No display name for GO weapon ${key}`);
+      continue;
+    }
+    const sf = parse(file);
+    const decls = collectDecls(sf);
+    for (const { stat } of readTeamBuff(sf, decls))
+      pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat });
+  }
+}
+
+const artifactDir = join(SHEETS, "Artifacts");
+let artifactSheets = 0;
+for (const key of readdirSync(artifactDir)) {
+  const file = join(artifactDir, key, "index.tsx");
+  if (!existsSync(file)) continue;
+  artifactSheets++;
+  const name = artifactNames[key];
+  if (!name) {
+    warnings.push(`No display name for GO artifact ${key}`);
+    continue;
+  }
+  const sf = parse(file);
+  const decls = collectDecls(sf);
+  const sections = readSections(sf, /SetEffectSheet/);
+  for (const { stat, node } of readTeamBuff(sf, decls)) {
+    const gate = gateOf(node, decls);
+    const pieces = gate?.set ?? (findSection(node, decls, sections, ["4", "2"]) === "2" ? 2 : 4);
+    pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat });
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Witch passives (GO `lockedPassive`)
+// ---------------------------------------------------------------------------
+
+const toPlainText = (desc) => {
+  const lines = [];
+  for (const v of Object.values(desc ?? {})) {
+    for (const s of Array.isArray(v) ? v : [v]) {
+      const line = String(s)
+        .replace(/<br\s*\/?>/g, "")
+        .replace(/<[^>]+>/g, "")
+        .trim();
+      lines.push(line);
+    }
+  }
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+};
+
+const hexerei = {};
+const revelation = {};
+for (const file of readdirSync(LOCALE)) {
+  const m = file.match(/^char_(.+)_gen\.json$/);
+  if (!m || m[1].startsWith("Traveler")) continue;
+  const locked = readJson(join(LOCALE, file)).lockedPassive;
+  if (!locked?.name) continue;
+  const name = charNames[m[1]];
+  if (!name) {
+    warnings.push(`No display name for GO character ${m[1]} (lockedPassive)`);
+    continue;
+  }
+  const description = toPlainText(locked.description);
+  if (locked.name.startsWith("Witch's Eve Rite")) {
+    hexerei[name] = { name: locked.name, description };
+  } else {
+    const title = locked.name.startsWith("Witch's") ? locked.name : `Witch's Revelation: ${locked.name}`;
+    revelation[name] = { name: title, description };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Cross-check against genshin-db and write
+// ---------------------------------------------------------------------------
+
+const known = new Set([...genshinData.characterNames, ...Object.keys(genshinData.weapons ?? {}), ...Object.keys(genshinData.artifacts ?? {})]);
+for (const t of ["Traveler (Anemo)", "Traveler (Geo)", "Traveler (Electro)", "Traveler (Dendro)", "Traveler (Hydro)", "Traveler (Pyro)", "Traveler (Cryo)"]) known.add(t);
+const unmatched = [...new Set(buffs.map((b) => b.source))].filter((s) => !known.has(s));
+for (const s of unmatched) warnings.push(`GO source "${s}" has no matching genshin-db entry (buffs still listed)`);
+
+const goCharNames = new Set(Object.values(charNames));
+const missingInGo = genshinData.characterNames.filter((n) => !goCharNames.has(n) && !/^(Aether|Lumine|Manekin|Manekina)$/.test(n));
+for (const n of missingInGo) warnings.push(`genshin-db character "${n}" is not in Genshin Optimizer yet`);
+
+buffs.sort((a, b) => a.sourceType.localeCompare(b.sourceType) || a.source.localeCompare(b.source) || a.talent.localeCompare(b.talent) || a.stat.localeCompare(b.stat));
+for (const b of buffs) delete b.goKey;
+
+const out = {
+  source: { repo: GO_REPO, commit: goCommit, commitDate: goCommitDate, license: "MIT" },
+  buffs,
+  witch: { hexerei, revelation },
+};
+writeFileSync(OUT_PATH, JSON.stringify(out, null, 1) + "\n");
+
+const statCounts = {};
+for (const b of buffs) statCounts[b.stat] = (statCounts[b.stat] ?? 0) + 1;
+console.log(`GO ${goCommit.slice(0, 10)} (${goCommitDate})`);
+console.log(`Sheets: ${charSheets} characters, ${weaponSheets} weapons, ${artifactSheets} artifact sets`);
+console.log(`Party buffs: ${buffs.length} (${new Set(buffs.map((b) => b.source)).size} sources)`);
+console.log(`Witch passives: ${Object.keys(hexerei).length} Hexerei, ${Object.keys(revelation).length} Revelation`);
+if (process.argv.includes("--stats"))
+  console.log(Object.entries(statCounts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${v}`).join("  "));
+for (const w of warnings) console.warn(`warn: ${w}`);
+console.log(`Wrote ${OUT_PATH}`);

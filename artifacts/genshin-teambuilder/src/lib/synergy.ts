@@ -1,0 +1,486 @@
+// Synergy finder: reads how a character's hits scale (from genshin-db talent
+// labels) and matches them against party buffs extracted from Genshin
+// Optimizer (src/data/go-data.json, produced by scripts/sync-go-data.mjs).
+import goData from "../data/go-data.json";
+import {
+  getArtifactData,
+  getConstellationData,
+  getEffectiveCharacterData,
+  getTalentData,
+  getWeaponData,
+  stripHtml,
+} from "./genshin";
+import { getHexereiData } from "./hexerei";
+import { getRevelationData } from "./revelation";
+
+// ---------------------------------------------------------------------------
+// Target side: what a hit scales on
+// ---------------------------------------------------------------------------
+
+export type ScalingStat = "atk" | "hp" | "def" | "eleMas";
+export type AttackType = "normal" | "charged" | "plunging" | "skill" | "burst";
+export type DamageElement =
+  | "pyro"
+  | "hydro"
+  | "electro"
+  | "cryo"
+  | "anemo"
+  | "geo"
+  | "dendro"
+  | "physical";
+
+export const DAMAGE_ELEMENTS: DamageElement[] = [
+  "pyro",
+  "hydro",
+  "electro",
+  "cryo",
+  "anemo",
+  "geo",
+  "dendro",
+  "physical",
+];
+export const ATTACK_TYPES: AttackType[] = ["normal", "charged", "plunging", "skill", "burst"];
+
+export const STAT_LABEL: Record<ScalingStat, string> = {
+  atk: "ATK",
+  hp: "Max HP",
+  def: "DEF",
+  eleMas: "Elemental Mastery",
+};
+export const ATTACK_TYPE_LABEL: Record<AttackType, string> = {
+  normal: "Normal Attack",
+  charged: "Charged Attack",
+  plunging: "Plunging Attack",
+  skill: "Elemental Skill",
+  burst: "Elemental Burst",
+};
+export const ELEMENT_LABEL: Record<DamageElement, string> = {
+  pyro: "Pyro",
+  hydro: "Hydro",
+  electro: "Electro",
+  cryo: "Cryo",
+  anemo: "Anemo",
+  geo: "Geo",
+  dendro: "Dendro",
+  physical: "Physical",
+};
+
+export type Hit = {
+  id: string;
+  talentKey: "combat1" | "combat2" | "combat3";
+  talentName: string;
+  label: string;
+  attackType: AttackType;
+  scalings: ScalingStat[];
+  element: DamageElement;
+};
+
+const NON_DAMAGE_LABEL =
+  /bonus|reduction|increase|decrease|\bres\b|absorption|heal|restor|regenerat|shield|interval|duration|cost|\bcd\b|stamina|energy|hp loss|hp consumption|limit|count|\bratio\b|spd|speed|crit|\brate\b|chance|threshold|maximum|inherited|bond of life|mitigation|life drain/i;
+
+const scalingsOf = (format: string): ScalingStat[] => {
+  if (!/P\}/.test(format)) return [];
+  const out = new Set<ScalingStat>();
+  if (/\bHP\b/.test(format)) out.add("hp");
+  if (/\bDEF\b/.test(format)) out.add("def");
+  if (/Elemental Mastery|\bEM\b/.test(format)) out.add("eleMas");
+  if (/\bATK\b/.test(format)) out.add("atk");
+  // Bare percentages ("1-Hit DMG|{param1:F1P}") are % of ATK.
+  if (!out.size) out.add("atk");
+  return [...out];
+};
+
+const elementOfCharacter = (name: string): DamageElement | null => {
+  const text = String(getEffectiveCharacterData(name)?.elementText ?? "").toLowerCase();
+  return (DAMAGE_ELEMENTS as string[]).includes(text) ? (text as DamageElement) : null;
+};
+
+export const getCharacterElement = elementOfCharacter;
+
+export const getHits = (character: string): Hit[] => {
+  const talents = getTalentData(character);
+  const data = getEffectiveCharacterData(character);
+  if (!talents || !data) return [];
+  const element = elementOfCharacter(character) ?? "physical";
+  const isCatalyst = data.weaponType === "WEAPON_CATALYST";
+  const isBow = data.weaponType === "WEAPON_BOW";
+  const hits: Hit[] = [];
+  for (const talentKey of ["combat1", "combat2", "combat3"] as const) {
+    const talent = talents[talentKey];
+    const labels: string[] = talent?.attributes?.labels ?? [];
+    // Normal Attack talents list normal hits, then charged, then plunge.
+    // Rows after the first charged row are charged too (Ganyu's "Frostflake
+    // Arrow DMG", Tighnari's "Clusterbloom Arrow DMG").
+    let inCharged = false;
+    labels.forEach((raw, i) => {
+      const [label, format = ""] = raw.split("|");
+      // Damage rows are "% of a stat" rows that aren't a buff/heal/shield/
+      // timer. Most say "DMG", but some don't (Neuvillette's "Charged
+      // Attack: Equitable Judgment").
+      if (talentKey === "combat1" && /charged|aimed/i.test(label)) inCharged = true;
+      if (NON_DAMAGE_LABEL.test(label)) return;
+      const scalings = scalingsOf(format);
+      if (!scalings.length) return;
+      let attackType: AttackType;
+      if (talentKey === "combat2") attackType = "skill";
+      else if (talentKey === "combat3") attackType = "burst";
+      else if (/plung/i.test(label)) attackType = "plunging";
+      else if (inCharged) attackType = "charged";
+      else attackType = "normal";
+      // Physical unless it's a skill/burst, a catalyst, or a bow's charged
+      // shot past the plain uncharged "Aimed Shot".
+      const elemental =
+        attackType === "skill" ||
+        attackType === "burst" ||
+        isCatalyst ||
+        (isBow && attackType === "charged" && !/^aimed shot$/i.test(label.trim()));
+      const hitElement = elemental ? element : "physical";
+      hits.push({
+        id: `${talentKey}:${i}`,
+        talentKey,
+        talentName: String(talent?.name ?? ""),
+        label,
+        attackType,
+        scalings,
+        element: hitElement,
+      });
+    });
+  }
+  return hits;
+};
+
+// ---------------------------------------------------------------------------
+// Buff side
+// ---------------------------------------------------------------------------
+
+export type SourceType = "character" | "weapon" | "artifact";
+export type GoBuff = {
+  sourceType: SourceType;
+  source: string;
+  talent: string;
+  constellation: number | null;
+  stat: string;
+};
+
+export const GO_SOURCE = goData.source;
+export const ALL_BUFFS: GoBuff[] = goData.buffs as GoBuff[];
+
+export type Category =
+  | "scaling"
+  | "element"
+  | "talent"
+  | "universal"
+  | "crit"
+  | "flat"
+  | "shred"
+  | "reaction"
+  | "energy"
+  | "utility";
+
+export const CATEGORY_INFO: Record<Category, { title: string; hint: string }> = {
+  scaling: { title: "Scaling stat", hint: "Raises the stat this hit scales on." },
+  element: { title: "Elemental / Physical DMG%", hint: "DMG Bonus for this hit's element." },
+  talent: { title: "Talent DMG%", hint: "DMG Bonus for this attack type." },
+  universal: { title: "Universal DMG%", hint: "Applies to every hit." },
+  crit: { title: "CRIT", hint: "CRIT Rate and CRIT DMG." },
+  flat: { title: "Flat & base DMG", hint: "Adds damage on top of the hit's own scaling, or raises its base." },
+  shred: { title: "RES / DEF shred", hint: "Lowers the enemy's RES or DEF." },
+  reaction: { title: "Reactions", hint: "Only matters if this hit's element is part of that reaction." },
+  energy: { title: "Energy", hint: "Energy Recharge helps you burst on rotation." },
+  utility: { title: "Utility", hint: "Infusion, ATK SPD, shields, healing and similar." },
+};
+export const CATEGORY_ORDER: Category[] = [
+  "scaling",
+  "element",
+  "talent",
+  "universal",
+  "crit",
+  "flat",
+  "shred",
+  "reaction",
+  "energy",
+  "utility",
+];
+
+// Which elements take part in each reaction family GO uses as a key prefix.
+const REACTIONS: Record<string, { label: string; elements: DamageElement[] }> = {
+  vaporize: { label: "Vaporize", elements: ["pyro", "hydro"] },
+  melt: { label: "Melt", elements: ["pyro", "cryo"] },
+  overloaded: { label: "Overloaded", elements: ["pyro", "electro"] },
+  superconduct: { label: "Superconduct", elements: ["cryo", "electro"] },
+  electrocharged: { label: "Electro-Charged", elements: ["electro", "hydro"] },
+  swirl: { label: "Swirl", elements: ["anemo"] },
+  shattered: { label: "Shatter", elements: ["physical", "geo"] },
+  crystallize: { label: "Crystallize", elements: ["geo"] },
+  burning: { label: "Burning", elements: ["pyro", "dendro"] },
+  bloom: { label: "Bloom", elements: ["dendro", "hydro"] },
+  hyperbloom: { label: "Hyperbloom", elements: ["dendro", "hydro", "electro"] },
+  burgeon: { label: "Burgeon", elements: ["dendro", "hydro", "pyro"] },
+  aggravate: { label: "Aggravate", elements: ["electro"] },
+  spread: { label: "Spread", elements: ["dendro"] },
+  lunarcharged: { label: "Lunar-Charged", elements: ["electro", "hydro"] },
+  lunarbloom: { label: "Lunar-Bloom", elements: ["dendro", "hydro"] },
+  lunarcrystallize: { label: "Lunar-Crystallize", elements: ["geo", "hydro"] },
+  stellarconduct: { label: "Stellar-Conduct", elements: ["cryo", "electro"] },
+  stellarswirl: { label: "Stellar Swirl", elements: ["anemo"] },
+};
+
+const REACTION_SUFFIX: Record<string, string> = {
+  dmg_: "DMG%",
+  baseDmg_: "base DMG",
+  critRate_: "CRIT Rate",
+  critDMG_: "CRIT DMG",
+  dmgInc: "flat DMG",
+  specialDmg_: "special DMG",
+  directDmgInc: "flat DMG",
+};
+
+const TYPE_LABEL: Record<string, string> = {
+  normal: "Normal Attack",
+  charged: "Charged Attack",
+  plunging: "Plunging Attack",
+  plunging_impact: "Plunge impact",
+  skill: "Skill",
+  burst: "Burst",
+};
+
+const UTILITY_LABEL: Record<string, string> = {
+  infusion: "Elemental infusion",
+  atkSPD_: "ATK SPD",
+  shield_: "Shield Strength",
+  incHeal_: "Incoming Healing",
+  heal_: "Healing Bonus",
+  dmgRed_: "DMG Reduction",
+  staminaDec_: "Stamina cost",
+  staminaSprintDec_: "Sprint stamina cost",
+  moveSPD_: "Move SPD",
+  cdRed_: "CD Reduction",
+};
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export type Classified = { category: Category; label: string; relevant: boolean };
+
+/** Classify a GO stat key and decide whether it helps this hit. */
+export const classify = (stat: string, hit: Hit): Classified => {
+  const el = hit.element;
+  const type = hit.attackType;
+  let m: RegExpMatchArray | null;
+
+  if (/^(atk|hp|def)_?$/.test(stat)) {
+    const base = stat.replace(/_$/, "") as ScalingStat;
+    const pct = stat.endsWith("_");
+    return {
+      category: "scaling",
+      label: `${STAT_LABEL[base] === "Max HP" ? "HP" : STAT_LABEL[base]}${pct ? "%" : " (flat)"}`,
+      relevant: hit.scalings.includes(base),
+    };
+  }
+  if (stat === "eleMas") {
+    if (hit.scalings.includes("eleMas"))
+      return { category: "scaling", label: "Elemental Mastery", relevant: true };
+    return { category: "reaction", label: "Elemental Mastery", relevant: el !== "physical" };
+  }
+  if (stat === "enerRech_") return { category: "energy", label: "Energy Recharge", relevant: true };
+  if (stat === "critRate_" || stat === "critDMG_")
+    return { category: "crit", label: stat === "critRate_" ? "CRIT Rate" : "CRIT DMG", relevant: true };
+  if (stat === "all_dmg_") return { category: "universal", label: "DMG%", relevant: true };
+  if (stat === "all_dmgInc") return { category: "flat", label: "Flat DMG (all)", relevant: true };
+  if (stat === "enemyDefRed_") return { category: "shred", label: "DEF reduction", relevant: true };
+  if (stat === "enemyDefIgn_") return { category: "shred", label: "DEF ignore", relevant: true };
+  if (stat === "normalEle_dmg_")
+    return { category: "talent", label: "Elemental Normal Attack DMG%", relevant: type === "normal" && el !== "physical" };
+
+  // Reaction families first: "lunarcharged_dmg_" must not read as element+suffix.
+  if ((m = stat.match(/^([a-z]+?)(?:_([a-z]+))?_(dmg_|baseDmg_|critRate_|critDMG_|dmgInc|specialDmg_|directDmgInc)$/))) {
+    const [, prefix, sub, suffix] = m;
+    const reaction = REACTIONS[prefix];
+    if (reaction) {
+      const subEl = sub as DamageElement | undefined;
+      const relevant = reaction.elements.includes(el) && (!subEl || subEl === el);
+      return {
+        category: "reaction",
+        label: `${reaction.label}${subEl ? ` (${cap(subEl)})` : ""} ${REACTION_SUFFIX[suffix] ?? suffix}`,
+        relevant,
+      };
+    }
+  }
+
+  if ((m = stat.match(/^([a-z]+)_dmg_$/))) {
+    const k = m[1];
+    if ((DAMAGE_ELEMENTS as string[]).includes(k))
+      return { category: "element", label: `${cap(k)} DMG%`, relevant: k === el };
+  }
+  if ((m = stat.match(/^([a-z_]+?)_dmg_$/)) && TYPE_LABEL[m[1]]) {
+    const k = m[1] === "plunging_impact" ? "plunging" : m[1];
+    return { category: "talent", label: `${TYPE_LABEL[m[1]]} DMG%`, relevant: k === type };
+  }
+  if ((m = stat.match(/^([a-z_]+?)_dmgInc$/))) {
+    const k = m[1];
+    if ((DAMAGE_ELEMENTS as string[]).includes(k))
+      return { category: "flat", label: `${cap(k)} flat DMG`, relevant: k === el };
+    if (TYPE_LABEL[k])
+      return { category: "flat", label: `${TYPE_LABEL[k]} flat DMG`, relevant: (k === "plunging_impact" ? "plunging" : k) === type };
+  }
+  if ((m = stat.match(/^([a-z]+)_(baseDmg_|specialDmg_)$/)) && (DAMAGE_ELEMENTS as string[]).includes(m[1]))
+    return {
+      category: "flat",
+      label: `${cap(m[1])} ${m[2] === "baseDmg_" ? "base DMG" : "special DMG"}`,
+      relevant: m[1] === el,
+    };
+  if ((m = stat.match(/^([a-z_]+?)_(critRate_|critDMG_)$/))) {
+    const k = m[1];
+    const label = m[2] === "critRate_" ? "CRIT Rate" : "CRIT DMG";
+    if ((DAMAGE_ELEMENTS as string[]).includes(k))
+      return { category: "crit", label: `${cap(k)} ${label}`, relevant: k === el };
+    if (TYPE_LABEL[k]) return { category: "crit", label: `${TYPE_LABEL[k]} ${label}`, relevant: k === type };
+  }
+  if ((m = stat.match(/^([a-z]+)_enemyRes_$/)))
+    return { category: "shred", label: `${cap(m[1])} RES shred`, relevant: m[1] === el };
+
+  if (stat === "infusion")
+    return { category: "utility", label: UTILITY_LABEL.infusion, relevant: el === "physical" && (type === "normal" || type === "charged" || type === "plunging") };
+  if ((m = stat.match(/^([a-z]+)_res_$/)))
+    return { category: "utility", label: `${cap(m[1])} RES (party)`, relevant: false };
+  return { category: "utility", label: UTILITY_LABEL[stat] ?? stat, relevant: true };
+};
+
+// ---------------------------------------------------------------------------
+// Results
+// ---------------------------------------------------------------------------
+
+export type SourceRef = {
+  sourceType: SourceType;
+  source: string;
+  talent: string;
+  constellation: number | null;
+};
+
+export type Finding = SourceRef & { labels: string[] };
+export type CategoryResult = { category: Category; findings: Finding[] };
+
+export type SynergyOptions = {
+  includeWeapons: boolean;
+  includeArtifacts: boolean;
+  /** Highest constellation to include for other characters (0-6). */
+  maxConstellation: number;
+  /** If set, only these characters / weapons count (inventory filter). */
+  ownedCharacters?: ReadonlySet<string> | null;
+  ownedWeapons?: ReadonlySet<string> | null;
+  /** Constellation per owned character; overrides maxConstellation. */
+  constellationOf?: (name: string) => number | null;
+  showUtility: boolean;
+};
+
+const knownSource = (b: GoBuff): boolean => {
+  if (b.sourceType === "character") return !!getEffectiveCharacterData(b.source);
+  if (b.sourceType === "weapon") return !!getWeaponData(b.source);
+  return !!getArtifactData(b.source);
+};
+
+export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): CategoryResult[] => {
+  const groups = new Map<Category, Map<string, Finding>>();
+  const targetIsTraveler = target.startsWith("Traveler (");
+  for (const b of ALL_BUFFS) {
+    if (b.sourceType === "character") {
+      if (b.source === target) continue;
+      if (targetIsTraveler && b.source.startsWith("Traveler (")) continue; // one Traveler per party
+      if (opts.ownedCharacters && !opts.ownedCharacters.has(b.source)) continue;
+      const cons = opts.ownedCharacters ? (opts.constellationOf?.(b.source) ?? 0) : opts.maxConstellation;
+      if ((b.constellation ?? 0) > cons) continue;
+    }
+    if (b.sourceType === "weapon") {
+      if (!opts.includeWeapons) continue;
+      if (opts.ownedWeapons && !opts.ownedWeapons.has(b.source)) continue;
+    }
+    if (b.sourceType === "artifact" && !opts.includeArtifacts) continue;
+    if (!knownSource(b)) continue;
+
+    const c = classify(b.stat, hit);
+    if (!c.relevant) continue;
+    if (c.category === "utility" && !opts.showUtility) continue;
+    let byKey = groups.get(c.category);
+    if (!byKey) groups.set(c.category, (byKey = new Map()));
+    const key = [b.sourceType, b.source, b.talent].join("|");
+    const existing = byKey.get(key);
+    if (existing) {
+      if (!existing.labels.includes(c.label)) existing.labels.push(c.label);
+    } else {
+      byKey.set(key, {
+        sourceType: b.sourceType,
+        source: b.source,
+        talent: b.talent,
+        constellation: b.constellation,
+        labels: [c.label],
+      });
+    }
+  }
+  const typeOrder: Record<SourceType, number> = { character: 0, weapon: 1, artifact: 2 };
+  return CATEGORY_ORDER.filter((c) => groups.has(c)).map((category) => ({
+    category,
+    findings: [...groups.get(category)!.values()].sort(
+      (a, b) =>
+        typeOrder[a.sourceType] - typeOrder[b.sourceType] ||
+        (a.constellation ?? 0) - (b.constellation ?? 0) ||
+        a.source.localeCompare(b.source),
+    ),
+  }));
+};
+
+// ---------------------------------------------------------------------------
+// Source text (from genshin-db, or the Witch passive data)
+// ---------------------------------------------------------------------------
+
+const GO_TALENT_TO_DB: Record<string, string> = {
+  auto: "combat1",
+  skill: "combat2",
+  burst: "combat3",
+  passive1: "passive1",
+  passive2: "passive2",
+  passive3: "passive3",
+};
+
+export const talentTag = (ref: SourceRef): string => {
+  if (ref.sourceType === "weapon") return "Weapon";
+  if (ref.sourceType === "artifact") return ref.talent === "set2" ? "2-piece" : "4-piece";
+  const t = ref.talent;
+  if (t.startsWith("constellation")) return `C${t.slice(-1)}`;
+  return (
+    {
+      auto: "Normal Attack",
+      skill: "Skill",
+      burst: "Burst",
+      passive1: "A1 passive",
+      passive2: "A4 passive",
+      passive3: "Utility passive",
+      lockedPassive: "Witch passive",
+      kit: "Kit",
+    } as Record<string, string>
+  )[t] ?? t;
+};
+
+export const sourceText = (ref: SourceRef): { title: string; text: string } | null => {
+  if (ref.sourceType === "weapon") {
+    const w = getWeaponData(ref.source);
+    if (!w) return null;
+    return { title: String(w.effectName ?? ref.source), text: stripHtml(String(w.r1?.description ?? w.description ?? "")) };
+  }
+  if (ref.sourceType === "artifact") {
+    const a = getArtifactData(ref.source);
+    if (!a) return null;
+    const text = ref.talent === "set2" ? a.effect2Pc : a.effect4Pc;
+    return text ? { title: ref.talent === "set2" ? "2-piece" : "4-piece", text: stripHtml(String(text)) } : null;
+  }
+  const t = ref.talent;
+  if (t.startsWith("constellation")) {
+    const c = getConstellationData(ref.source)?.[`c${t.slice(-1)}`];
+    return c ? { title: String(c.name), text: stripHtml(String(c.description ?? "")) } : null;
+  }
+  if (t === "lockedPassive") {
+    const w = getHexereiData(ref.source) ?? getRevelationData(ref.source);
+    return w ? { title: w.name, text: w.description } : null;
+  }
+  const dbKey = GO_TALENT_TO_DB[t];
+  const talent = dbKey ? getTalentData(ref.source)?.[dbKey] : null;
+  return talent ? { title: String(talent.name), text: stripHtml(String(talent.description ?? "")) } : null;
+};

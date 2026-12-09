@@ -9,6 +9,7 @@
     "prebuild": "node scripts/precompute-data.mjs",
     "build": "vite build --config vite.config.ts",
     "build:gh-pages": "node scripts/precompute-data.mjs && vite build --config vite.config.ts && node scripts/finalize-static.mjs",
+    "sync:go": "node scripts/sync-go-data.mjs",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

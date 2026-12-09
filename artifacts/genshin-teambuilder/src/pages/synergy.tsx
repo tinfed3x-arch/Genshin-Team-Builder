@@ -1,0 +1,452 @@
+import * as React from "react";
+import { Link } from "wouter";
+import { ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { RichPickerDialog } from "@/components/RichPickerDialog";
+import { cn } from "@/lib/utils";
+import {
+  ELEMENT_COLORS,
+  getArtifactIcon,
+  getCharacterIcon,
+  getCharacterNames,
+  getWeaponIcon,
+} from "@/lib/genshin";
+import { getCharacterConstellation, useInventory } from "@/lib/inventory";
+import {
+  ATTACK_TYPES,
+  ATTACK_TYPE_LABEL,
+  CATEGORY_INFO,
+  DAMAGE_ELEMENTS,
+  ELEMENT_LABEL,
+  GO_SOURCE,
+  STAT_LABEL,
+  type AttackType,
+  type DamageElement,
+  type Finding,
+  type Hit,
+  findSynergies,
+  getHits,
+  sourceText,
+  talentTag,
+} from "@/lib/synergy";
+
+const mondstadtBackground = `${import.meta.env.BASE_URL}images/mondstadt-aerial.jpg`;
+const STORAGE_KEY = "genshin-teambuilder.synergy.v1";
+
+type Saved = {
+  target: string | null;
+  hitId: string | null;
+  includeWeapons: boolean;
+  includeArtifacts: boolean;
+  showUtility: boolean;
+  maxConstellation: number;
+  ownedOnly: boolean;
+};
+
+const DEFAULTS: Saved = {
+  target: null,
+  hitId: null,
+  includeWeapons: true,
+  includeArtifacts: true,
+  showUtility: false,
+  maxConstellation: 0,
+  ownedOnly: false,
+};
+
+const loadSaved = (): Saved => {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : DEFAULTS;
+  } catch {
+    return DEFAULTS;
+  }
+};
+
+const elementColor = (el: DamageElement): string =>
+  el === "physical" ? "#B8B8B8" : ELEMENT_COLORS[ELEMENT_LABEL[el]] ?? "#B8B8B8";
+
+const hitLabel = (h: Hit) =>
+  `${h.talentName} · ${h.label} (${h.scalings.map((s) => STAT_LABEL[s]).join(" + ")})`;
+
+function SourceIcon({ f }: { f: Finding }) {
+  const src =
+    f.sourceType === "character"
+      ? getCharacterIcon(f.source)
+      : f.sourceType === "weapon"
+        ? getWeaponIcon(f.source)
+        : getArtifactIcon(f.source);
+  return src ? (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      className="h-9 w-9 shrink-0 rounded-md bg-muted/40 object-contain"
+    />
+  ) : (
+    <div className="h-9 w-9 shrink-0 rounded-md bg-muted/40" aria-hidden />
+  );
+}
+
+function FindingRow({ f }: { f: Finding }) {
+  const [open, setOpen] = React.useState(false);
+  const text = open ? sourceText(f) : null;
+  return (
+    <li className="rounded-md border border-border/50 bg-background/40">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center gap-3 p-2 text-left"
+        aria-expanded={open}
+        data-testid={`finding-${f.source}-${f.talent}`}
+      >
+        <SourceIcon f={f} />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="truncate font-medium">{f.source}</span>
+            <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+              {talentTag(f)}
+            </Badge>
+          </div>
+          <div className="mt-1 flex flex-wrap gap-1">
+            {f.labels.map((l) => (
+              <Badge key={l} variant="secondary" className="text-[11px] px-1.5 py-0 font-normal">
+                {l}
+              </Badge>
+            ))}
+          </div>
+        </div>
+        <ChevronDown
+          className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")}
+          aria-hidden
+        />
+      </button>
+      {open && (
+        <div className="border-t border-border/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground whitespace-pre-line">
+          {text ? (
+            <>
+              <div className="mb-1 font-medium text-foreground">{text.title}</div>
+              {text.text}
+            </>
+          ) : (
+            "No description available."
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+export default function Synergy() {
+  const [saved, setSaved] = React.useState<Saved>(loadSaved);
+  const update = (patch: Partial<Saved>) => setSaved((s) => ({ ...s, ...patch }));
+  React.useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch {
+      // storage unavailable: settings just won't persist
+    }
+  }, [saved]);
+
+  const { ownedChars, ownedWeapons } = useInventory();
+  const hasInventory = ownedChars.size > 0;
+  const ownedOnly = saved.ownedOnly && hasInventory;
+
+  const characterOptions = React.useMemo(() => getCharacterNames(), []);
+  const hits = React.useMemo(() => (saved.target ? getHits(saved.target) : []), [saved.target]);
+  const baseHit = hits.find((h) => h.id === saved.hitId) ?? hits[0] ?? null;
+
+  // Per-hit overrides for edge cases (infusions, kits that relabel attacks).
+  const [elementOverride, setElementOverride] = React.useState<DamageElement | null>(null);
+  const [typeOverride, setTypeOverride] = React.useState<AttackType | null>(null);
+  React.useEffect(() => {
+    setElementOverride(null);
+    setTypeOverride(null);
+  }, [saved.target, baseHit?.id]);
+
+  const hit: Hit | null = baseHit
+    ? {
+        ...baseHit,
+        element: elementOverride ?? baseHit.element,
+        attackType: typeOverride ?? baseHit.attackType,
+      }
+    : null;
+
+  const results = React.useMemo(
+    () =>
+      saved.target && hit
+        ? findSynergies(saved.target, hit, {
+            includeWeapons: saved.includeWeapons,
+            includeArtifacts: saved.includeArtifacts,
+            showUtility: saved.showUtility,
+            maxConstellation: saved.maxConstellation,
+            ownedCharacters: ownedOnly ? ownedChars : null,
+            ownedWeapons: ownedOnly && ownedWeapons.size > 0 ? ownedWeapons : null,
+            constellationOf: getCharacterConstellation,
+          })
+        : [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [saved, hit?.id, hit?.element, hit?.attackType, ownedOnly, ownedChars, ownedWeapons],
+  );
+
+  return (
+    <div className="relative isolate min-h-[100dvh] w-full overflow-hidden p-4 md:p-8">
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center"
+        style={{
+          backgroundImage: `linear-gradient(180deg, rgba(8, 12, 24, 0.82) 0%, rgba(8, 12, 24, 0.92) 46%, rgba(8, 12, 24, 0.97) 100%), url(${mondstadtBackground})`,
+        }}
+      />
+      <div className="max-w-[1200px] mx-auto">
+        <header className="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div className="text-center md:text-left">
+            <h1 className="text-3xl md:text-4xl font-bold text-primary mb-2 tracking-tight">
+              Synergy Finder
+            </h1>
+            <p className="text-muted-foreground text-sm md:text-base">
+              Pick a character and the hit you're building around to see which teammates, weapons and
+              artifact sets buff it.
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center md:justify-end gap-2">
+            <Link href="/inventory">
+              <Button variant="outline" data-testid="link-inventory">
+                My Inventory
+              </Button>
+            </Link>
+            <Link href="/">
+              <Button variant="outline" data-testid="link-back-to-builder">
+                Back to Builder
+              </Button>
+            </Link>
+          </div>
+        </header>
+
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+          <div className="space-y-6">
+            <Card className="bg-card border-card-border shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-lg">Character</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <RichPickerDialog
+                  kind="character"
+                  options={characterOptions}
+                  value={saved.target}
+                  onChange={(v) => update({ target: v, hitId: null })}
+                  placeholder="Choose a character"
+                  testId="synergy-target"
+                />
+                {saved.target && hits.length === 0 && (
+                  <p className="text-xs text-muted-foreground">No damage scalings found for this character.</p>
+                )}
+                {hit && baseHit && (
+                  <>
+                    <div className="space-y-1.5">
+                      <Label>Hit to build around</Label>
+                      <Select value={baseHit.id} onValueChange={(v) => update({ hitId: v })}>
+                        <SelectTrigger data-testid="synergy-hit">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="max-h-80">
+                          {hits.map((h) => (
+                            <SelectItem key={h.id} value={h.id}>
+                              {hitLabel(h)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <Label>Counts as</Label>
+                        <Select
+                          value={hit.attackType}
+                          onValueChange={(v) => setTypeOverride(v as AttackType)}
+                        >
+                          <SelectTrigger data-testid="synergy-attack-type">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {ATTACK_TYPES.map((t) => (
+                              <SelectItem key={t} value={t}>
+                                {ATTACK_TYPE_LABEL[t]}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label>Element</Label>
+                        <Select
+                          value={hit.element}
+                          onValueChange={(v) => setElementOverride(v as DamageElement)}
+                        >
+                          <SelectTrigger data-testid="synergy-element">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {DAMAGE_ELEMENTS.map((e) => (
+                              <SelectItem key={e} value={e}>
+                                {ELEMENT_LABEL[e]}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {hit.scalings.map((s) => (
+                        <Badge key={s} variant="secondary">
+                          Scales on {STAT_LABEL[s]}
+                        </Badge>
+                      ))}
+                      <Badge
+                        variant="outline"
+                        style={{ borderColor: elementColor(hit.element), color: elementColor(hit.element) }}
+                      >
+                        {ELEMENT_LABEL[hit.element]}
+                      </Badge>
+                      <Badge variant="outline">{ATTACK_TYPE_LABEL[hit.attackType]}</Badge>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground">
+                      Change "Counts as" or "Element" when a kit converts the hit, e.g. an infused
+                      Normal Attack.
+                    </p>
+                  </>
+                )}
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card border-card-border shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-lg">Filters</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-1.5">
+                  <Label>Teammate constellations</Label>
+                  <Select
+                    value={String(saved.maxConstellation)}
+                    onValueChange={(v) => update({ maxConstellation: Number(v) })}
+                    disabled={ownedOnly}
+                  >
+                    <SelectTrigger data-testid="synergy-constellation">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {[0, 1, 2, 3, 4, 5, 6].map((c) => (
+                        <SelectItem key={c} value={String(c)}>
+                          {c === 0 ? "C0 only" : `Up to C${c}`}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                {[
+                  {
+                    id: "owned",
+                    label: "Only my inventory",
+                    hint: hasInventory
+                      ? "Uses your owned characters, their constellations, and owned weapons."
+                      : "Mark characters in My Inventory to use this.",
+                    checked: ownedOnly,
+                    disabled: !hasInventory,
+                    set: (v: boolean) => update({ ownedOnly: v }),
+                  },
+                  {
+                    id: "weapons",
+                    label: "Weapons",
+                    checked: saved.includeWeapons,
+                    set: (v: boolean) => update({ includeWeapons: v }),
+                  },
+                  {
+                    id: "artifacts",
+                    label: "Artifact sets",
+                    checked: saved.includeArtifacts,
+                    set: (v: boolean) => update({ includeArtifacts: v }),
+                  },
+                  {
+                    id: "utility",
+                    label: "Utility buffs",
+                    hint: "ATK SPD, shields, healing, stamina and similar.",
+                    checked: saved.showUtility,
+                    set: (v: boolean) => update({ showUtility: v }),
+                  },
+                ].map((s) => (
+                  <div key={s.id} className="flex items-start justify-between gap-3">
+                    <div>
+                      <Label htmlFor={`synergy-${s.id}`}>{s.label}</Label>
+                      {s.hint && <p className="text-[11px] text-muted-foreground">{s.hint}</p>}
+                    </div>
+                    <Switch
+                      id={`synergy-${s.id}`}
+                      checked={s.checked}
+                      disabled={s.disabled}
+                      onCheckedChange={s.set}
+                    />
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="space-y-4" data-testid="synergy-results">
+            {!saved.target && (
+              <Card className="bg-card/80 border-card-border">
+                <CardContent className="py-10 text-center text-muted-foreground">
+                  Choose a character to see what buffs them.
+                </CardContent>
+              </Card>
+            )}
+            {saved.target && hit && results.length === 0 && (
+              <Card className="bg-card/80 border-card-border">
+                <CardContent className="py-10 text-center text-muted-foreground">
+                  No matching buffs with the current filters.
+                </CardContent>
+              </Card>
+            )}
+            {results.map(({ category, findings }) => (
+              <Card key={category} className="bg-card border-card-border shadow-lg">
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-baseline justify-between gap-3 text-lg">
+                    <span>{CATEGORY_INFO[category].title}</span>
+                    <span className="text-xs font-normal text-muted-foreground">
+                      {findings.length} source{findings.length === 1 ? "" : "s"}
+                    </span>
+                  </CardTitle>
+                  <p className="text-xs text-muted-foreground">{CATEGORY_INFO[category].hint}</p>
+                </CardHeader>
+                <CardContent>
+                  <ul className="grid items-start gap-2 md:grid-cols-2">
+                    {findings.map((f) => (
+                      <FindingRow key={`${f.sourceType}|${f.source}|${f.talent}`} f={f} />
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+            <p className="text-[11px] text-muted-foreground">
+              Buff data from{" "}
+              <a className="underline" href={GO_SOURCE.repo} target="_blank" rel="noreferrer">
+                Genshin Optimizer
+              </a>{" "}
+              (MIT), snapshot {GO_SOURCE.commit.slice(0, 7)} from {GO_SOURCE.commitDate.slice(0, 10)}. Lists
+              which stats each source buffs; check the text for conditions and values.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

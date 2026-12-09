@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import Inventory from "@/pages/inventory";
+import Synergy from "@/pages/synergy";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 
@@ -14,6 +15,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/inventory" component={Inventory} />
+      <Route path="/synergy" component={Synergy} />
       <Route component={NotFound} />
     </Switch>
   );

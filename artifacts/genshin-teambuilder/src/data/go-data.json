@@ -1,0 +1,4320 @@
+{
+ "source": {
+  "repo": "https://github.com/frzyc/genshin-optimizer",
+  "commit": "39eccbe92791c5ca4f43d52dbfc91c93378f6bd0",
+  "commitDate": "2026-11-22T21:51:28-05:00",
+  "license": "MIT"
+ },
+ "buffs": [
+  {
+   "sourceType": "artifact",
+   "source": "Archaic Petra",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Archaic Petra",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Archaic Petra",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Archaic Petra",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Celestial Gift",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Celestial Gift",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Celestial Gift",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Celestial Gift",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Celestial Gift",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Celestial Gift",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Celestial Gift",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Deepwood Memories",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of the Furnace",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of the Furnace",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of the Furnace",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of the Furnace",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of the Furnace",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of the Furnace",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of the Furnace",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Instructor",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Maiden Beloved",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "incHeal_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Night of the Sky's Unveiling",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Night of the Sky's Unveiling",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Night of the Sky's Unveiling",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Night of the Sky's Unveiling",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Night of the Sky's Unveiling",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Night of the Sky's Unveiling",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Night of the Sky's Unveiling",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Noblesse Oblige",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scroll of the Hero of Cinder City",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scroll of the Hero of Cinder City",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scroll of the Hero of Cinder City",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scroll of the Hero of Cinder City",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scroll of the Hero of Cinder City",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scroll of the Hero of Cinder City",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scroll of the Hero of Cinder City",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Silken Moon's Serenade",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Silken Moon's Serenade",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Silken Moon's Serenade",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Silken Moon's Serenade",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Silken Moon's Serenade",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Silken Moon's Serenade",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Silken Moon's Serenade",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Silken Moon's Serenade",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Song of Days Past",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "burst_dmgInc"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Song of Days Past",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "charged_dmgInc"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Song of Days Past",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "normal_dmgInc"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Song of Days Past",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "plunging_dmgInc"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Song of Days Past",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "skill_dmgInc"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tenacity of the Millelith",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tenacity of the Millelith",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "shield_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Viridescent Venerer",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Viridescent Venerer",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Viridescent Venerer",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Viridescent Venerer",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Aino",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Aino",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "bloom_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Aino",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electrocharged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Aino",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "lunarbloom_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Aino",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "lunarcharged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Aino",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "lunarcrystallize_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "plunging_impact_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "burst_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "charged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "normal_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "skill_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Albedo",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Alhaitham",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Aloy",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Alyosha",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Alyosha",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "stellarconduct_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Alyosha",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Amber",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Amber",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "moveSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Arataki Itto",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Arataki Itto",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "def_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Barbara",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Barbara",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "staminaDec_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Beidou",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "dmgRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Beidou",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Beidou",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Beidou",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Bennett",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Bennett",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "infusion"
+  },
+  {
+   "sourceType": "character",
+   "source": "Bennett",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Candace",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "infusion"
+  },
+  {
+   "sourceType": "character",
+   "source": "Candace",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "normalEle_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Candace",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "normalEle_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chevreuse",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chevreuse",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chevreuse",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chevreuse",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chevreuse",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chongyun",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "atkSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chongyun",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chongyun",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "infusion"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Citlali",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Collei",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "anemo_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "cryo_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "dendro_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "electro_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "geo_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "hydro_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "pyro_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "def"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "dendro_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "geo_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "hydro_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "anemo_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "cryo_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "dendro_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "electro_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "geo_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "hydro_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "pyro_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Cyno",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Cyno",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "stellarconduct_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Dahlia",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "shield_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Dahlia",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "atkSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Dahlia",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "atkSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "incHeal_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "stellarconduct_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "stellarswirl_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "superconduct_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "swirl_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "moveSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "staminaDec_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Dori",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "enerRech_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Dori",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "incHeal_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "burst_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "charged_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "normal_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "plunging_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "skill_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "enemyDefRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "geo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Durin",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Emilie",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Escoffier",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "cryo_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Escoffier",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "cryo_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Escoffier",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Escoffier",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Faruzan",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Faruzan",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Faruzan",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "anemo_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Faruzan",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "anemo_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Fischl",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Fischl",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Flins",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Flins",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "lunarcharged_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Flins",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "lunarcharged_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Furina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Furina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "incHeal_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ganyu",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ganyu",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ganyu",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Gorou",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "geo_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Gorou",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "def_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Gorou",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "def"
+  },
+  {
+   "sourceType": "character",
+   "source": "Gorou",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Hu Tao",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Hu Tao",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Iansan",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Iansan",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Iansan",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ifa",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "electrocharged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ifa",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "lunarcharged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ifa",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "stellarswirl_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ifa",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "swirl_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Illuga",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "geo_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Illuga",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "lunarcrystallize_directDmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Illuga",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "def"
+  },
+  {
+   "sourceType": "character",
+   "source": "Illuga",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Illuga",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "geo_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Illuga",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "geo_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Illuga",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "geo_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Illuga",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "lunarcrystallize_directDmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ineffa",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "lunarcharged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ineffa",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ineffa",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "lunarcharged_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jahoda",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jahoda",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jahoda",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jean",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "atkSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jean",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "moveSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jean",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jean",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "dmgRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kachina",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "def_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaedehara Kazuha",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaedehara Kazuha",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaedehara Kazuha",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaedehara Kazuha",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaedehara Kazuha",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaedehara Kazuha",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "staminaSprintDec_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kamisato Ayaka",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "enemyDefRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kamisato Ayato",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "normal_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kamisato Ayato",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "atkSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaveh",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "bloom_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kinich",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kirara",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kirara",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kirara",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kirara",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kirara",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kirara",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kirara",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Klee",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "enemyDefRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Klee",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kujou Sara",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kujou Sara",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lan Yan",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "bloom_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "burgeon_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "hyperbloom_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "lunarbloom_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "bloom_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "burgeon_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hyperbloom_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "lunarbloom_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "lunarbloom_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "lunarbloom_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "bloom_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "bloom_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "burgeon_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "burgeon_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "hyperbloom_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "hyperbloom_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "lunarbloom_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "lunarbloom_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "lunarbloom_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Layla",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "charged_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Layla",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "normal_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Layla",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "shield_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Linnea",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "lunarcrystallize_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Linnea",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Linnea",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "def_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Linnea",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "lunarcrystallize_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Linnea",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "geo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Linnea",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Linnea",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "lunarcrystallize_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lisa",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "enemyDefRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lohen",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lohen",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lynette",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lyney",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mavuika",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "enemyDefRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mavuika",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mavuika",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mika",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "physical_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mika",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "physical_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mika",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "atkSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mitya",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mitya",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mitya",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mitya",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mitya",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "stellarconduct_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mitya",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mitya",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "stellarconduct_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "electrocharged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "lunarcharged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "lunarcrystallize_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "swirl_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "vaporize_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "vaporize_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "bloom_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "burgeon_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "burning_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "burning_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "enemyDefRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hyperbloom_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "lunarbloom_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "lunarbloom_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "bloom_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "burgeon_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nahida",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "hyperbloom_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Navia",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "geo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nefer",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nefer",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "lunarbloom_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "geo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "burst_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "charged_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "normal_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "plunging_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "skill_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "enemyDefIgn_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nilou",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nilou",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nilou",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nilou",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "bloom_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ningguang",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "anemo_res_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ningguang",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "cryo_res_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ningguang",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "dendro_res_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ningguang",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "electro_res_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ningguang",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "geo_res_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ningguang",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "hydro_res_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ningguang",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "pyro_res_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ningguang",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "anemo_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "cryo_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "dendro_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "geo_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "hydro_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "stellarconduct_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Odette",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "stellarswirl_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ororon",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Prune",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Prune",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Prune",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "burst_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Prune",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "charged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Prune",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "normal_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Prune",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Prune",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "skill_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Qiqi",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "stellarconduct_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Qiqi",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "stellarswirl_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Qiqi",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "stellarconduct_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Qiqi",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "stellarswirl_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Qiqi",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "superconduct_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Qiqi",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "swirl_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Qiqi",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "incHeal_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Raiden Shogun",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Raiden Shogun",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "burst_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Razor",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "enemyDefRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Rosaria",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "physical_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Rosaria",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sandrone",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sandrone",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sandrone",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sandrone",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sandrone",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sandrone",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sandrone",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sandrone",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "stellarconduct_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sandrone",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "stellarswirl_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sethos",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "physical_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "cryo_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "burst_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "charged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "normal_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "skill_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shenhe",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "cryo_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shikanoin Heizou",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sigewinne",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sigewinne",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "skill_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Somnia",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "infusion"
+  },
+  {
+   "sourceType": "character",
+   "source": "Somnia",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Somnia",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Somnia",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Somnia",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Somnia",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "geo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Somnia",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Somnia",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "physical_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Somnia",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "burst_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "charged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "normal_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "skill_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Thoma",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "charged_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Thoma",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "normal_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Thoma",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Thoma",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "shield_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Tighnari",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Anemo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Anemo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Anemo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Anemo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Anemo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "stellarconduct_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Cryo)",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "stellarswirl_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Dendro)",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Dendro)",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Dendro)",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Dendro)",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Dendro)",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Dendro)",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Dendro)",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Dendro)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Dendro)",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Electro)",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Electro)",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "enerRech_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Geo)",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Geo)",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "shield_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Pyro)",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Valeriy",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Valeriy",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Valeriy",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "stellarconduct_electro_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Valeriy",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "electro_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Valeriy",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "stellarconduct_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Varka",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Varka",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Varka",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Varka",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Varka",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "physical_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vesna",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "stellarswirl_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "cryo_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "stellarswirl_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "stellarswirl_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "cryo_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "hydro_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "stellarswirl_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xiangling",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xiangling",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xiangling",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xianyun",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "plunging_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xianyun",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "plunging_impact_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hp_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "charged_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "normal_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "plunging_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "geo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xingqiu",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xingqiu",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "dmgRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xinyan",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "physical_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xinyan",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "physical_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yae Miko",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yae Miko",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "stellarconduct_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yae Miko",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yae Miko",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yaoyao",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yelan",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "hp_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yelan",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yoimiya",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "stellarswirl_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "swirl_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "stellarswirl_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "stellarswirl_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "swirl_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "swirl_critRate_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "stellarswirl_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "swirl_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yun Jin",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "normal_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yun Jin",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "normal_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yun Jin",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "atkSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "shield_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "anemo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "cryo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "dendro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "electro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "geo_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "physical_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zibai",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "lunarcrystallize_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zibai",
+   "talent": "passive3",
+   "constellation": null,
+   "stat": "lunarcrystallize_baseDmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Floating Dreams",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Angelos' Heptades",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Athame Artis",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Breezeborne Refrain",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Breezeborne Refrain",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Breezeborne Refrain",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Breezeborne Refrain",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Breezeborne Refrain",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Breezeborne Refrain",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Breezeborne Refrain",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Crane's Echoing Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Elegy for the End",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Elegy for the End",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Forest Regalia",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fractured Halo",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "lunarcharged_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Freedom-Sworn",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Freedom-Sworn",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Freedom-Sworn",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Freedom-Sworn",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Golden Frostbound Oath",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Golden Frostbound Oath",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "lunarcrystallize_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hakushin Ring",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hymn of the Maelstrom",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Key of Khaj-Nisut",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Makhaira Aquamarine",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Moonpiercer",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nightweaver's Looking Glass",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "bloom_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nightweaver's Looking Glass",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burgeon_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nightweaver's Looking Glass",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hyperbloom_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nightweaver's Looking Glass",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "lunarbloom_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Sapwood Blade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Song of Broken Pines",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Song of Broken Pines",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atkSPD_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Starcaller's Watch",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Symphonist of Scents",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Thrilling Tales of Dragon Slayers",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Wandering Evenstar",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Wolf's Gravestone",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Xiphos' Moonlight",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "enerRech_"
+  }
+ ],
+ "witch": {
+  "hexerei": {
+   "Albedo": {
+    "name": "Witch's Eve Rite: Book of Blinding Light",
+    "description": "After completing Witch's Homework: Beyond the Lesson, Albedo will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nWhen Albedo hits an opponent with his Elemental Skill within 20s of using an Elemental Skill, it will generate a Silver Isotoma near the opponent that lasts for 10s. When there are no Solar Isotomas created by Albedo on the field, and as long as Albedo is not downed, a single Silver Isotoma will begin generating Transient Blossoms, just as Solar Isotomas would. There can be up to two Silver Isotomas generated by Albedo on the field at any one time.\nAfter creating a Solar Isotoma, nearby party members' Normal Attack, Charged Attack, Plunging Attack, Elemental Skill, and Elemental Burst DMG are increased by 4% for every 1,000 DEF Albedo has for 20s. The maximum increase that can be achieved this way is 12%.\nAfter generating a Silver Isotoma, nearby Hexerei party members' Normal Attack, Charged Attack, Plunging Attack, Elemental Skill, and Elemental Burst DMG are increased by 10% for every 1,000 DEF Albedo has for 20s. The maximum increase that can be achieved this way is 30%."
+   },
+   "Durin": {
+    "name": "Witch's Eve Rite: Ode to Ascension",
+    "description": "After completing Witch's Homework: Of This World, Durin will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nIncreases all effects of the Ascension Talent Light Manifest of the Divine Calculus (except for Duration) by 75%."
+   },
+   "Fischl": {
+    "name": "Witch's Eve Rite: Phantasmal Nocturne",
+    "description": "After completing Witch's Homework: Of the Unexpected, Fischl will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nHark, Prince Nachtraben, Ozvaldo Hrafnavins, he who has witnessed the fall of countless worlds. Sing now the starry septet for your sovereign, for this is the moment of deepest sin, when the gathered souls at the end of causality shatter the darkness of fate.\nAdditionally, when Oz is on the field, party members will gain additional buff effects:\nAfter a nearby party member triggers an Overloaded reaction, Fischl and other nearby active party members have their ATK increased by 22.5% for 10s.\nAfter a nearby party member triggers an Electro-Charged or Lunar-Charged reaction, Fischl and other nearby active party members have their Elemental Mastery increased by 90 for 10s."
+   },
+   "Klee": {
+    "name": "Witch's Eve Rite: Sparkborne Magic",
+    "description": "After completing Witch's Homework: Of Leaves That Spark, Klee will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nWhen Klee deals DMG with Normal Attacks, Elemental Skills, or Elemental Bursts, she gains 1 Boom Badge that lasts 20s. Each type of attack can grant at most 1 Boom Badge this way, and each badge has its own independent timer. While Klee has 1/2/3 Boom Badges, her special Charged Attack Boom-Boom Strike deals 115%/130%/150% of its original DMG."
+   },
+   "Lohen": {
+    "name": "Witch's Eve Rite: Unhealing Thorn",
+    "description": "After completing Witch's Homework: Of Various Foes, Lohen becomes a Hexerei character. When the party includes at least 2 Hexerei characters, you gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nWhen the special Elemental Skill Etched Into Bone and Soul hits an opponent or the Elemental Burst Manifest Judgment is unleashed, if Lohen's Will to Win is at 50% or more of its max limit, his Normal Attack and Charged Attack DMG will be increased by 40% for 6s."
+   },
+   "Mona": {
+    "name": "Witch's Eve Rite: Genesis of Starsigns",
+    "description": "After completing Witch's Homework: Of Untested Insight, Mona will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nWhen Mona's Normal Attacks or Charged Attacks hit an opponent, she gains 1 stack of Astral Glow of Mercury, for 8s. Max 3 stacks. This effect can grant at most one stack every 0.1s. When other party members trigger a Vaporize reaction on an enemy, all Astral Glow of Mercury stacks are consumed. Each stack consumed increases the damage of that Vaporize reaction by 5%.\nAdditionally, when Mona's Normal Attacks or Charged Attacks hit an opponent, the enemy's Omen duration is extended by 2s. This effect can trigger at most once every 0.5s, and can extend the Omen by up to 8s through this method."
+   },
+   "Nicole": {
+    "name": "Witch's Eve Rite: Light in the Darkness",
+    "description": "After completing Witch's Homework: The Role of a Guide...?, Nicole becomes a Hexerei character. When the party includes at least 2 Hexerei characters, you gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nIncreases the DMG dealt by Hexerei characters' Arcane Projections by 300% of Nicole's ATK."
+   },
+   "Prune": {
+    "name": "Witch's Eve Rite: Witchseeker's Vow",
+    "description": "After completing Witch's Homework: Of What Is Contested, Prune becomes a Hexerei character. When the party includes at least 2 Hexerei characters, you gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nAfter a Hexerei character in the party affected by the Tolling Rally effect triggers an Elemental Reaction on an opponent, Prune's ATK is increased by 60% for 5s. If the Elemental Reaction triggered is a Swirl or Stellar Swirl reaction, the triggering character's ATK will additionally be increased by 30% for 5s."
+   },
+   "Razor": {
+    "name": "Witch's Eve Rite: Surge of Lightning",
+    "description": "After completing Witch's Homework: Of the Little Wolf Pack, Razor will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\nAdditionally, Razor's Elemental Burst Lightning Fang is enhanced: The Wolf Within's DMG dealt is increased by 70% of Razor's ATK.\n\nHexerei: Secret Rite\nWhile the Wolf Within summoned by Razor's Elemental Burst Lightning Fang is active, if the Electro Sigils from Razor's Elemental Skill Claw and Thunder overflow, the Wolf Within will call down a lightning strike on nearby enemies, dealing AoE Electro DMG equal to 150% of Razor's ATK and restoring 7 Energy to Razor. This effect can be triggered once every 1s."
+   },
+   "Sucrose": {
+    "name": "Witch's Eve Rite: Sevenfold Transmutation",
+    "description": "After completing Witch's Homework: Of Wonderland Flowers, Sucrose will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nAfter Sucrose creates a Small Wind Spirit, nearby party members' Normal Attack, Charged Attack, Plunging Attack, Elemental Skill, and Elemental Burst DMG are increased by 5.71428% for 15s.\nAfter Sucrose creates a Large Wind Spirit, nearby Hexerei party members' Normal Attack, Charged Attack, Plunging Attack, Elemental Skill, and Elemental Burst DMG are increased by 7.14285% for 20s."
+   },
+   "Varka": {
+    "name": "Witch's Eve Rite: Dawn's Return",
+    "description": "After completing Witch's Homework: The Untitled Question, Varka will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nEnhances the special Elemental Skill Four Winds' Ascension: When Varka hits an opponent with Normal Attack(s) in Sturm und Drang, the CD of Four Winds' Ascension will be reduced by 1s."
+   },
+   "Venti": {
+    "name": "Witch's Eve Rite: Temporal Wind's Eulogy",
+    "description": "After completing Witch's Homework: Of the Waking of Wind, Venti will become a Hexerei character. When the party includes at least 2 Hexerei characters, you will gain the Hexerei: Secret Rite effect, which enhances Hexerei characters.\n\nHexerei: Secret Rite\nWhile the Stormeye created by the Elemental Burst Wind's Grand Ode is active, for 4s after a nearby active character triggers a Swirl or Stellar Swirl reaction, that character's DMG is increased by 50%, and Venti's Stormeye deals 135% of its original DMG."
+   }
+  },
+  "revelation": {
+   "Beidou": {
+    "name": "Witch's Revelation: Polaris",
+    "description": "When holding down on the Elemental Skill Tidecaller, 1 stack of power will accumulate every 0.8s, even when not under attack. This increases the DMG dealt at the point of unleashing.\nAdditionally, holding down to unleash Tidecaller and hitting the opponent also gives extra boosts based on the power accumulated: every stack active decreases Beidou's Elemental Skill CD by 4s, as well as regenerates 8 Elemental Energy for her. This effect can trigger once every 15s.\nAdditionally, when inside a Polestar Field, Beidou will enter the Radiance: Stellar-Conduct state."
+   },
+   "Cyno": {
+    "name": "Witch's Revelation: A Star With Which to Start the Journey",
+    "description": "If Cyno unleashes the Elemental Skill Secret Rite: Chasmic Soulfarer while not in the Pactsworn Pathclearer state, he will enter Pactsworn Pathclearer for 6s.\nAdditionally, when in a Polestar Field, Cyno will enter the Radiance: Stellar-Conduct state."
+   },
+   "Diona": {
+    "name": "Witch's Revelation: Choice Treasures",
+    "description": "Within 20s after using the Elemental Skill Icy Paws, Diona will also fire off three Icy Paws when party members trigger Stellar-Conduct, Superconduct, Cryo Swirl, or Stellar Swirl reactions. Icy Paws fired this way cannot generate Elemental Particles, nor will they generate a shield upon hitting opponents. This effect can occur once every 3.5s.\nAdditionally, Diona will also enter the Radiance: Stellar-Conduct state when she is inside a Polestar Field, or the Radiance: Stellar Swirl state for 8s after a nearby party member triggers a Stellar Swirl reaction."
+   },
+   "Qiqi": {
+    "name": "Witch's Revelation: Seven Sacred Treasures",
+    "description": "The cooldown of the Elemental Skill Adeptus Art: Herald of Frost is reduced to 15s.\nRadiance: Stellar Glimmer: While the Herald of Frost is on the field, Qiqi's own party members will have the DMG they deal via the corresponding reactions enhanced:\nRadiance: Stellar-Conduct: Superconduct and Stellar-Conduct reaction DMG is increased by 50%.\nRadiance: Stellar Swirl: Cryo Swirl and Stellar Swirl reaction DMG dealt is increased by 50%.\nAdditionally, Qiqi will also enter the Radiance: Stellar-Conduct state when she is inside a Polestar Field, or the Radiance: Stellar Swirl state for 8s after a nearby party character triggers a Stellar Swirl reaction."
+   },
+   "Wriothesley": {
+    "name": "Witch's Revelation: There Shall Be an Unveiling for Injustice",
+    "description": "Radiance: Stellar-Conduct: The Ascension Talent \"There Shall Be a Plea for Justice\" is changed to the following:\nWhen Wriothesley's HP is less than 60%, he will obtain a \"Gracious Rebuke: Unveiling.\" This turns the Charged Attack of his Normal Attack: Forceful Fists of Frost into the enhanced Luster: Vaulting Fist, which will not consume Stamina and restores 30% Max HP to Wriothesley upon hit. Wriothesley can gain HP in this way once every 2s.\nAdditionally, the third and fifth strikes of Repelling Fist enhanced by Chilling Penalty will deal 60% and 80% of their original Cryo DMG respectively, while Luster: Vaulting Fist will deal 100% of its original AoE Cryo DMG. The aforementioned DMG is considered as Stellar-Conduct DMG, and Wriothesley deals 30% increased Stellar-Conduct DMG.\nAdditionally, when inside a Polestar Field, Wriothesley will enter the Radiance: Stellar-Conduct state."
+   },
+   "Yae Miko": {
+    "name": "Witch's Revelation: Edict of Cleansing",
+    "description": "Extends the duration of the Sesshou Sakura by 10s. When a nearby party member triggers a Superconduct or Stellar-Conduct reaction, the next instance of Sesshou Sakura lightning is enhanced as follows: DMG dealt is increased at 80% of Yae Miko's ATK. This effect can trigger once every 2.5s.\nRadiance: Stellar-Conduct: An enhanced Sesshou Sakura lightning bolt hit on an opponent will also cause an additional instance of Electro DMG at 200% of Yae Miko's ATK. This DMG is considered Stellar-Conduct DMG.\nAdditionally, when inside a Polestar Field, Yae Miko will enter the Radiance: Stellar-Conduct state."
+   },
+   "Yumemizuki Mizuki": {
+    "name": "Witch's Revelation: Vast Be the Dream",
+    "description": "When Yumemizuki Mizuki triggers a Swirl or Stellar Swirl reaction while in the Dreamdrifter state, the next instance of periodic AoE Anemo DMG she deals to nearby enemies during that same state will be increased by 1,000% of her Elemental Mastery. The aforementioned effect can trigger once every 2.5s.\nRadiance: Stellar Swirl: When Yumemizuki Mizuki deals to an opponent the above enhanced AoE Anemo DMG, she will also deal an additional instance of Anemo DMG at 1,000% of her Elemental Mastery. This DMG is considered Stellar Swirl reaction DMG.\n\nAdditionally, while Yumemizuki Mizuki is in the Dreamdrifter state, the Elemental Mastery of nearby party characters is also increased by 10% of her Elemental Mastery.\nYumemizuki Mizuki will also enter the Radiance: Stellar Swirl state for 8s when a nearby party member triggers a Stellar Swirl reaction."
+   }
+  }
+ }
+}

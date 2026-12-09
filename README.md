@@ -17,6 +17,12 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
 - Save teams locally and share them via a short URL.
 - Direct link out to the matching [KeqingMains](https://keqingmains.com/)
   community guide for each character.
+- Synergy Finder (`/synergy`): pick a character and one of their hits; it
+  reads what the hit scales on (ATK / HP / DEF / EM, attack type, element)
+  and lists the teammates, weapons and artifact sets whose party buffs help
+  it, grouped by category (scaling stat, elemental DMG%, talent DMG%,
+  universal DMG%, CRIT, flat DMG, RES/DEF shred, reactions, energy, utility).
+  Filters for teammate constellations and your inventory.
 - Installable as a PWA, works offline after first load.
 - Game data updates automatically: a precomputed snapshot ships with each
   build, and the app falls back to that snapshot when no API is reachable
@@ -26,6 +32,10 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
 
 - Character, weapon, and artifact data: the
   [`genshin-db`](https://www.npmjs.com/package/genshin-db) npm package.
+- Party-buff metadata (Synergy Finder) and Witch's Eve Rite / Witch's
+  Revelation passive text:
+  [Genshin Optimizer](https://github.com/frzyc/genshin-optimizer) (MIT),
+  extracted into `src/data/go-data.json` by `scripts/sync-go-data.mjs`.
 - Character icons: the [Enka.Network](https://enka.network/) static asset CDN.
 - Build / playstyle reference links: the
   [KeqingMains](https://keqingmains.com/) community wiki.
@@ -45,6 +55,21 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
 pnpm install
 pnpm --filter @workspace/genshin-teambuilder run dev
 ```
+
+### Refreshing Genshin Optimizer data
+
+`src/data/go-data.json` is committed, so normal builds never touch Genshin
+Optimizer. To refresh it (e.g. after a game patch), run:
+
+```bash
+pnpm --filter @workspace/genshin-teambuilder run sync:go -- --pull
+```
+
+This keeps a shallow, sparse GO checkout in
+`artifacts/genshin-teambuilder/.cache/` (gitignored), re-extracts every
+`teamBuff` block plus the `lockedPassive` text, and prints warnings for
+characters genshin-db has that GO doesn't yet. Review the diff of
+`go-data.json` before committing.
 
 ## Deploying
 

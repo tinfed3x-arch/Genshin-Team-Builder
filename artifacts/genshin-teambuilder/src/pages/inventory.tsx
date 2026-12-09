@@ -442,6 +442,11 @@ export default function InventoryPage() {
             >
               Import GOOD
             </Button>
+            <Link href="/synergy">
+              <Button variant="outline" data-testid="link-synergy">
+                Synergy Finder
+              </Button>
+            </Link>
             <Link href="/">
               <Button variant="outline" data-testid="link-back-to-builder">
                 Back to Builder
