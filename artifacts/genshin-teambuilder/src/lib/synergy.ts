@@ -10,7 +10,7 @@ import {
   getWeaponData,
   stripHtml,
 } from "./genshin";
-import { getHexereiData } from "./hexerei";
+import { HEXEREI_CHARACTERS, getHexereiData } from "./hexerei";
 import { getRevelationData } from "./revelation";
 import { MOONSIGN_CHARACTERS, RESONANCES } from "./resonance";
 
@@ -180,7 +180,20 @@ export type GoBuff = {
   talent: string;
   constellation: number | null;
   stat: string;
+  /** Only these teammates receive it (from GO's target checks). */
+  requires?: BuffRequirement;
 };
+
+export type BuffRequirement = { elements?: string[]; hexerei?: boolean; moonsign?: boolean };
+
+export const requirementLabel = (r: BuffRequirement): string =>
+  [
+    r.elements?.map((e) => e.charAt(0).toUpperCase() + e.slice(1)).join(" / "),
+    r.hexerei && "Hexerei",
+    r.moonsign && "Moonsign",
+  ]
+    .filter(Boolean)
+    .join(" + ") + " only";
 
 export const GO_SOURCE = goData.source;
 
@@ -436,7 +449,11 @@ export type SourceRef = {
   constellation: number | null;
 };
 
-export type Finding = SourceRef & { labels: string[] };
+export type Finding = SourceRef & {
+  labels: string[];
+  /** Set when part of this source only reaches some teammates (target qualifies). */
+  restrictions?: string[];
+};
 export type CategoryResult = { category: Category; findings: Finding[] };
 
 export type SynergyOptions = {
@@ -467,6 +484,11 @@ const knownSource = (b: GoBuff): boolean => {
 
 export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): CategoryResult[] => {
   const groups = new Map<Category, Map<string, Finding>>();
+  const targetElement = (opts.manekinElement?.toLowerCase() as DamageElement | undefined) ?? elementOfCharacter(target);
+  const receives = (r: BuffRequirement): boolean =>
+    (!r.elements || (!!targetElement && r.elements.includes(targetElement))) &&
+    (!r.hexerei || HEXEREI_CHARACTERS.has(target)) &&
+    (!r.moonsign || MOONSIGN_CHARACTERS.has(target));
   const targetIsTraveler = target.startsWith("Traveler (");
   for (const b of ALL_BUFFS) {
     if (b.sourceType === "character") {
@@ -486,6 +508,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     if (b.sourceType === "team") {
       if (opts.includeTeam === false) continue;
     } else if (!knownSource(b)) continue;
+    if (b.requires && !receives(b.requires)) continue;
 
     const c = classify(b.stat, hit);
     if (!c.relevant) continue;
@@ -494,8 +517,11 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     if (!byKey) groups.set(c.category, (byKey = new Map()));
     const key = [b.sourceType, b.source, b.talent].join("|");
     const existing = byKey.get(key);
+    const restriction = b.requires ? `${c.label}: ${requirementLabel(b.requires)}` : null;
     if (existing) {
       if (!existing.labels.includes(c.label)) existing.labels.push(c.label);
+      if (restriction && !existing.restrictions?.includes(restriction))
+        existing.restrictions = [...(existing.restrictions ?? []), restriction];
     } else {
       byKey.set(key, {
         sourceType: b.sourceType,
@@ -503,6 +529,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
         talent: b.talent,
         constellation: b.constellation,
         labels: [c.label],
+        ...(restriction ? { restrictions: [restriction] } : {}),
       });
     }
   }

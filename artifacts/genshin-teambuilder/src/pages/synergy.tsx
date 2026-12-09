@@ -155,6 +155,11 @@ function FindingRow({ f, needs }: { f: Finding; needs?: string | null }) {
             ))}
           </div>
           {needs && <p className="mt-1 text-[11px] text-muted-foreground">{needs}</p>}
+          {f.restrictions?.map((r) => (
+            <p key={r} className="mt-1 text-[11px] text-muted-foreground">
+              {r} (this character qualifies)
+            </p>
+          ))}
         </div>
         <ChevronDown
           className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")}

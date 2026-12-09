@@ -172,6 +172,85 @@ const gateOf = (node, decls, seen = new Set(), depth = 0) => {
   return null;
 };
 
+// Who may receive a buff. GO limits some team buffs by the receiving
+// character: equal(target.charEle, 'anemo', ...), equal(target.flags.isHexerei,
+// 1, ...), greaterEq(sum(equal(target.charEle, 'pyro', 1), ...), 1, ...), or
+// equal(target.charKey, key, ...) (the holder only). Walks the same spine as
+// gateOf and ANDs what it finds; a sum/max/lookup keeps only what every
+// branch shares. Returns { elements?: string[], hexerei?, moonsign?, selfOnly? } or null.
+const mergeReq = (a, b) => {
+  if (!a) return b;
+  if (!b) return a;
+  const out = { ...a, ...b };
+  if (a.elements && b.elements) out.elements = a.elements.filter((e) => b.elements.includes(e));
+  return out;
+};
+const sameReq = (reqs) => {
+  if (!reqs.length || reqs.some((r) => !r)) return null;
+  const keys = reqs.map((r) => JSON.stringify(r));
+  return keys.every((k) => k === keys[0]) ? reqs[0] : null;
+};
+const targetTest = (call) => {
+  const name = calleeName(call);
+  if (!["equal", "equalStr"].includes(name) || call.arguments.length < 2) return null;
+  const subject = call.arguments[0].getText().replace(/\s+/g, "");
+  const value = call.arguments[1];
+  if (subject === "target.charEle" && ts.isStringLiteral(value)) return { elements: [value.text] };
+  if (subject === "target.flags.isHexerei") return { hexerei: true };
+  if (subject === "target.flags.isMoonsign") return { moonsign: true };
+  if (subject === "target.charKey" && value.getText() === "key") return { selfOnly: true };
+  return null;
+};
+const restrictOf = (node, decls, seen = new Set(), depth = 0) => {
+  if (!node || depth > 25) return null;
+  const next = (n) => restrictOf(n, decls, seen, depth + 1);
+  const all = (nodes) => sameReq(nodes.map((n) => restrictOf(n, decls, new Set(seen), depth + 1)));
+  if (ts.isIdentifier(node)) {
+    if (seen.has(node.text) || !decls.has(node.text)) return null;
+    seen.add(node.text);
+    return next(decls.get(node.text));
+  }
+  if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)) return next(node.expression);
+  if (ts.isElementAccessExpression(node) || ts.isPropertyAccessExpression(node)) return next(node.expression);
+  if (ts.isArrowFunction(node)) return next(node.body);
+  if (ts.isBlock(node)) {
+    const ret = node.statements.find(ts.isReturnStatement);
+    return ret ? next(ret.expression) : null;
+  }
+  if (ts.isArrayLiteralExpression(node)) return all([...node.elements]);
+  if (ts.isObjectLiteralExpression(node))
+    return all(node.properties.map((p) => (ts.isSpreadAssignment(p) ? p.expression : p.initializer)).filter(Boolean));
+  if (!ts.isCallExpression(node)) return null;
+  const name = calleeName(node);
+  const args = node.arguments;
+  const own = targetTest(node);
+  if (own) return mergeReq(own, next(args[2]));
+  if (["greaterEq", "greaterEqStr", "equal"].includes(name) && args.length >= 3) {
+    // greaterEq|equal(sum(equal(target.charEle, 'pyro', 1), equal(...)), 1, value)
+    let subjectReq = null;
+    if (ts.isCallExpression(args[0]) && calleeName(args[0]) === "sum") {
+      const parts = args[0].arguments.map((a) => (ts.isCallExpression(a) ? targetTest(a) : null));
+      if (parts.length && parts.every((r) => r?.elements)) subjectReq = { elements: parts.flatMap((r) => r.elements) };
+    }
+    return mergeReq(subjectReq, next(args[2]));
+  }
+  if (SPINE_FIRST.has(name)) return next(args[0]);
+  if (SPINE_VALUE.has(name)) return next(args[2]);
+  if (name === "prod") return args.reduce((acc, a) => mergeReq(acc, restrictOf(a, decls, new Set(seen), depth + 1)), null);
+  if (SPINE_ANY.has(name)) {
+    // objKeyMap(keys, fn): the restriction sits in the function, not the keys.
+    for (const n of ts.isPropertyAccessExpression(node.expression) ? [...args, node.expression.expression] : args) {
+      const r = restrictOf(n, decls, new Set(seen), depth + 1);
+      if (r) return r;
+    }
+    return null;
+  }
+  if (name === "sum" || name === "max") return all([...args]);
+  if (name === "lookup" && args[1] && ts.isObjectLiteralExpression(args[1]))
+    return all(args[1].properties.filter(ts.isPropertyAssignment).map((p) => p.initializer));
+  return null;
+};
+
 // A buff written as sum(a, b) (e.g. Albedo: A4 EM + C2 EM) is really two
 // buffs with different sources; split it (following up to two aliases).
 const splitSum = (node, decls) => {
@@ -312,11 +391,18 @@ const findSection = (node, decls, sections, order) => {
 // ---------------------------------------------------------------------------
 
 const buffs = [];
-const seenBuff = new Set();
+const seenBuff = new Map();
 const pushBuff = (b) => {
+  if (b.requires?.selfOnly) return; // holder only: not a party buff
+  if (!b.requires || !Object.keys(b.requires).length || b.requires.elements?.length === 0) delete b.requires;
   const id = [b.sourceType, b.source, b.talent, b.stat].join("|");
-  if (seenBuff.has(id)) return;
-  seenBuff.add(id);
+  const existing = seenBuff.get(id);
+  if (existing) {
+    // Same stat from two branches: keep the looser restriction.
+    if (existing.requires && JSON.stringify(existing.requires) !== JSON.stringify(b.requires)) delete existing.requires;
+    return;
+  }
+  seenBuff.set(id, b);
   buffs.push(b);
 };
 
@@ -433,7 +519,7 @@ for (const key of readdirSync(charDir)) {
     else if (gate?.asc) talent = gate.asc >= 4 ? "passive2" : "passive1";
     else talent = findSection(node, decls, sections, CHAR_SECTION_ORDER) ?? dmSection ?? "kit";
     if (!constellation && /^constellation(\d)$/.test(talent)) constellation = Number(talent.slice(-1));
-    pushBuff({ sourceType: "character", source: name, goKey: key, talent, constellation, stat });
+    pushBuff({ sourceType: "character", source: name, goKey: key, talent, constellation, stat, requires: restrictOf(node, decls) });
   }
 }
 
@@ -453,8 +539,8 @@ for (const type of readdirSync(weaponDir)) {
     }
     const sf = parse(file);
     const decls = collectDecls(sf);
-    for (const { stat } of readTeamBuff(sf, decls))
-      pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat });
+    for (const { stat, node } of readTeamBuff(sf, decls))
+      pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, requires: restrictOf(node, decls) });
   }
 }
 
@@ -475,7 +561,7 @@ for (const key of readdirSync(artifactDir)) {
   for (const { stat, node } of readTeamBuff(sf, decls)) {
     const gate = gateOf(node, decls);
     const pieces = gate?.set ?? (findSection(node, decls, sections, ["4", "2"]) === "2" ? 2 : 4);
-    pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat });
+    pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat, requires: restrictOf(node, decls) });
   }
 }
 
@@ -547,6 +633,7 @@ for (const b of buffs) statCounts[b.stat] = (statCounts[b.stat] ?? 0) + 1;
 console.log(`GO ${goCommit.slice(0, 10)} (${goCommitDate})`);
 console.log(`Sheets: ${charSheets} characters, ${weaponSheets} weapons, ${artifactSheets} artifact sets`);
 console.log(`Party buffs: ${buffs.length} (${new Set(buffs.map((b) => b.source)).size} sources)`);
+console.log(`Restricted buffs: ${buffs.filter((b) => b.requires).map((b) => `${b.source}/${b.talent}/${b.stat}=${JSON.stringify(b.requires)}`).join("  ")}`);
 console.log(`Self-infusing kits: ${Object.keys(selfInfusion).length}`);
 console.log(`Witch passives: ${Object.keys(hexerei).length} Hexerei, ${Object.keys(revelation).length} Revelation`);
 if (process.argv.includes("--stats"))

@@ -690,7 +690,13 @@
    "source": "Chevreuse",
    "talent": "passive2",
    "constellation": null,
-   "stat": "atk_"
+   "stat": "atk_",
+   "requires": {
+    "elements": [
+     "pyro",
+     "electro"
+    ]
+   }
   },
   {
    "sourceType": "character",
@@ -1502,14 +1508,20 @@
    "source": "Jahoda",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "critDMG_"
+   "stat": "critDMG_",
+   "requires": {
+    "moonsign": true
+   }
   },
   {
    "sourceType": "character",
    "source": "Jahoda",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "critRate_"
+   "stat": "critRate_",
+   "requires": {
+    "moonsign": true
+   }
   },
   {
    "sourceType": "character",
@@ -1894,7 +1906,13 @@
    "source": "Linnea",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "critDMG_"
+   "stat": "critDMG_",
+   "requires": {
+    "elements": [
+     "hydro",
+     "geo"
+    ]
+   }
   },
   {
    "sourceType": "character",
@@ -2111,7 +2129,10 @@
    "source": "Mona",
    "talent": "constellation4",
    "constellation": 4,
-   "stat": "critDMG_"
+   "stat": "critDMG_",
+   "requires": {
+    "hexerei": true
+   }
   },
   {
    "sourceType": "character",
@@ -2636,7 +2657,13 @@
    "source": "Prune",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "atk_"
+   "stat": "atk_",
+   "requires": {
+    "elements": [
+     "anemo"
+    ],
+    "hexerei": true
+   }
   },
   {
    "sourceType": "character",
@@ -3567,28 +3594,48 @@
    "source": "Xilonen",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "all_dmg_"
+   "stat": "all_dmg_",
+   "requires": {
+    "elements": [
+     "geo"
+    ]
+   }
   },
   {
    "sourceType": "character",
    "source": "Xilonen",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "atk_"
+   "stat": "atk_",
+   "requires": {
+    "elements": [
+     "pyro"
+    ]
+   }
   },
   {
    "sourceType": "character",
    "source": "Xilonen",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "critDMG_"
+   "stat": "critDMG_",
+   "requires": {
+    "elements": [
+     "cryo"
+    ]
+   }
   },
   {
    "sourceType": "character",
    "source": "Xilonen",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "hp_"
+   "stat": "hp_",
+   "requires": {
+    "elements": [
+     "hydro"
+    ]
+   }
   },
   {
    "sourceType": "character",
