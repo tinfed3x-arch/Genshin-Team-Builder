@@ -12,6 +12,7 @@ import {
 } from "./genshin";
 import { getHexereiData } from "./hexerei";
 import { getRevelationData } from "./revelation";
+import { MOONSIGN_CHARACTERS, RESONANCES } from "./resonance";
 
 // ---------------------------------------------------------------------------
 // Target side: what a hit scales on
@@ -172,7 +173,7 @@ export const getHits = (character: string, elementOverride?: DamageElement | nul
 // Buff side
 // ---------------------------------------------------------------------------
 
-export type SourceType = "character" | "weapon" | "artifact";
+export type SourceType = "character" | "weapon" | "artifact" | "team";
 export type GoBuff = {
   sourceType: SourceType;
   source: string;
@@ -182,7 +183,65 @@ export type GoBuff = {
 };
 
 export const GO_SOURCE = goData.source;
-export const ALL_BUFFS: GoBuff[] = goData.buffs as GoBuff[];
+
+// ---------------------------------------------------------------------------
+// Team bonuses: Elemental Resonance and Moonsign (values from GO's
+// Resonance sheet and Moonsign data; text from src/lib/resonance.ts)
+// ---------------------------------------------------------------------------
+
+export type TeamBonus = {
+  /** Resonance id from src/lib/resonance.ts, or "moonsign". */
+  id: string;
+  name: string;
+  /** What the party needs, e.g. "2 Pyro characters". */
+  needs: string;
+  /** Element the party needs two of (resonances only). */
+  element?: DamageElement;
+  color: string;
+  description: string;
+  stats: string[];
+};
+
+const resonance = (id: string, stats: string[], needs: string, element?: DamageElement): TeamBonus => {
+  const r = RESONANCES.find((x) => x.id === id)!;
+  return { id, name: r.name, needs, element, color: r.iconColor, description: r.description, stats };
+};
+
+export const TEAM_BONUSES: TeamBonus[] = [
+  resonance("pyro", ["atk_"], "2 Pyro characters", "pyro"),
+  resonance("hydro", ["hp_"], "2 Hydro characters", "hydro"),
+  resonance("cryo", ["critRate_"], "2 Cryo characters", "cryo"),
+  resonance("electro", ["particles"], "2 Electro characters", "electro"),
+  resonance("geo", ["all_dmg_", "geo_enemyRes_", "shield_"], "2 Geo characters", "geo"),
+  resonance("dendro", ["eleMas"], "2 Dendro characters", "dendro"),
+  resonance("anemo", ["cdRed_", "staminaDec_", "moveSPD_"], "2 Anemo characters", "anemo"),
+  resonance("protective", ["allRes_"], "4 different elements"),
+  {
+    id: "moonsign",
+    name: "Moonsign: Ascendant Gleam",
+    needs: "2 Moonsign characters",
+    color: "#D8B4FE",
+    description:
+      "With 2 or more Moonsign characters (" +
+      [...MOONSIGN_CHARACTERS].sort().join(", ") +
+      ") the party gains Ascendant Gleam. After a non-Moonsign character casts an Elemental Skill or Burst, Lunar Reaction DMG for the party rises based on that character's ATK, HP, DEF or Elemental Mastery (up to 36%).",
+    stats: ["lunarcharged_dmg_", "lunarbloom_dmg_", "lunarcrystallize_dmg_"],
+  },
+];
+
+const TEAM_BUFFS: GoBuff[] = TEAM_BONUSES.flatMap((t) =>
+  t.stats.map((stat) => ({
+    sourceType: "team" as const,
+    source: t.name,
+    talent: t.id === "moonsign" ? "moonsign" : "resonance",
+    constellation: null,
+    stat,
+  })),
+);
+
+export const getTeamBonus = (name: string): TeamBonus | undefined => TEAM_BONUSES.find((t) => t.name === name);
+
+export const ALL_BUFFS: GoBuff[] = [...(goData.buffs as GoBuff[]), ...TEAM_BUFFS];
 
 export type Category =
   | "scaling"
@@ -301,6 +360,8 @@ export const classify = (stat: string, hit: Hit): Classified => {
     return { category: "reaction", label: "Elemental Mastery", relevant: el !== "physical" };
   }
   if (stat === "enerRech_") return { category: "energy", label: "Energy Recharge", relevant: true };
+  if (stat === "particles") return { category: "energy", label: "Electro particles from reactions", relevant: true };
+  if (stat === "allRes_") return { category: "utility", label: "All RES +15%", relevant: true };
   if (stat === "critRate_" || stat === "critDMG_")
     return { category: "crit", label: stat === "critRate_" ? "CRIT Rate" : "CRIT DMG", relevant: true };
   if (stat === "all_dmg_") return { category: "universal", label: "DMG%", relevant: true };
@@ -389,6 +450,8 @@ export type SynergyOptions = {
   /** Constellation per owned character; overrides maxConstellation. */
   constellationOf?: (name: string) => number | null;
   showUtility: boolean;
+  /** Include Elemental Resonance and Moonsign bonuses. */
+  includeTeam?: boolean;
   /**
    * For a Manekin / Manekina target: their element. A Traveler in the same
    * party always shares it, so other Traveler forms are left out.
@@ -420,7 +483,9 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
       if (opts.ownedWeapons && !opts.ownedWeapons.has(b.source)) continue;
     }
     if (b.sourceType === "artifact" && !opts.includeArtifacts) continue;
-    if (!knownSource(b)) continue;
+    if (b.sourceType === "team") {
+      if (opts.includeTeam === false) continue;
+    } else if (!knownSource(b)) continue;
 
     const c = classify(b.stat, hit);
     if (!c.relevant) continue;
@@ -441,7 +506,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
       });
     }
   }
-  const typeOrder: Record<SourceType, number> = { character: 0, weapon: 1, artifact: 2 };
+  const typeOrder: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3 };
   return CATEGORY_ORDER.filter((c) => groups.has(c)).map((category) => ({
     category,
     findings: [...groups.get(category)!.values()].sort(
@@ -469,6 +534,7 @@ const GO_TALENT_TO_DB: Record<string, string> = {
 export const talentTag = (ref: SourceRef): string => {
   if (ref.sourceType === "weapon") return "Weapon";
   if (ref.sourceType === "artifact") return ref.talent === "set2" ? "2-piece" : "4-piece";
+  if (ref.sourceType === "team") return ref.talent === "moonsign" ? "Team bonus" : "Resonance";
   const t = ref.talent;
   if (t.startsWith("constellation")) return `C${t.slice(-1)}`;
   return (
@@ -486,6 +552,10 @@ export const talentTag = (ref: SourceRef): string => {
 };
 
 export const sourceText = (ref: SourceRef): { title: string; text: string } | null => {
+  if (ref.sourceType === "team") {
+    const t = getTeamBonus(ref.source);
+    return t ? { title: "Effect", text: t.description } : null;
+  }
   if (ref.sourceType === "weapon") {
     const w = getWeaponData(ref.source);
     if (!w) return null;

@@ -19,9 +19,9 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   community guide for each character.
 - Synergy Finder (`/synergy`): pick a character and one of their hits; it
   reads what the hit scales on (ATK / HP / DEF / EM, attack type, element)
-  and lists the teammates, weapons and artifact sets whose party buffs help
-  it, grouped by category (scaling stat, elemental DMG%, talent DMG%,
-  universal DMG%, CRIT, flat DMG, RES/DEF shred, reactions, energy, utility).
+  and lists the teammates, weapons, artifact sets, Elemental Resonances and
+  Moonsign bonus whose party buffs help it, grouped by category (scaling
+  stat, elemental DMG%, talent DMG%, universal DMG%, CRIT, flat DMG, RES/DEF shred, reactions, energy, utility).
   Filters for teammate constellations and your inventory. Kits that infuse
   their own attacks (Arlecchino, Yoimiya, Navia...) default to their element.
 - Inventory profiles: keep separate owned characters / weapons /

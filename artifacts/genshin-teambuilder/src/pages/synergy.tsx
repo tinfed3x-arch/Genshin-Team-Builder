@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "wouter";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Moon, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -37,11 +37,14 @@ import {
   type Finding,
   type Hit,
   findSynergies,
+  getCharacterElement,
   getHits,
+  getTeamBonus,
   sourceText,
   talentTag,
 } from "@/lib/synergy";
 import { MANEKIN_ELEMENTS, isManekin } from "@/lib/manekin";
+import { MOONSIGN_CHARACTERS } from "@/lib/resonance";
 
 const mondstadtBackground = `${import.meta.env.BASE_URL}images/mondstadt-aerial.jpg`;
 const STORAGE_KEY = "genshin-teambuilder.synergy.v1";
@@ -52,6 +55,7 @@ type Saved = {
   includeWeapons: boolean;
   includeArtifacts: boolean;
   showUtility: boolean;
+  includeTeam: boolean;
   maxConstellation: number;
   ownedOnly: boolean;
   /** Element for a Manekin / Manekina target (follows the Traveler in game). */
@@ -64,6 +68,7 @@ const DEFAULTS: Saved = {
   includeWeapons: true,
   includeArtifacts: true,
   showUtility: false,
+  includeTeam: true,
   maxConstellation: 0,
   ownedOnly: false,
   manekinElement: "Anemo",
@@ -85,6 +90,15 @@ const hitLabel = (h: Hit) =>
   `${h.talentName} · ${h.label} (${h.scalings.map((s) => STAT_LABEL[s]).join(" + ")})`;
 
 function SourceIcon({ f }: { f: Finding }) {
+  if (f.sourceType === "team") {
+    const t = getTeamBonus(f.source);
+    const Icon = t?.id === "moonsign" ? Moon : Zap;
+    return (
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted/40" aria-hidden>
+        <Icon className="h-5 w-5" style={{ color: t?.color }} />
+      </div>
+    );
+  }
   const src =
     f.sourceType === "character"
       ? getCharacterIcon(f.source)
@@ -103,7 +117,17 @@ function SourceIcon({ f }: { f: Finding }) {
   );
 }
 
-function FindingRow({ f }: { f: Finding }) {
+/** For a team bonus: what the party needs, and whether the target counts. */
+const teamNeeds = (f: Finding, target: string | null, targetElement: DamageElement | null): string | null => {
+  if (f.sourceType !== "team") return null;
+  const t = getTeamBonus(f.source);
+  if (!t) return null;
+  const counts =
+    (t.element && t.element === targetElement) || (t.id === "moonsign" && target && MOONSIGN_CHARACTERS.has(target));
+  return `Needs ${t.needs}${counts ? " (this character counts as one)" : ""}`;
+};
+
+function FindingRow({ f, needs }: { f: Finding; needs?: string | null }) {
   const [open, setOpen] = React.useState(false);
   const text = open ? sourceText(f) : null;
   return (
@@ -130,6 +154,7 @@ function FindingRow({ f }: { f: Finding }) {
               </Badge>
             ))}
           </div>
+          {needs && <p className="mt-1 text-[11px] text-muted-foreground">{needs}</p>}
         </div>
         <ChevronDown
           className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")}
@@ -176,6 +201,12 @@ export default function Synergy() {
         : [],
     [saved.target, targetIsManekin, saved.manekinElement],
   );
+  // The target's own element, for "counts toward the resonance" notes.
+  const targetElement: DamageElement | null = saved.target
+    ? targetIsManekin
+      ? (saved.manekinElement.toLowerCase() as DamageElement)
+      : getCharacterElement(saved.target)
+    : null;
   const baseHit = hits.find((h) => h.id === saved.hitId) ?? hits[0] ?? null;
 
   // Per-hit overrides for edge cases (infusions, kits that relabel attacks).
@@ -201,6 +232,7 @@ export default function Synergy() {
             includeWeapons: saved.includeWeapons,
             includeArtifacts: saved.includeArtifacts,
             showUtility: saved.showUtility,
+            includeTeam: saved.includeTeam,
             maxConstellation: saved.maxConstellation,
             ownedCharacters: ownedOnly ? ownedChars : null,
             ownedWeapons: ownedOnly && ownedWeapons.size > 0 ? ownedWeapons : null,
@@ -228,8 +260,8 @@ export default function Synergy() {
               Synergy Finder
             </h1>
             <p className="text-muted-foreground text-sm md:text-base">
-              Pick a character and the hit you're building around to see which teammates, weapons and
-              artifact sets buff it.
+              Pick a character and the hit you're building around to see which teammates, weapons,
+              artifact sets and team bonuses buff it.
             </p>
           </div>
           <div className="flex flex-wrap justify-center md:justify-end gap-2">
@@ -417,6 +449,13 @@ export default function Synergy() {
                     set: (v: boolean) => update({ includeArtifacts: v }),
                   },
                   {
+                    id: "team",
+                    label: "Resonance & team bonuses",
+                    hint: "Elemental Resonance and Moonsign. Each lists what the party needs.",
+                    checked: saved.includeTeam,
+                    set: (v: boolean) => update({ includeTeam: v }),
+                  },
+                  {
                     id: "utility",
                     label: "Utility buffs",
                     hint: "ATK SPD, shields, healing, stamina and similar.",
@@ -470,7 +509,11 @@ export default function Synergy() {
                 <CardContent>
                   <ul className="grid items-start gap-2 md:grid-cols-2">
                     {findings.map((f) => (
-                      <FindingRow key={`${f.sourceType}|${f.source}|${f.talent}`} f={f} />
+                      <FindingRow
+                        key={`${f.sourceType}|${f.source}|${f.talent}`}
+                        f={f}
+                        needs={teamNeeds(f, saved.target, targetElement)}
+                      />
                     ))}
                   </ul>
                 </CardContent>
