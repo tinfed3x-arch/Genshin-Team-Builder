@@ -430,7 +430,20 @@ const reqOf = (node, decls) => {
 // (Large Wind Spirit: "nearby Hexerei party members" get the bigger bonus).
 const HEXEREI_BONUS_OVERRIDES = new Set(["Sucrose|lockedPassive"]);
 
+// Swirl bonuses that only boost one swirled element; GO writes them as plain
+// swirl_dmg_. The app names the element in the label.
+const SWIRL_ELEMENT = {
+  // Revelation: "Cryo Swirl and Stellar Swirl reaction DMG dealt is increased by 50%".
+  "Qiqi|lockedPassive|swirl_dmg_": "cryo",
+  // C6 (Radiance: Stellar Swirl): "Cryo Swirl, Stellar Swirl reaction DMG increased by 40%".
+  "Diona|constellation6|swirl_dmg_": "cryo",
+  // C1: "Hydro Swirl DMG increases by 15%".
+  "Mona|constellation1|swirl_dmg_": "hydro",
+};
+
 const pushBuff = (b) => {
+  const swirlEl = SWIRL_ELEMENT[[b.source, b.talent, b.stat].join("|")];
+  if (swirlEl) b.variant = swirlEl;
   if (HEXEREI_BONUS_OVERRIDES.has(`${b.source}|${b.talent}`)) b.hexereiBonus = true;
   if (!b.hexereiBonus) delete b.hexereiBonus;
   if (b.requires?.selfOnly) return; // holder only: not a party buff
@@ -464,6 +477,93 @@ const pushBuff = (b) => {
 
 const AUTO_MOVES = { normal: "normal", charged: "charged", plunging_collision: "plunging", plunging_impact: "plunging" };
 const DMG_FNS = new Set(["dmgNode", "customDmgNode", "plungingDmgNodes", "splitScaleDmgNode"]);
+// ---------------------------------------------------------------------------
+// Reaction hits: talent rows that deal Lunar / Stellar reaction DMG instead of
+// ordinary DMG (lunarDmgNode / stellarDmgNode / stellarTalentDmgNode, e.g.
+// Zibai's Spirit Steed's Stride 2nd hit). GO's damage formula for those uses
+// the reaction's own bonuses, not Elemental / talent DMG%.
+// GO's dm values index skillParam_gen.<auto|skill|burst>[n], which is the
+// game's {param n+1} that genshin-db's talent rows reference, so the result
+// is keyed combat1/2/3 -> param number.
+// ---------------------------------------------------------------------------
+
+const REACTION_NODES = new Set(["lunarDmgNode", "stellarDmgNode", "stellarTalentDmgNode"]);
+const REACTION_KEYS = new Set(["lunarcharged", "lunarbloom", "lunarcrystallize", "stellarconduct", "stellarswirl"]);
+const LUNAR_ELEMENT = { lunarcharged: "electro", lunarbloom: "dendro", lunarcrystallize: "geo" };
+const TALENT_COMBAT = { auto: "combat1", skill: "combat2", burst: "combat3" };
+
+// Replays the counters in `const dm = { skill: { a: skillParam_gen.skill[++s] } }`
+// to find which skillParam_gen index each dm path reads.
+const dmParamIndex = (sf, decls) => {
+  let dm = decls.get("dm");
+  while (dm && (ts.isAsExpression(dm) || ts.isSatisfiesExpression?.(dm) || ts.isParenthesizedExpression(dm))) dm = dm.expression; // `{...} as const`
+  if (!dm || !ts.isObjectLiteralExpression(dm)) return null;
+  const env = {};
+  walk(sf, (n) => {
+    if (!ts.isVariableDeclaration(n) || !ts.isIdentifier(n.name) || !n.initializer || n.pos > dm.pos) return;
+    const t = n.initializer.getText();
+    if (/^-?\d+$/.test(t)) env[n.name.text] = Number(t);
+  });
+  const evalIndex = (e) => {
+    if (ts.isParenthesizedExpression(e)) return evalIndex(e.expression);
+    if (ts.isNumericLiteral(e)) return Number(e.text);
+    if (ts.isIdentifier(e)) return env[e.text];
+    if (ts.isPrefixUnaryExpression(e) && ts.isIdentifier(e.operand) && e.operator === ts.SyntaxKind.PlusPlusToken)
+      return (env[e.operand.text] += 1);
+    if (ts.isPostfixUnaryExpression(e) && ts.isIdentifier(e.operand) && e.operator === ts.SyntaxKind.PlusPlusToken)
+      return env[e.operand.text]++;
+    if (ts.isBinaryExpression(e) && ts.isIdentifier(e.left) && e.operatorToken.kind === ts.SyntaxKind.PlusEqualsToken)
+      return (env[e.left.text] += Number(e.right.getText()));
+    if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken) return evalIndex(e.left) + evalIndex(e.right);
+    return NaN;
+  };
+  const out = new Map(); // "skill.stride2Dmg" -> { talent: "skill", index: 1 }
+  const visit = (node, path) => {
+    if (ts.isElementAccessExpression(node) && /^skillParam_gen\.(auto|skill|burst|passive\d?|constellation\d|lockedPassive)$/.test(node.expression.getText())) {
+      const talent = node.expression.name.text;
+      const index = evalIndex(node.argumentExpression);
+      if (path.length && !out.has(path.join("."))) out.set(path.join("."), { talent, index });
+      return;
+    }
+    if (ts.isPropertyAssignment(node)) return visit(node.initializer, [...path, propName(node)]);
+    // hitArr entries aren't addressable as dm.normal.hitArr; mark them so a
+    // dm.normal.hitArr reference never matches the first entry.
+    if (ts.isArrayLiteralExpression(node)) return ts.forEachChild(node, (c) => visit(c, [...path, "[]"]));
+    ts.forEachChild(node, (c) => visit(c, path));
+  };
+  visit(dm, []);
+  return out;
+};
+
+const readReactionHits = (sf, decls) => {
+  let params = null;
+  const out = {};
+  // Rows GO also computes as ordinary DMG: the reaction version is a Witch's
+  // Revelation alternate (Wriothesley, Traveler (Cryo) Charged Attack), so the
+  // row stays an ordinary hit.
+  const ordinary = new Set();
+  walk(sf, (n) => {
+    if (ts.isCallExpression(n) && DMG_FNS.has(calleeName(n)))
+      for (const m of n.getText().matchAll(/\bdm\.(\w+)\.(\w+)/g)) ordinary.add(`${m[1]}.${m[2]}`);
+  });
+  walk(sf, (n) => {
+    if (!ts.isCallExpression(n) || !REACTION_NODES.has(calleeName(n))) return;
+    const strings = n.arguments.filter(ts.isStringLiteral).map((s) => s.text);
+    const reaction = strings.find((s) => REACTION_KEYS.has(s));
+    if (!reaction) return;
+    const element = LUNAR_ELEMENT[reaction] ?? strings[strings.indexOf(reaction) + 1];
+    const ref = n.getText().match(/\bdm\.(\w+)\.(\w+)/);
+    if (!ref || ordinary.has(`${ref[1]}.${ref[2]}`)) return;
+    params ??= dmParamIndex(sf, decls);
+    const p = params?.get(`${ref[1]}.${ref[2]}`);
+    const combat = p && TALENT_COMBAT[p.talent];
+    if (!combat || !Number.isInteger(p.index)) return;
+    (out[combat] ??= {})[p.index + 1] = { reaction, element };
+  });
+  return Object.keys(out).length ? out : null;
+};
+
+const reactionHits = {};
 const selfInfusion = {};
 
 const elementIn = (text, fallback) => {
@@ -550,6 +650,8 @@ for (const key of readdirSync(charDir)) {
   const sections = readSections(sf, /TalentSheet/);
   const infusion = readSelfInfusion(sf, decls);
   if (Object.keys(infusion).length) selfInfusion[name] = infusion;
+  const rh = readReactionHits(sf, decls);
+  if (rh) reactionHits[name] = rh;
   for (const { stat, node } of readTeamBuff(sf, decls).flatMap((e) => splitSum(e.node, decls).map((node) => ({ ...e, node })))) {
     const gate = gateOf(node, decls);
     // The talent whose numbers the buff reads (dm.passive2.x, dm.burst.y) is
@@ -711,6 +813,7 @@ const out = {
   buffs,
   witch: { hexerei, revelation },
   selfInfusion,
+  reactionHits,
 };
 writeFileSync(OUT_PATH, JSON.stringify(out, null, 1) + "\n");
 
@@ -720,6 +823,7 @@ console.log(`GO ${goCommit.slice(0, 10)} (${goCommitDate})`);
 console.log(`Sheets: ${charSheets} characters, ${weaponSheets} weapons, ${artifactSheets} artifact sets`);
 console.log(`Party buffs: ${buffs.length} (${new Set(buffs.map((b) => b.source)).size} sources)`);
 console.log(`Restricted buffs: ${buffs.filter((b) => b.requires).map((b) => `${b.source}/${b.talent}/${b.stat}=${JSON.stringify(b.requires)}`).join("  ")}`);
+console.log(`Reaction hits: ${Object.entries(reactionHits).map(([n, r]) => `${n}(${Object.values(r).reduce((a, x) => a + Object.keys(x).length, 0)})`).join(", ")}`);
 console.log(`Self-infusing kits: ${Object.keys(selfInfusion).length}`);
 console.log(`Witch passives: ${Object.keys(hexerei).length} Hexerei, ${Object.keys(revelation).length} Revelation`);
 if (process.argv.includes("--stats"))

@@ -26,7 +26,12 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   or Moonsign characters, per Genshin Optimizer) are hidden when the target
   does not qualify. Buffs with a bigger Hexerei-only version (Albedo's and
   Sucrose's Witch passives, Sucrose C6, Angelos Heptades) are marked
-  "Stronger for Hexerei" when the target is Hexerei. A few party effects Genshin Optimizer doesn't model
+  "Stronger for Hexerei" when the target is Hexerei. Hits that deal Lunar
+  or Stellar reaction DMG (Zibai's Spirit Steed's Stride 2nd hit, Flins'
+  Lunar-Charged burst phases) are marked and only list what Genshin
+  Optimizer's reaction formula uses (the reaction's own bonuses, CRIT, EM,
+  RES shred), and Swirl bonuses limited to one element say so ("Cryo
+  Swirl"). A few party effects Genshin Optimizer doesn't model
   (flat Energy restores such as Raiden's burst or Scholar, Raiden C6's
   Burst CD cut, Wriothesley C4's ATK SPD, Kachina C4's DEF) are added by
   hand from the game text in `scripts/sync-go-data.mjs`.

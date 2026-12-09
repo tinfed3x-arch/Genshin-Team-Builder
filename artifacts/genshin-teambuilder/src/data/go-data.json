@@ -1168,7 +1168,8 @@
    "source": "Diona",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "swirl_dmg_"
+   "stat": "swirl_dmg_",
+   "variant": "cryo"
   },
   {
    "sourceType": "character",
@@ -2254,7 +2255,8 @@
    "source": "Mona",
    "talent": "constellation1",
    "constellation": 1,
-   "stat": "swirl_dmg_"
+   "stat": "swirl_dmg_",
+   "variant": "hydro"
   },
   {
    "sourceType": "character",
@@ -2893,7 +2895,8 @@
    "source": "Qiqi",
    "talent": "lockedPassive",
    "constellation": null,
-   "stat": "swirl_dmg_"
+   "stat": "swirl_dmg_",
+   "variant": "cryo"
   },
   {
    "sourceType": "character",
@@ -4807,6 +4810,220 @@
   "Yoimiya": {
    "normal": "pyro",
    "charged": "pyro"
+  }
+ },
+ "reactionHits": {
+  "Columbina": {
+   "combat1": {
+    "6": {
+     "reaction": "lunarbloom",
+     "element": "dendro"
+    }
+   },
+   "combat2": {
+    "3": {
+     "reaction": "lunarcharged",
+     "element": "electro"
+    },
+    "4": {
+     "reaction": "lunarbloom",
+     "element": "dendro"
+    },
+    "5": {
+     "reaction": "lunarcrystallize",
+     "element": "geo"
+    }
+   }
+  },
+  "Flins": {
+   "combat3": {
+    "2": {
+     "reaction": "lunarcharged",
+     "element": "electro"
+    },
+    "3": {
+     "reaction": "lunarcharged",
+     "element": "electro"
+    },
+    "6": {
+     "reaction": "lunarcharged",
+     "element": "electro"
+    },
+    "7": {
+     "reaction": "lunarcharged",
+     "element": "electro"
+    }
+   }
+  },
+  "Lauma": {
+   "combat2": {
+    "3": {
+     "reaction": "lunarbloom",
+     "element": "dendro"
+    }
+   }
+  },
+  "Linnea": {
+   "combat2": {
+    "2": {
+     "reaction": "lunarcrystallize",
+     "element": "geo"
+    },
+    "3": {
+     "reaction": "lunarcrystallize",
+     "element": "geo"
+    }
+   }
+  },
+  "Mitya": {
+   "combat1": {
+    "10": {
+     "reaction": "stellarconduct",
+     "element": "electro"
+    }
+   },
+   "combat2": {
+    "4": {
+     "reaction": "stellarconduct",
+     "element": "electro"
+    },
+    "5": {
+     "reaction": "stellarconduct",
+     "element": "electro"
+    }
+   }
+  },
+  "Nefer": {
+   "combat2": {
+    "9": {
+     "reaction": "lunarbloom",
+     "element": "dendro"
+    },
+    "10": {
+     "reaction": "lunarbloom",
+     "element": "dendro"
+    },
+    "11": {
+     "reaction": "lunarbloom",
+     "element": "dendro"
+    }
+   }
+  },
+  "Odette": {
+   "combat2": {
+    "3": {
+     "reaction": "stellarconduct",
+     "element": "cryo"
+    },
+    "4": {
+     "reaction": "stellarswirl",
+     "element": "cryo"
+    },
+    "6": {
+     "reaction": "stellarconduct",
+     "element": "cryo"
+    },
+    "7": {
+     "reaction": "stellarswirl",
+     "element": "cryo"
+    },
+    "9": {
+     "reaction": "stellarconduct",
+     "element": "cryo"
+    },
+    "10": {
+     "reaction": "stellarswirl",
+     "element": "cryo"
+    }
+   }
+  },
+  "Qiqi": {
+   "combat3": {
+    "7": {
+     "reaction": "stellarconduct",
+     "element": "cryo"
+    }
+   }
+  },
+  "Sandrone": {
+   "combat1": {
+    "6": {
+     "reaction": "stellarconduct",
+     "element": "cryo"
+    }
+   },
+   "combat2": {
+    "2": {
+     "reaction": "stellarconduct",
+     "element": "cryo"
+    },
+    "4": {
+     "reaction": "stellarswirl",
+     "element": "cryo"
+    }
+   },
+   "combat3": {
+    "3": {
+     "reaction": "stellarconduct",
+     "element": "cryo"
+    },
+    "6": {
+     "reaction": "stellarswirl",
+     "element": "cryo"
+    }
+   }
+  },
+  "Traveler (Cryo)": {
+   "combat3": {
+    "8": {
+     "reaction": "stellarconduct",
+     "element": "cryo"
+    },
+    "10": {
+     "reaction": "stellarswirl",
+     "element": "cryo"
+    }
+   }
+  },
+  "Vesna": {
+   "combat2": {
+    "5": {
+     "reaction": "stellarswirl",
+     "element": "anemo"
+    },
+    "7": {
+     "reaction": "stellarswirl",
+     "element": "anemo"
+    },
+    "9": {
+     "reaction": "stellarswirl",
+     "element": "anemo"
+    }
+   },
+   "combat3": {
+    "2": {
+     "reaction": "stellarswirl",
+     "element": "anemo"
+    }
+   }
+  },
+  "Zibai": {
+   "combat2": {
+    "2": {
+     "reaction": "lunarcrystallize",
+     "element": "geo"
+    },
+    "3": {
+     "reaction": "lunarcrystallize",
+     "element": "geo"
+    }
+   },
+   "combat3": {
+    "2": {
+     "reaction": "lunarcrystallize",
+     "element": "geo"
+    }
+   }
   }
  }
 }

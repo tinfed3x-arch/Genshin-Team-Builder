@@ -24,7 +24,7 @@ import {
   getWeaponIcon,
 } from "@/lib/genshin";
 import { getCharacterConstellation, useInventory } from "@/lib/inventory";
-import {
+import { reactionLabel,
   ATTACK_TYPES,
   ATTACK_TYPE_LABEL,
   CATEGORY_INFO,
@@ -447,6 +447,11 @@ export default function Synergy() {
                         {ELEMENT_LABEL[hit.element]}
                       </Badge>
                       <Badge variant="outline">{ATTACK_TYPE_LABEL[hit.attackType]}</Badge>
+                      {hit.reactions?.map((r) => (
+                        <Badge key={r} variant="secondary" title="This hit deals reaction DMG: it uses that reaction's bonuses, CRIT and EM, not Elemental or talent DMG%.">
+                          {reactionLabel(r)} DMG
+                        </Badge>
+                      ))}
                       {hit.infused && !elementOverride && (
                         <Badge variant="secondary" title="Their kit infuses this attack (e.g. during their Skill or Burst). Set Element to Physical if you're not using it.">
                           Kit infusion

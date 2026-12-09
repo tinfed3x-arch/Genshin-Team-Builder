@@ -76,7 +76,18 @@ export type Hit = {
   element: DamageElement;
   /** Element comes from the character's own infusion (stance, skill state). */
   infused?: boolean;
+  /**
+   * The hit deals Lunar / Stellar reaction DMG (Zibai's Spirit Steed's Stride
+   * 2nd hit, Flins' Lunar-Charged burst phases), per Genshin Optimizer. Such
+   * hits use the reaction's own bonuses, not Elemental / talent DMG%.
+   */
+  reactions?: string[];
 };
+
+// combat1/2/3 -> game {paramN} -> the reaction a talent row deals.
+const REACTION_HITS = (goData as {
+  reactionHits?: Record<string, Partial<Record<"combat1" | "combat2" | "combat3", Record<string, { reaction: string; element: DamageElement }>>>>;
+}).reactionHits ?? {};
 
 // Kits whose own Normal / Charged / Plunging Attacks can turn elemental,
 // extracted from Genshin Optimizer (C0, no Witch-passive gates).
@@ -154,7 +165,17 @@ export const getHits = (character: string, elementOverride?: DamageElement | nul
         hitElement = infusion;
         infused = true;
       }
+      // Rows that deal Lunar / Stellar DMG take that reaction's element.
+      const rowReactions = [...format.matchAll(/\{param(\d+)/g)]
+        .map((p) => REACTION_HITS[character]?.[talentKey]?.[p[1]])
+        .filter((r): r is { reaction: string; element: DamageElement } => !!r);
+      const reactions = rowReactions.length ? [...new Set(rowReactions.map((r) => r.reaction))] : undefined;
+      if (rowReactions.length) {
+        hitElement = rowReactions[0].element;
+        infused = false;
+      }
       hits.push({
+        reactions,
         id: `${talentKey}:${i}`,
         talentKey,
         talentName: String(talent?.name ?? ""),
@@ -182,6 +203,8 @@ export type GoBuff = {
   stat: string;
   /** Only these teammates receive it (from GO's target checks). */
   requires?: BuffRequirement;
+  /** The one swirled element a Swirl bonus covers (Qiqi: cryo). */
+  variant?: string;
   /** Everyone gets it, but Hexerei characters get a bigger version. */
   hexereiBonus?: boolean;
 };
@@ -326,8 +349,10 @@ const REACTION_SUFFIX: Record<string, string> = {
   critDMG_: "CRIT DMG",
   dmgInc: "flat DMG",
   specialDmg_: "special DMG",
-  directDmgInc: "flat DMG",
+  directDmgInc: "flat DMG (talent hits)",
 };
+
+export const reactionLabel = (key: string): string => REACTIONS[key]?.label ?? key;
 
 const TYPE_LABEL: Record<string, string> = {
   normal: "Normal Attack",
@@ -355,8 +380,34 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export type Classified = { category: Category; label: string; relevant: boolean };
 
-/** Classify a GO stat key and decide whether it helps this hit. */
-export const classify = (stat: string, hit: Hit): Classified => {
+const REACTION_STAT = /^([a-z]+?)(?:_([a-z]+))?_(dmg_|baseDmg_|critRate_|critDMG_|dmgInc|specialDmg_|directDmgInc)$/;
+
+/**
+ * Classify a GO stat key and decide whether it helps this hit. `variant` is
+ * the one swirled element a Swirl bonus is limited to (Qiqi: Cryo).
+ */
+export const classify = (stat: string, hit: Hit, variant?: string): Classified => {
+  const c = classifyStat(stat, hit, variant);
+  const m = stat.match(REACTION_STAT);
+  const family = m && REACTIONS[m[1]] ? m[1] : null;
+  if (!hit.reactions?.length) {
+    // "Direct" flat DMG only adds to talent hits that deal Lunar DMG
+    // (Illuga), not to reactions an ordinary hit triggers.
+    if (family && m![3] === "directDmgInc") return { ...c, relevant: false };
+    return c;
+  }
+  // A Lunar / Stellar hit uses GO's reaction formula: the scaling stat, EM,
+  // CRIT (general, the reaction's and its element's), the reaction's own
+  // DMG% / base / flat / special DMG, and RES shred of its element. Elemental,
+  // talent and universal DMG%, other flat DMG and DEF shred don't apply.
+  if (c.category === "energy" || c.category === "utility" || c.category === "scaling") return c;
+  if (stat === "eleMas" || stat === "critRate_" || stat === "critDMG_") return c;
+  if (family) return { ...c, relevant: hit.reactions.includes(family) && (!m![2] || m![2] === hit.element) };
+  if (new RegExp(`^${hit.element}_(critRate_|critDMG_|enemyRes_)$`).test(stat)) return { ...c, relevant: true };
+  return { ...c, relevant: false };
+};
+
+const classifyStat = (stat: string, hit: Hit, variant?: string): Classified => {
   const el = hit.element;
   const type = hit.attackType;
   let m: RegExpMatchArray | null;
@@ -390,15 +441,16 @@ export const classify = (stat: string, hit: Hit): Classified => {
     return { category: "talent", label: "Elemental Normal Attack DMG%", relevant: type === "normal" && el !== "physical" };
 
   // Reaction families first: "lunarcharged_dmg_" must not read as element+suffix.
-  if ((m = stat.match(/^([a-z]+?)(?:_([a-z]+))?_(dmg_|baseDmg_|critRate_|critDMG_|dmgInc|specialDmg_|directDmgInc)$/))) {
+  if ((m = stat.match(REACTION_STAT))) {
     const [, prefix, sub, suffix] = m;
     const reaction = REACTIONS[prefix];
     if (reaction) {
       const subEl = sub as DamageElement | undefined;
       const relevant = reaction.elements.includes(el) && (!subEl || subEl === el);
+      const name = variant && prefix === "swirl" ? `${cap(variant)} Swirl` : reaction.label;
       return {
         category: "reaction",
-        label: `${reaction.label}${subEl ? ` (${cap(subEl)})` : ""} ${REACTION_SUFFIX[suffix] ?? suffix}`,
+        label: `${name}${subEl ? ` (${cap(subEl)})` : ""} ${REACTION_SUFFIX[suffix] ?? suffix}`,
         relevant,
       };
     }
@@ -514,7 +566,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     } else if (!knownSource(b)) continue;
     if (b.requires && !receives(b.requires)) continue;
 
-    const c = classify(b.stat, hit);
+    const c = classify(b.stat, hit, b.variant);
     if (!c.relevant) continue;
     if (c.category === "utility" && !opts.showUtility) continue;
     let byKey = groups.get(c.category);
