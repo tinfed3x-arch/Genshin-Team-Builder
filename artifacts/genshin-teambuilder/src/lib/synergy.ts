@@ -546,6 +546,81 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
 };
 
 // ---------------------------------------------------------------------------
+// Grouping for display: one entry per source (a character, weapon, set or
+// team bonus), its talents as parts. Used per category, or across categories
+// for the "By teammate" view.
+// ---------------------------------------------------------------------------
+
+export type SourceEntry = {
+  sourceType: SourceType;
+  source: string;
+  /** One per talent / effect, labels merged across categories. */
+  parts: Finding[];
+  categories: Category[];
+};
+
+const TYPE_ORDER: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3 };
+const TALENT_ORDER = ["kit", "auto", "skill", "burst", "passive1", "passive2", "passive3", "lockedPassive", "weapon", "set2", "set4"];
+const talentRank = (f: Finding) => (f.constellation ?? 0) * 100 + Math.max(0, TALENT_ORDER.indexOf(f.talent));
+
+const collect = (items: { category: Category; finding: Finding }[]): SourceEntry[] => {
+  const bySource = new Map<string, SourceEntry & { byTalent: Map<string, Finding> }>();
+  for (const { category, finding: f } of items) {
+    const key = `${f.sourceType}|${f.source}`;
+    let e = bySource.get(key);
+    if (!e) bySource.set(key, (e = { sourceType: f.sourceType, source: f.source, parts: [], categories: [], byTalent: new Map() }));
+    if (!e.categories.includes(category)) e.categories.push(category);
+    const part = e.byTalent.get(f.talent);
+    if (!part) {
+      const copy = { ...f, labels: [...f.labels], restrictions: f.restrictions ? [...f.restrictions] : undefined };
+      e.byTalent.set(f.talent, copy);
+      e.parts.push(copy);
+      continue;
+    }
+    for (const l of f.labels) if (!part.labels.includes(l)) part.labels.push(l);
+    for (const r of f.restrictions ?? []) if (!part.restrictions?.includes(r)) part.restrictions = [...(part.restrictions ?? []), r];
+  }
+  return [...bySource.values()].map(({ byTalent: _, ...e }) => ({
+    ...e,
+    parts: e.parts.sort((a, b) => talentRank(a) - talentRank(b)),
+    categories: CATEGORY_ORDER.filter((c) => e.categories.includes(c)),
+  }));
+};
+
+const minConstellation = (e: SourceEntry) => Math.min(...e.parts.map((p) => p.constellation ?? 0));
+
+/** "By category": each category's findings merged into one entry per source. */
+export const groupByCategory = (results: CategoryResult[]): { category: Category; entries: SourceEntry[] }[] =>
+  results.map(({ category, findings }) => ({
+    category,
+    entries: collect(findings.map((finding) => ({ category, finding }))).sort(
+      (a, b) =>
+        TYPE_ORDER[a.sourceType] - TYPE_ORDER[b.sourceType] ||
+        minConstellation(a) - minConstellation(b) ||
+        a.source.localeCompare(b.source),
+    ),
+  }));
+
+/**
+ * "By teammate": one entry per source across every category. Characters with
+ * the most kinds of relevant buffs (then the most buffs) come first.
+ */
+export const groupBySource = (results: CategoryResult[]): Record<SourceType, SourceEntry[]> => {
+  const entries = collect(results.flatMap(({ category, findings }) => findings.map((finding) => ({ category, finding }))));
+  const labelCount = (e: SourceEntry) => e.parts.reduce((n, p) => n + p.labels.length, 0);
+  entries.sort(
+    (a, b) =>
+      b.categories.length - a.categories.length ||
+      labelCount(b) - labelCount(a) ||
+      minConstellation(a) - minConstellation(b) ||
+      a.source.localeCompare(b.source),
+  );
+  const out: Record<SourceType, SourceEntry[]> = { team: [], character: [], weapon: [], artifact: [] };
+  for (const e of entries) out[e.sourceType].push(e);
+  return out;
+};
+
+// ---------------------------------------------------------------------------
 // Source text (from genshin-db, or the Witch passive data)
 // ---------------------------------------------------------------------------
 
@@ -578,7 +653,13 @@ export const talentTag = (ref: SourceRef): string => {
   )[t] ?? t;
 };
 
+/** Source description, without genshin-db's **bold** markers. */
 export const sourceText = (ref: SourceRef): { title: string; text: string } | null => {
+  const t = rawSourceText(ref);
+  return t ? { title: t.title.replace(/\*\*/g, ""), text: t.text.replace(/\*\*/g, "") } : null;
+};
+
+const rawSourceText = (ref: SourceRef): { title: string; text: string } | null => {
   if (ref.sourceType === "team") {
     const t = getTeamBonus(ref.source);
     return t ? { title: "Effect", text: t.description } : null;

@@ -35,8 +35,12 @@ import {
   type AttackType,
   type DamageElement,
   type Finding,
+  type SourceEntry,
+  type SourceType,
   type Hit,
   findSynergies,
+  groupByCategory,
+  groupBySource,
   getCharacterElement,
   getHits,
   getTeamBonus,
@@ -56,6 +60,8 @@ type Saved = {
   includeArtifacts: boolean;
   showUtility: boolean;
   includeTeam: boolean;
+  /** Results grouped by buff category, or by teammate / source. */
+  view: "category" | "source";
   maxConstellation: number;
   ownedOnly: boolean;
   /** Element for a Manekin / Manekina target (follows the Traveler in game). */
@@ -69,6 +75,7 @@ const DEFAULTS: Saved = {
   includeArtifacts: true,
   showUtility: false,
   includeTeam: true,
+  view: "category",
   maxConstellation: 0,
   ownedOnly: false,
   manekinElement: "Anemo",
@@ -89,7 +96,7 @@ const elementColor = (el: DamageElement): string =>
 const hitLabel = (h: Hit) =>
   `${h.talentName} · ${h.label} (${h.scalings.map((s) => STAT_LABEL[s]).join(" + ")})`;
 
-function SourceIcon({ f }: { f: Finding }) {
+function SourceIcon({ f }: { f: { sourceType: SourceType; source: string } }) {
   if (f.sourceType === "team") {
     const t = getTeamBonus(f.source);
     const Icon = t?.id === "moonsign" ? Moon : Zap;
@@ -118,7 +125,7 @@ function SourceIcon({ f }: { f: Finding }) {
 }
 
 /** For a team bonus: what the party needs, and whether the target counts. */
-const teamNeeds = (f: Finding, target: string | null, targetElement: DamageElement | null): string | null => {
+const teamNeeds = (f: { sourceType: SourceType; source: string }, target: string | null, targetElement: DamageElement | null): string | null => {
   if (f.sourceType !== "team") return null;
   const t = getTeamBonus(f.source);
   if (!t) return null;
@@ -127,58 +134,113 @@ const teamNeeds = (f: Finding, target: string | null, targetElement: DamageEleme
   return `Needs ${t.needs}${counts ? " (this character counts as one)" : ""}`;
 };
 
-function FindingRow({ f, needs }: { f: Finding; needs?: string | null }) {
+function SourceRow({
+  entry,
+  needs,
+  showCategories,
+}: {
+  entry: SourceEntry;
+  needs?: string | null;
+  showCategories?: boolean;
+}) {
   const [open, setOpen] = React.useState(false);
-  const text = open ? sourceText(f) : null;
   return (
     <li className="rounded-md border border-border/50 bg-background/40">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-3 p-2 text-left"
+        className="flex w-full items-start gap-3 p-2 text-left"
         aria-expanded={open}
-        data-testid={`finding-${f.source}-${f.talent}`}
+        data-testid={`source-${entry.source}`}
       >
-        <SourceIcon f={f} />
+        <SourceIcon f={entry} />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="truncate font-medium">{f.source}</span>
-            <Badge variant="outline" className="text-[10px] px-1.5 py-0">
-              {talentTag(f)}
-            </Badge>
-          </div>
-          <div className="mt-1 flex flex-wrap gap-1">
-            {f.labels.map((l) => (
-              <Badge key={l} variant="secondary" className="text-[11px] px-1.5 py-0 font-normal">
-                {l}
-              </Badge>
+          <div className="truncate font-medium">{entry.source}</div>
+          {showCategories && (
+            <p className="text-[11px] text-muted-foreground">
+              {entry.categories.map((c) => CATEGORY_INFO[c].title).join(" · ")}
+            </p>
+          )}
+          <div className="mt-1 space-y-1">
+            {entry.parts.map((part) => (
+              <div key={part.talent} className="flex flex-wrap items-center gap-1">
+                <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                  {talentTag(part)}
+                </Badge>
+                {part.labels.map((l) => (
+                  <Badge key={l} variant="secondary" className="text-[11px] px-1.5 py-0 font-normal">
+                    {l}
+                  </Badge>
+                ))}
+                {part.restrictions?.map((r) => (
+                  <span key={r} className="w-full text-[11px] text-muted-foreground">
+                    {r} (this character qualifies)
+                  </span>
+                ))}
+              </div>
             ))}
           </div>
           {needs && <p className="mt-1 text-[11px] text-muted-foreground">{needs}</p>}
-          {f.restrictions?.map((r) => (
-            <p key={r} className="mt-1 text-[11px] text-muted-foreground">
-              {r} (this character qualifies)
-            </p>
-          ))}
         </div>
         <ChevronDown
-          className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")}
+          className={cn("mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")}
           aria-hidden
         />
       </button>
       {open && (
-        <div className="border-t border-border/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground whitespace-pre-line">
-          {text ? (
-            <>
-              <div className="mb-1 font-medium text-foreground">{text.title}</div>
-              {text.text}
-            </>
-          ) : (
-            "No description available."
-          )}
+        <div className="space-y-2 border-t border-border/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground whitespace-pre-line">
+          {entry.parts.map((part) => {
+            const text = sourceText(part);
+            return (
+              <div key={part.talent}>
+                <div className="mb-0.5 font-medium text-foreground">
+                  {entry.parts.length > 1 || part.sourceType === "character"
+                    ? `${talentTag(part)}${text ? ` · ${text.title}` : ""}`
+                    : text?.title}
+                </div>
+                {text ? text.text : "No description available."}
+              </div>
+            );
+          })}
         </div>
       )}
     </li>
+  );
+}
+
+const SOURCE_SECTIONS: { type: SourceType; title: string; hint: string }[] = [
+  { type: "character", title: "Teammates", hint: "Characters with the most kinds of buffs for this hit come first." },
+  { type: "team", title: "Team bonuses", hint: "Elemental Resonance and Moonsign." },
+  { type: "weapon", title: "Weapons", hint: "Party buffs from a teammate's weapon." },
+  { type: "artifact", title: "Artifact sets", hint: "Party buffs from a teammate's artifact set." },
+];
+
+function ResultCard({
+  title,
+  hint,
+  count,
+  children,
+}: {
+  title: string;
+  hint: string;
+  count: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <Card className="bg-card border-card-border shadow-lg">
+      <CardHeader className="pb-3">
+        <CardTitle className="flex items-baseline justify-between gap-3 text-lg">
+          <span>{title}</span>
+          <span className="text-xs font-normal text-muted-foreground">
+            {count} source{count === 1 ? "" : "s"}
+          </span>
+        </CardTitle>
+        <p className="text-xs text-muted-foreground">{hint}</p>
+      </CardHeader>
+      <CardContent>
+        <ul className="grid items-start gap-2 md:grid-cols-2">{children}</ul>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -486,6 +548,28 @@ export default function Synergy() {
           </div>
 
           <div className="space-y-4" data-testid="synergy-results">
+            {saved.target && results.length > 0 && (
+              <div className="flex items-center justify-end gap-2" role="group" aria-label="Group results">
+                <span className="text-xs text-muted-foreground">Group by</span>
+                {(
+                  [
+                    ["category", "Category"],
+                    ["source", "Teammate"],
+                  ] as const
+                ).map(([v, label]) => (
+                  <Button
+                    key={v}
+                    size="sm"
+                    variant={saved.view === v ? "default" : "outline"}
+                    aria-pressed={saved.view === v}
+                    onClick={() => update({ view: v })}
+                    data-testid={`synergy-view-${v}`}
+                  >
+                    {label}
+                  </Button>
+                ))}
+              </div>
+            )}
             {!saved.target && (
               <Card className="bg-card/80 border-card-border">
                 <CardContent className="py-10 text-center text-muted-foreground">
@@ -500,30 +584,38 @@ export default function Synergy() {
                 </CardContent>
               </Card>
             )}
-            {results.map(({ category, findings }) => (
-              <Card key={category} className="bg-card border-card-border shadow-lg">
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-baseline justify-between gap-3 text-lg">
-                    <span>{CATEGORY_INFO[category].title}</span>
-                    <span className="text-xs font-normal text-muted-foreground">
-                      {findings.length} source{findings.length === 1 ? "" : "s"}
-                    </span>
-                  </CardTitle>
-                  <p className="text-xs text-muted-foreground">{CATEGORY_INFO[category].hint}</p>
-                </CardHeader>
-                <CardContent>
-                  <ul className="grid items-start gap-2 md:grid-cols-2">
-                    {findings.map((f) => (
-                      <FindingRow
-                        key={`${f.sourceType}|${f.source}|${f.talent}`}
-                        f={f}
-                        needs={teamNeeds(f, saved.target, targetElement)}
+            {saved.view === "category"
+              ? groupByCategory(results).map(({ category, entries }) => (
+                  <ResultCard
+                    key={category}
+                    title={CATEGORY_INFO[category].title}
+                    hint={CATEGORY_INFO[category].hint}
+                    count={entries.length}
+                  >
+                    {entries.map((e) => (
+                      <SourceRow
+                        key={`${e.sourceType}|${e.source}`}
+                        entry={e}
+                        needs={teamNeeds(e, saved.target, targetElement)}
                       />
                     ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
+                  </ResultCard>
+                ))
+              : (() => {
+                  const bySource = groupBySource(results);
+                  return SOURCE_SECTIONS.filter((sec) => bySource[sec.type].length).map((sec) => (
+                    <ResultCard key={sec.type} title={sec.title} hint={sec.hint} count={bySource[sec.type].length}>
+                      {bySource[sec.type].map((e) => (
+                        <SourceRow
+                          key={`${e.sourceType}|${e.source}`}
+                          entry={e}
+                          needs={teamNeeds(e, saved.target, targetElement)}
+                          showCategories
+                        />
+                      ))}
+                    </ResultCard>
+                  ));
+                })()}
             <p className="text-[11px] text-muted-foreground">
               Buff data from{" "}
               <a className="underline" href={GO_SOURCE.repo} target="_blank" rel="noreferrer">

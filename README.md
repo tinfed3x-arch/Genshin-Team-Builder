@@ -25,6 +25,8 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   Buffs that only reach some teammates (an element, Hexerei or Moonsign
   characters, per Genshin Optimizer) are hidden when the target does not
   qualify.
+  Group results by category or by teammate (one card per character with
+  everything they give the hit, broadest first).
   Filters for teammate constellations and your inventory. Kits that infuse
   their own attacks (Arlecchino, Yoimiya, Navia...) default to their element.
 - Inventory profiles: keep separate owned characters / weapons /
