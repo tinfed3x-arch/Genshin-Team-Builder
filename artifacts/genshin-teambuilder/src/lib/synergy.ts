@@ -375,6 +375,8 @@ export const classify = (stat: string, hit: Hit): Classified => {
   }
   if (stat === "enerRech_") return { category: "energy", label: "Energy Recharge", relevant: true };
   if (stat === "particles") return { category: "energy", label: "Electro particles from reactions", relevant: true };
+  if (stat === "energyRestore") return { category: "energy", label: "Restores Energy", relevant: true };
+  if (stat === "burstCdRed") return { category: "energy", label: "Burst CD reduction", relevant: true };
   if (stat === "allRes_") return { category: "utility", label: "All RES +15%", relevant: true };
   if (stat === "critRate_" || stat === "critDMG_")
     return { category: "crit", label: stat === "critRate_" ? "CRIT Rate" : "CRIT DMG", relevant: true };

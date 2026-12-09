@@ -211,6 +211,19 @@
   },
   {
    "sourceType": "artifact",
+   "source": "Scholar",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "energyRestore",
+   "requires": {
+    "weapons": [
+     "bow",
+     "catalyst"
+    ]
+   }
+  },
+  {
+   "sourceType": "artifact",
    "source": "Scroll of the Hero of Cinder City",
    "talent": "set4",
    "constellation": null,
@@ -362,6 +375,13 @@
    "talent": "set4",
    "constellation": null,
    "stat": "shield_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "The Exile",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "energyRestore"
   },
   {
    "sourceType": "artifact",
@@ -670,6 +690,19 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "normalEle_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chevreuse",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "energyRestore",
+   "requires": {
+    "elements": [
+     "pyro",
+     "electro"
+    ]
+   }
   },
   {
    "sourceType": "character",
@@ -1061,6 +1094,13 @@
    "talent": "constellation2",
    "constellation": 2,
    "stat": "stellarconduct_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Cyno",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "energyRestore"
   },
   {
    "sourceType": "character",
@@ -1644,6 +1684,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Kachina",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "def_"
+  },
+  {
+   "sourceType": "character",
    "source": "Kaedehara Kazuha",
    "talent": "constellation2",
    "constellation": 2,
@@ -1784,10 +1831,24 @@
   },
   {
    "sourceType": "character",
+   "source": "Klee",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "energyRestore"
+  },
+  {
+   "sourceType": "character",
    "source": "Kujou Sara",
    "talent": "constellation6",
    "constellation": 6,
    "stat": "electro_critDMG_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kujou Sara",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "energyRestore"
   },
   {
    "sourceType": "character",
@@ -2427,6 +2488,13 @@
   {
    "sourceType": "character",
    "source": "Nicole",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "enemyDefIgn_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nicole",
    "talent": "passive1",
    "constellation": null,
    "stat": "atk"
@@ -2437,13 +2505,6 @@
    "talent": "skill",
    "constellation": null,
    "stat": "atk"
-  },
-  {
-   "sourceType": "character",
-   "source": "Nicole",
-   "talent": "skill",
-   "constellation": null,
-   "stat": "enemyDefIgn_"
   },
   {
    "sourceType": "character",
@@ -2727,6 +2788,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Ororon",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "energyRestore"
+  },
+  {
+   "sourceType": "character",
    "source": "Prune",
    "talent": "constellation6",
    "constellation": 6,
@@ -2832,9 +2900,23 @@
   {
    "sourceType": "character",
    "source": "Raiden Shogun",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "energyRestore"
+  },
+  {
+   "sourceType": "character",
+   "source": "Raiden Shogun",
    "talent": "constellation4",
    "constellation": 4,
    "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Raiden Shogun",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "burstCdRed"
   },
   {
    "sourceType": "character",
@@ -3545,6 +3627,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Venti",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "energyRestore"
+  },
+  {
+   "sourceType": "character",
    "source": "Vesna",
    "talent": "passive3",
    "constellation": null,
@@ -3640,6 +3729,13 @@
    "talent": "skill",
    "constellation": null,
    "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Wriothesley",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "atkSPD_"
   },
   {
    "sourceType": "character",
@@ -4227,6 +4323,13 @@
    "talent": "weapon",
    "constellation": null,
    "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Frostbreath",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "energyRestore"
   },
   {
    "sourceType": "weapon",

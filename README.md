@@ -24,7 +24,10 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   stat, elemental DMG%, talent DMG%, universal DMG%, CRIT, flat DMG, RES/DEF shred, reactions, energy, utility).
   Buffs that only reach some teammates (an element, weapon type, Hexerei
   or Moonsign characters, per Genshin Optimizer) are hidden when the target
-  does not qualify.
+  does not qualify. A few party effects Genshin Optimizer doesn't model
+  (flat Energy restores such as Raiden's burst or Scholar, Raiden C6's
+  Burst CD cut, Wriothesley C4's ATK SPD, Kachina C4's DEF) are added by
+  hand from the game text in `scripts/sync-go-data.mjs`.
   Group results by category or by teammate (one card per character with
   everything they give the hit, broadest first).
   Filters for teammate constellations and your inventory. Kits that infuse

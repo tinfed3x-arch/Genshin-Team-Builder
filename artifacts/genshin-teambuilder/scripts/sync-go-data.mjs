@@ -164,6 +164,10 @@ const gateOf = (node, decls, seen = new Set(), depth = 0) => {
     return next(args[2]);
   }
   if (SPINE_FIRST.has(name)) return next(args[0]);
+  // SheetUtil any(v, ...conds) = v if any cond holds (Nicole C6 DEF ignore):
+  // gated by v, or by the conds if every one of them is.
+  if (name === "any")
+    return strongest(next(args[0]), weakest(args.slice(1).map((a) => gateOf(a, decls, new Set(seen), depth + 1))));
   // The test can hold the gate too: equalStr(c6AndCorrectWep, 1, infusion)
   // (Bennett C6). Both must pass, so the later-unlocking gate wins.
   if (SPINE_VALUE.has(name)) return strongest(gateOf(args[0], decls, new Set(seen), depth + 1), next(args[2]));
@@ -238,7 +242,7 @@ const restrictOf = (node, decls, seen = new Set(), depth = 0) => {
     }
     return mergeReq(subjectReq, next(args[2]));
   }
-  if (SPINE_FIRST.has(name)) return next(args[0]);
+  if (SPINE_FIRST.has(name) || name === "any") return next(args[0]);
   if (SPINE_VALUE.has(name)) return mergeReq(restrictOf(args[0], decls, new Set(seen), depth + 1), next(args[2]));
   if (name === "prod") return args.reduce((acc, a) => mergeReq(acc, restrictOf(a, decls, new Set(seen), depth + 1)), null);
   if (SPINE_ANY.has(name)) {
@@ -588,6 +592,44 @@ for (const key of readdirSync(artifactDir)) {
     pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat, requires: restrictOf(node, decls) });
   }
 }
+
+// ---------------------------------------------------------------------------
+// Party buffs GO doesn't model (no teamBuff entry), written from the game
+// text. Found by checking every ability's text with a local model; each was
+// confirmed against the text by hand. energyRestore = flat Energy given to
+// others; burstCdRed = Elemental Burst cooldown cut for others.
+// ---------------------------------------------------------------------------
+
+const EXTRA_BUFFS = [
+  // A4 Aspect Sigil: the active member restores 3 Energy on Normal/Charged/Plunging hits.
+  ["character", "Ororon", "passive2", null, "energyRestore"],
+  // C1: an active character with Coordinated Tactics (Pyro/Electro-only party) recovers 6 Energy on Overloaded.
+  ["character", "Chevreuse", "constellation1", 1, "energyRestore", { elements: ["pyro", "electro"] }],
+  // C4: 3 Energy to all nearby party members except Cyno on Electro reactions.
+  ["character", "Cyno", "constellation4", 4, "energyRestore"],
+  // A4: Charged Attack CRITs give all party members 2 Energy.
+  ["character", "Klee", "passive2", null, "energyRestore"],
+  // A4: Tengu Juurai: Ambush restores 1.2 Energy per 100% ER to all party members.
+  ["character", "Kujou Sara", "passive2", null, "energyRestore"],
+  // Burst: Musou Isshin hits regenerate Energy for all nearby party members.
+  ["character", "Raiden Shogun", "burst", null, "energyRestore"],
+  // C6: Musou Isshin hits cut other party members' Burst CD by 1s (up to 5 times).
+  ["character", "Raiden Shogun", "constellation6", 6, "burstCdRed"],
+  // A4: 15 Energy to party members of the element Wind's Grand Ode absorbed.
+  ["character", "Venti", "passive2", null, "energyRestore"],
+  // C4: while off-field, overflow healing gives all party members 10% ATK SPD.
+  ["character", "Wriothesley", "constellation4", 4, "atkSPD_"],
+  // C4: the active character in the Turbo Drill Field gains up to 20% DEF.
+  ["character", "Kachina", "constellation4", 4, "def_"],
+  // 4pc: 2 Energy every 2s for 6s to all party members except the wearer after a Burst.
+  ["artifact", "The Exile", "set4", null, "energyRestore"],
+  // 4pc: 3 Energy to Bow and Catalyst users on picking up particles.
+  ["artifact", "Scholar", "set4", null, "energyRestore", { weapons: ["bow", "catalyst"] }],
+  // Passive: 6 Energy to the other party members after a Cryo/Hydro-related reaction.
+  ["weapon", "Frostbreath", "weapon", null, "energyRestore"],
+];
+for (const [sourceType, source, talent, constellation, stat, requires] of EXTRA_BUFFS)
+  pushBuff({ sourceType, source, goKey: source, talent, constellation, stat, ...(requires ? { requires } : {}) });
 
 // ---------------------------------------------------------------------------
 // Witch passives (GO `lockedPassive`)
