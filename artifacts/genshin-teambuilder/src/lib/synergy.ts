@@ -8,6 +8,7 @@ import {
   getEffectiveCharacterData,
   getTalentData,
   getWeaponData,
+  getFoods,
   stripHtml,
 } from "./genshin";
 import { HEXEREI_CHARACTERS, getHexereiData } from "./hexerei";
@@ -286,6 +287,8 @@ export type GoBuff = {
   stat: string;
   /** Only these teammates receive it (from GO's target checks). */
   requires?: BuffRequirement;
+  /** Only the weapon's wielder / the set's wearer gets it. */
+  self?: boolean;
   /** The one swirled element a Swirl bonus covers (Qiqi: cryo). */
   variant?: string;
   /** Everyone gets it, but Hexerei characters get a bigger version. */
@@ -601,6 +604,8 @@ export type SourceRef = {
   source: string;
   talent: string;
   constellation: number | null;
+  /** A weapon / artifact set's bonus to its own holder (equip it on the target). */
+  self?: boolean;
 };
 
 export type Finding = SourceRef & { labels: string[] };
@@ -658,6 +663,9 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
       if (opts.ownedWeapons && !opts.ownedWeapons.has(b.source)) continue;
     }
     if (b.sourceType === "artifact" && !opts.includeArtifacts) continue;
+    // A weapon's own bonus only counts if the target can wield it.
+    if (b.self && b.sourceType === "weapon" && getWeaponData(b.source)?.weaponType !== getEffectiveCharacterData(target)?.weaponType)
+      continue;
     if (b.sourceType === "team") {
       if (opts.includeTeam === false) continue;
     } else if (!knownSource(b)) continue;
@@ -668,7 +676,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     if (c.category === "utility" && !opts.showUtility) continue;
     let byKey = groups.get(c.category);
     if (!byKey) groups.set(c.category, (byKey = new Map()));
-    const key = [b.sourceType, b.source, b.talent].join("|");
+    const key = [b.sourceType, b.source, b.talent, b.self ? "self" : ""].join("|");
     let finding = byKey.get(key);
     if (finding) {
       if (!finding.labels.includes(c.label)) finding.labels.push(c.label);
@@ -678,6 +686,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
         source: b.source,
         talent: b.talent,
         constellation: b.constellation,
+        ...(b.self ? { self: true } : {}),
         labels: [c.label],
       };
       byKey.set(key, finding);
@@ -722,10 +731,11 @@ const collect = (items: { category: Category; finding: Finding }[]): SourceEntry
     let e = bySource.get(key);
     if (!e) bySource.set(key, (e = { sourceType: f.sourceType, source: f.source, parts: [], categories: [], byTalent: new Map() }));
     if (!e.categories.includes(category)) e.categories.push(category);
-    const part = e.byTalent.get(f.talent);
+    const partKey = `${f.talent}|${f.self ? "self" : ""}`;
+    const part = e.byTalent.get(partKey);
     if (!part) {
       const copy = { ...f, labels: [...f.labels] };
-      e.byTalent.set(f.talent, copy);
+      e.byTalent.set(partKey, copy);
       e.parts.push(copy);
       continue;
     }
@@ -785,8 +795,9 @@ const GO_TALENT_TO_DB: Record<string, string> = {
 };
 
 export const talentTag = (ref: SourceRef): string => {
-  if (ref.sourceType === "weapon") return "Weapon";
-  if (ref.sourceType === "artifact") return ref.talent === "set2" ? "2-piece" : "4-piece";
+  if (ref.sourceType === "weapon") return ref.self ? "Wielder only" : "Weapon";
+  if (ref.sourceType === "artifact")
+    return `${ref.talent === "set2" ? "2-piece" : "4-piece"}${ref.self ? " · wearer only" : ""}`;
   if (ref.sourceType === "team") return ref.talent === "moonsign" ? "Team bonus" : "Resonance";
   const t = ref.talent;
   if (t.startsWith("constellation")) return `C${t.slice(-1)}`;
@@ -838,4 +849,39 @@ const rawSourceText = (ref: SourceRef): { title: string; text: string } | null =
   const dbKey = GO_TALENT_TO_DB[t];
   const talent = dbKey ? getTalentData(ref.source)?.[dbKey] : null;
   return talent ? { title: String(talent.name), text: stripHtml(String(talent.description ?? "")) } : null;
+};
+
+// ---------------------------------------------------------------------------
+// Food
+// ---------------------------------------------------------------------------
+
+
+export type FoodFinding = {
+  /** "ATK +372, CRIT Rate +12%" for the stats that help this hit. */
+  effect: string;
+  labels: string[];
+  dishes: string[];
+};
+
+/** Dishes whose party buff helps this hit, grouped by identical effect, strongest first. */
+export const findFoodBuffs = (hit: Hit, showUtility: boolean): FoodFinding[] => {
+  const byEffect = new Map<string, FoodFinding & { score: number }>();
+  for (const f of getFoods()) {
+    const parts: { label: string; text: string; value: number }[] = [];
+    for (const e of f.effects) {
+      const c = classify(e.stat, hit);
+      if (!c.relevant || (c.category === "utility" && !showUtility)) continue;
+      const label = e.stat === "atk" || e.stat === "def" ? STAT_LABEL[e.stat as ScalingStat] : c.label;
+      parts.push({ label, text: `${label.replace(/%$/, "")} +${e.value}${e.pct ? "%" : ""}`, value: e.value });
+    }
+    if (!parts.length) continue;
+    const effect = parts.map((p) => p.text).join(", ");
+    let entry = byEffect.get(effect);
+    if (!entry) byEffect.set(effect, (entry = { effect, labels: parts.map((p) => p.label), dishes: [], score: 0 }));
+    entry.dishes.push(f.name);
+    entry.score = parts.length * 1000 + parts.reduce((n, p) => n + p.value, 0);
+  }
+  return [...byEffect.values()]
+    .sort((a, b) => b.score - a.score)
+    .map(({ score: _, ...e }) => e);
 };

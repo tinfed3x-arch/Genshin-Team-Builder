@@ -35,7 +35,10 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   (a "Reaction" picker), and the reactions a character triggers (Swirl per
   element, Overloaded, Bloom, Hyperbloom, Lunar reactions...) are listed as
   their own hits, each with only the buffs that reaction's damage uses.
-  A few party effects Genshin Optimizer doesn't model
+  Weapons and artifact sets also list what they give their own holder
+  ("wielder only" / "wearer only"; weapons only for the target's weapon
+  type), and a collapsible Food card lists the stat-boosting dishes
+  (from genshin-db) that help the hit. A few party effects Genshin Optimizer doesn't model
   (flat Energy restores such as Raiden's burst or Scholar, Raiden C6's
   Burst CD cut, Wriothesley C4's ATK SPD, Kachina C4's DEF) are added by
   hand from the game text in `scripts/sync-go-data.mjs`.

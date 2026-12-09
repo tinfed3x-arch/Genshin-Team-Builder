@@ -273,6 +273,39 @@ for (const k of Object.values(constellations))
 for (const w of Object.values(weapons)) strip(w, UNUSED.weapons);
 for (const a of Object.values(artifacts)) strip(a, UNUSED.artifacts);
 
+// Dishes that raise party stats ("Increases all party members' ATK by
+// 260–372 and CRIT Rate by 8–12% for 300s"): stat keys as Genshin Optimizer
+// names them, at the best (Delicious) value. Stamina / recovery dishes skipped.
+const FOOD_STATS = [
+  [/^ATK$/i, "atk"],
+  [/^DEF$/i, "def"],
+  [/^CRIT Rate$/i, "critRate_"],
+  [/^CRIT DMG$/i, "critDMG_"],
+  [/^Physical DMG$/i, "physical_dmg_"],
+  [/^Max HP$/i, "hp_"],
+  [/^Energy Recharge$/i, "enerRech_"],
+  [/^(Healing Bonus|healing effectiveness)$/i, "heal_"],
+  [/^Shield Strength$/i, "shield_"],
+];
+const foods = [];
+for (const name of GenshinDb.foods("names", { matchCategories: true }) ?? []) {
+  const f = GenshinDb.foods(name);
+  if (!f || !/Boosting Dish/.test(f.filterText ?? "")) continue;
+  const line = String(f.effect ?? "").split("\n")[0];
+  const m = line.match(/^Increases all party members' (.+?) for (\d+)s/);
+  if (!m) continue;
+  const effects = [];
+  for (const part of m[1].split(/,? and /)) {
+    const pm = part.trim().match(/^(.+?) by ([\d.]+)(?:[–-]([\d.]+))?(%?)$/);
+    const stat = pm && FOOD_STATS.find(([re]) => re.test(pm[1].trim()))?.[1];
+    if (!stat) continue;
+    effects.push({ stat, value: Number(pm[3] ?? pm[2]), pct: pm[4] === "%" });
+  }
+  if (effects.length) foods.push({ name: f.name, rarity: f.rarity ?? null, effects, duration: Number(m[2]) });
+}
+foods.sort((a, b) => a.name.localeCompare(b.name));
+console.log(`  ${foods.length} stat-boosting dishes`);
+
 const data = {
   characterNames,
   travelerForms: TRAVELER_FORMS,
@@ -284,6 +317,7 @@ const data = {
   constellations,
   weapons,
   artifacts,
+  foods,
 };
 
 mkdirSync(dirname(OUT_PATH), { recursive: true });

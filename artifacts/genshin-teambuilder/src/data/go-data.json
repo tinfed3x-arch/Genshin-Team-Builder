@@ -8,6 +8,38 @@
  "buffs": [
   {
    "sourceType": "artifact",
+   "source": "A Day Carved From Rising Winds",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "A Day Carved From Rising Winds",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Adventurer",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "hp",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Archaic Petra",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
    "source": "Archaic Petra",
    "talent": "set4",
    "constellation": null,
@@ -33,6 +65,142 @@
    "talent": "set4",
    "constellation": null,
    "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Aubade of Morningstar and Moon",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Aubade of Morningstar and Moon",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Aubade of Morningstar and Moon",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Aubade of Morningstar and Moon",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Aubade of Morningstar and Moon",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Aubade of Morningstar and Moon",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Aubade of Morningstar and Moon",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Aubade of Morningstar and Moon",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Berserker",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Blizzard Strayer",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Blizzard Strayer",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Bloodstained Chivalry",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "physical_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Bloodstained Chivalry",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Bloodstained Chivalry",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "staminaChargedDec_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Brave Heart",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Brave Heart",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Celestial Gift",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
   },
   {
    "sourceType": "artifact",
@@ -82,6 +250,62 @@
    "talent": "set4",
    "constellation": null,
    "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Crimson Witch of Flames",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Crimson Witch of Flames",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "burgeon_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Crimson Witch of Flames",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "burning_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Crimson Witch of Flames",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "melt_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Crimson Witch of Flames",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "overloaded_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Crimson Witch of Flames",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "vaporize_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Deepwood Memories",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
   },
   {
    "sourceType": "artifact",
@@ -92,10 +316,346 @@
   },
   {
    "sourceType": "artifact",
+   "source": "Defender's Will",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Defender's Will",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "anemo_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Defender's Will",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "cryo_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Defender's Will",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "dendro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Defender's Will",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Defender's Will",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "geo_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Defender's Will",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hydro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Defender's Will",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "pyro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Desert Pavilion Chronicle",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Desert Pavilion Chronicle",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "atkSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Desert Pavilion Chronicle",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Desert Pavilion Chronicle",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Desert Pavilion Chronicle",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "plunging_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Disenchantment in Deep Shadow",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Disenchantment in Deep Shadow",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Disenchantment in Deep Shadow",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "stellarconduct_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Disenchantment in Deep Shadow",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "superconduct_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Echoes of an Offering",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Echoes of an Offering",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "normal_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Emblem of Severed Fate",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Emblem of Severed Fate",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Finale of the Deep Galleries",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Finale of the Deep Galleries",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Finale of the Deep Galleries",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Flower of Paradise Lost",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Flower of Paradise Lost",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "bloom_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Flower of Paradise Lost",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "burgeon_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Flower of Paradise Lost",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hyperbloom_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Flower of Paradise Lost",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "lunarbloom_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Fragment of Harmonic Whimsy",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Fragment of Harmonic Whimsy",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Gambler",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Gilded Dreams",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Gilded Dreams",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Gladiator's Finale",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Gladiator's Finale",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Golden Troupe",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of Depth",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of Depth",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of Depth",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of the Furnace",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
    "source": "Heart of the Furnace",
    "talent": "set4",
    "constellation": null,
    "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Heart of the Furnace",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
   },
   {
    "sourceType": "artifact",
@@ -138,6 +698,30 @@
    "talent": "set4",
    "constellation": null,
    "stat": "pyro_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Husk of Opulent Dreams",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Husk of Opulent Dreams",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Instructor",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
   },
   {
    "sourceType": "artifact",
@@ -148,6 +732,46 @@
   },
   {
    "sourceType": "artifact",
+   "source": "Lavawalker",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "pyro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Lavawalker",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Long Night's Oath",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "plunging_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Lucky Dog",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "def",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Maiden Beloved",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "heal_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
    "source": "Maiden Beloved",
    "talent": "set4",
    "constellation": null,
@@ -155,10 +779,66 @@
   },
   {
    "sourceType": "artifact",
+   "source": "Marechaussee Hunter",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Marechaussee Hunter",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Marechaussee Hunter",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Martial Artist",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Martial Artist",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Night of the Sky's Unveiling",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
    "source": "Night of the Sky's Unveiling",
    "talent": "set4",
    "constellation": null,
    "stat": "anemo_dmg_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Night of the Sky's Unveiling",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
   },
   {
    "sourceType": "artifact",
@@ -204,10 +884,162 @@
   },
   {
    "sourceType": "artifact",
+   "source": "Nighttime Whispers in the Echoing Woods",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Nighttime Whispers in the Echoing Woods",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Noblesse Oblige",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
    "source": "Noblesse Oblige",
    "talent": "set4",
    "constellation": null,
    "stat": "atk_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Nymph's Dream",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Nymph's Dream",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Obsidian Codex",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Obsidian Codex",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Ocean-Hued Clam",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "heal_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Pale Flame",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "physical_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Pale Flame",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Resolution of Sojourner",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Resolution of Sojourner",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "charged_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Retracing Bolide",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "shield_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Retracing Bolide",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Retracing Bolide",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scarlet Proof",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scarlet Proof",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scarlet Proof",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "stellarswirl_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Scholar",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
   },
   {
    "sourceType": "artifact",
@@ -273,6 +1105,46 @@
   },
   {
    "sourceType": "artifact",
+   "source": "Shimenawa's Reminiscence",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Shimenawa's Reminiscence",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Shimenawa's Reminiscence",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Shimenawa's Reminiscence",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "plunging_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Silken Moon's Serenade",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
    "source": "Silken Moon's Serenade",
    "talent": "set4",
    "constellation": null,
@@ -330,6 +1202,14 @@
   {
    "sourceType": "artifact",
    "source": "Song of Days Past",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "heal_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Song of Days Past",
    "talent": "set4",
    "constellation": null,
    "stat": "burst_dmgInc"
@@ -365,6 +1245,14 @@
   {
    "sourceType": "artifact",
    "source": "Tenacity of the Millelith",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tenacity of the Millelith",
    "talent": "set4",
    "constellation": null,
    "stat": "atk_"
@@ -379,9 +1267,193 @@
   {
    "sourceType": "artifact",
    "source": "The Exile",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "The Exile",
    "talent": "set4",
    "constellation": null,
    "stat": "energyRestore"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundering Fury",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundering Fury",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "aggravate_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundering Fury",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "electrocharged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundering Fury",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "hyperbloom_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundering Fury",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "lunarcharged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundering Fury",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "overloaded_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundering Fury",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "stellarconduct_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundering Fury",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "superconduct_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundersoother",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "electro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Thundersoother",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tiny Miracle",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "anemo_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tiny Miracle",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "cryo_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tiny Miracle",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "dendro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tiny Miracle",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "electro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tiny Miracle",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "geo_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tiny Miracle",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "hydro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Tiny Miracle",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "pyro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Traveling Doctor",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "incHeal_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Unfinished Reverie",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Unfinished Reverie",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Vermillion Hereafter",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Viridescent Venerer",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
   },
   {
    "sourceType": "artifact",
@@ -410,6 +1482,62 @@
    "talent": "set4",
    "constellation": null,
    "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Viridescent Venerer",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "stellarswirl_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Viridescent Venerer",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "swirl_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Vourukasha's Glow",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Vourukasha's Glow",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Vourukasha's Glow",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Wanderer's Troupe",
+   "talent": "set2",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "artifact",
+   "source": "Wanderer's Troupe",
+   "talent": "set4",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -597,6 +1725,55 @@
    "talent": "constellation4",
    "constellation": 4,
    "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "aggravate_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "bloom_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "burgeon_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "burning_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "hyperbloom_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "lunarbloom_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "spread_dmg_"
   },
   {
    "sourceType": "character",
@@ -4210,10 +5387,186 @@
   },
   {
    "sourceType": "weapon",
+   "source": "\"The Catch\"",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "\"The Catch\"",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "\"Ultimate Overlord's Mega Magic Sword\"",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Teaspoon of Transcendence",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Teaspoon of Transcendence",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "stellarconduct_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Teaspoon of Transcendence",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "stellarswirl_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Blazing Suns",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Blazing Suns",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Floating Dreams",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Floating Dreams",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Floating Dreams",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Floating Dreams",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "A Thousand Floating Dreams",
    "talent": "weapon",
    "constellation": null,
    "stat": "eleMas"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Floating Dreams",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Floating Dreams",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Floating Dreams",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "A Thousand Floating Dreams",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Absolution",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Absolution",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Akuoumaru",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Alley Hunter",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Amos' Bow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Amos' Bow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4225,10 +5578,258 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Angelos' Heptades",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Aqua Simulacra",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Aqua Simulacra",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Aquila Favonia",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Astral Vulture's Crimson Plumage",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Astral Vulture's Crimson Plumage",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Astral Vulture's Crimson Plumage",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Athame Artis",
    "talent": "weapon",
    "constellation": null,
    "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Athame Artis",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Athame Artis",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Azurelight",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Azurelight",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Ballad of the Boundless Blue",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Ballad of the Boundless Blue",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Ballad of the Fjords",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Beacon of the Reed Sea",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Beacon of the Reed Sea",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Beyond the Chrysalis",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Beyond the Chrysalis",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "stellarswirl_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Black Tassel",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Blackcliff Agate",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Blackcliff Longsword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Blackcliff Pole",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Blackcliff Slasher",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Blackcliff Warbow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Blackmarrow Lantern",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "bloom_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Blackmarrow Lantern",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "lunarbloom_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Blade of Atonement",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Blade of Atonement",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Bloodsoaked Ruins",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Bloodsoaked Ruins",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "lunarcharged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Bloodtainted Greatsword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4263,6 +5864,14 @@
    "source": "Breezeborne Refrain",
    "talent": "weapon",
    "constellation": null,
+   "stat": "enerRech_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Breezeborne Refrain",
+   "talent": "weapon",
+   "constellation": null,
    "stat": "geo_dmg_"
   },
   {
@@ -4281,10 +5890,394 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Calamity of Eshu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity of Eshu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity of Eshu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity of Eshu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity Queller",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity Queller",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity Queller",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity Queller",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity Queller",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity Queller",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity Queller",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Calamity Queller",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Cashflow Supervision",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Cashflow Supervision",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atkSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Cashflow Supervision",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Cashflow Supervision",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Cashflow Supervision",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "stellarconduct_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Chain Breaker",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Chain Breaker",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Cinnabar Spindle",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Clash of Kings",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Clash of Kings",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Cloudforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Compound Bow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Compound Bow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atkSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Cool Steel",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Covenant of Frost and Snow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Crane's Echoing Call",
    "talent": "weapon",
    "constellation": null,
    "stat": "plunging_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Crimson Moon's Semblance",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Dark Iron Sword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Dawning Frost",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Deathmatch",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Deathmatch",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Disaster and Remorse",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Disaster and Remorse",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Disaster and Remorse",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Disaster and Remorse",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Dodoco Tales",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Dodoco Tales",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Dragon's Bane",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Earth Shaker",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Echoes of the Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Echoes of the Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Echoes of the Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Echoes of the Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Echoes of the Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Echoes of the Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Echoes of the Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Echoes of the Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4302,6 +6295,310 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Elegy for the End",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Emberwell",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Emberwell",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Emberwell",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Emberwell",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Emberwell",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Emberwell",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Emberwell",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Emberwell",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Emerald Orb",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Engulfing Lightning",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Engulfing Lightning",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Etherlight Spindlelute",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Everlasting Moonglow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "heal_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Everlasting Moonglow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Exaiphanes Blade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Exaiphanes Blade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fading Twilight",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fang of the Mountain King",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fang of the Mountain King",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Ferrous Shadow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Festering Desire",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Festering Desire",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Finale of the Deep",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Finale of the Deep",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flame-Forged Insight",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fleuve Cendre Ferryman",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fleuve Cendre Ferryman",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flower-Wreathed Feathers",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flowing Purity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flowing Purity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flowing Purity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flowing Purity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flowing Purity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flowing Purity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flowing Purity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Flute of Ezpitzal",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Footprint of the Rainbow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Forest Regalia",
    "talent": "weapon",
    "constellation": null,
@@ -4309,10 +6606,98 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Forged by the Golden Melody",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Forged by the Golden Melody",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Forged by the Golden Melody",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Forged by the Golden Melody",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Forged by the Golden Melody",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Forged by the Golden Melody",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Forged by the Golden Melody",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Forged by the Golden Melody",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Forged by the Golden Melody",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fractured Halo",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Fractured Halo",
    "talent": "weapon",
    "constellation": null,
    "stat": "lunarcharged_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Freedom-Sworn",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4347,7 +6732,87 @@
    "source": "Frostbreath",
    "talent": "weapon",
    "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Frostbreath",
+   "talent": "weapon",
+   "constellation": null,
    "stat": "energyRestore"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fruit of Fulfillment",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fruit of Fulfillment",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fruitful Hook",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fruitful Hook",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fruitful Hook",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "plunging_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Fruitful Hook",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "plunging_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Gest of the Mighty Wolf",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Gest of the Mighty Wolf",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Golden Frostbound Oath",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4361,7 +6826,23 @@
    "source": "Golden Frostbound Oath",
    "talent": "weapon",
    "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Golden Frostbound Oath",
+   "talent": "weapon",
+   "constellation": null,
    "stat": "lunarcrystallize_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Golden Frostbound Oath",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "lunarcrystallize_dmg_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4414,10 +6895,362 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Hamayumi",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hamayumi",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Haran Geppaku Futsu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Haran Geppaku Futsu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Haran Geppaku Futsu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Haran Geppaku Futsu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Haran Geppaku Futsu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Haran Geppaku Futsu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Haran Geppaku Futsu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Haran Geppaku Futsu",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Harbinger of Dawn",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Heretic's Molten Blade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hunter's Path",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hunter's Path",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hunter's Path",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hunter's Path",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hunter's Path",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hunter's Path",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hunter's Path",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hunter's Path",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Hymn of the Maelstrom",
    "talent": "weapon",
    "constellation": null,
    "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hymn of the Maelstrom",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "heal_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Hymn of the Maelstrom",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Ibis Piercer",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Iron Sting",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Jade Vista",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Jade Vista",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Jadefall's Splendor",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Jadefall's Splendor",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Jadefall's Splendor",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Jadefall's Splendor",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Jadefall's Splendor",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Jadefall's Splendor",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Jadefall's Splendor",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagotsurube Isshin",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagura's Verity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagura's Verity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagura's Verity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagura's Verity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagura's Verity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagura's Verity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagura's Verity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagura's Verity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kagura's Verity",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "stellarconduct_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Katsuragikiri Nagamasa",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4428,6 +7261,230 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Key of Khaj-Nisut",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Key of Khaj-Nisut",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "King's Squire",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Kitain Cross Spear",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Light of Foliar Incision",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Light of Foliar Incision",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Light of Foliar Incision",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lightbearing Moonshard",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lightbearing Moonshard",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "lunarcrystallize_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lion's Roar",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lithic Blade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lithic Blade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lithic Spear",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lithic Spear",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lost Prayer to the Sacred Winds",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lost Prayer to the Sacred Winds",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lost Prayer to the Sacred Winds",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lost Prayer to the Sacred Winds",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lost Prayer to the Sacred Winds",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lost Prayer to the Sacred Winds",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lost Prayer to the Sacred Winds",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "moveSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lost Prayer to the Sacred Winds",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lumidouce Elegy",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Lumidouce Elegy",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Luxurious Sea-Lord",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Magic Guide",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mailed Flower",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mailed Flower",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Makhaira Aquamarine",
    "talent": "weapon",
    "constellation": null,
@@ -4435,10 +7492,282 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Makhaira Aquamarine",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mappa Mare",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mappa Mare",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mappa Mare",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mappa Mare",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mappa Mare",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mappa Mare",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mappa Mare",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Master Key",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Memory of Dust",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Memory of Dust",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "shield_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Missive Windspear",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Missive Windspear",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mistsplitter Reforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mistsplitter Reforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mistsplitter Reforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mistsplitter Reforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mistsplitter Reforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mistsplitter Reforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mistsplitter Reforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mitternachts Waltz",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mitternachts Waltz",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Moonpiercer",
    "talent": "weapon",
    "constellation": null,
    "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Moonweaver's Dawn",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mountain-Bracing Bolt",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Mouun's Moon",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "New Bough",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "New Bough",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "New Bough",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "New Bough",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "New Bough",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "New Bough",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "New Bough",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "New Bough",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "New Bough",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4459,6 +7788,14 @@
    "source": "Nightweaver's Looking Glass",
    "talent": "weapon",
    "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nightweaver's Looking Glass",
+   "talent": "weapon",
+   "constellation": null,
    "stat": "hyperbloom_dmg_"
   },
   {
@@ -4467,6 +7804,78 @@
    "talent": "weapon",
    "constellation": null,
    "stat": "lunarbloom_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nocturne's Curtain Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nocturne's Curtain Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nocturne's Curtain Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nocturne's Curtain Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nocturne's Curtain Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nocturne's Curtain Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nocturne's Curtain Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nocturne's Curtain Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Oathsworn Eye",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4480,7 +7889,31 @@
    "source": "Peak Patrol Song",
    "talent": "weapon",
    "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
    "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4494,7 +7927,23 @@
    "source": "Peak Patrol Song",
    "talent": "weapon",
    "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
    "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4508,7 +7957,23 @@
    "source": "Peak Patrol Song",
    "talent": "weapon",
    "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
    "stat": "hydro_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4519,6 +7984,494 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Peak Patrol Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Polar Star",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Polar Star",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Polar Star",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Portable Power Saw",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Predator",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Predator",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Predator",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Primordial Jade Cutter",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Primordial Jade Cutter",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Primordial Jade Winged-Spear",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Primordial Jade Winged-Spear",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Drill",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Drill",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Drill",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Drill",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Drill",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Drill",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Drill",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Drill",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Shovel",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electrocharged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prospector's Shovel",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "lunarcharged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prototype Crescent",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prototype Crescent",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "moveSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prototype Rancour",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prototype Rancour",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prototype Starglitter",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prototype Starglitter",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Quantum Cat-alyst",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Quantum Cat-alyst",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Quantum Cat-alyst",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Quantum Cat-alyst",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Rainbow Serpent's Rain Bow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Rainslasher",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Range Gauge",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Range Gauge",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Range Gauge",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Range Gauge",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Range Gauge",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Range Gauge",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Range Gauge",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Range Gauge",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Raven Bow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Redhorn Stonethresher",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Redhorn Stonethresher",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Redhorn Stonethresher",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Reliquary of Truth",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Reliquary of Truth",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Reliquary of Truth",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Ring of Yaxche",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Royal Bow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Royal Greatsword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Royal Grimoire",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Royal Longsword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Royal Spear",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Rust",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Rust",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Sacrificer's Staff",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Sacrificer's Staff",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Sacrificial Jade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Sacrificial Jade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Sapwood Blade",
    "talent": "weapon",
    "constellation": null,
@@ -4526,10 +8479,258 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Scion of the Blazing Sun",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Serenity's Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Serpent Spine",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Sharpshooter's Oath",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "weakspotDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Silver Light",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Silvershower Heartstrings",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Silvershower Heartstrings",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyrider Greatsword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyrider Sword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyrider Sword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "moveSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Atlas",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Atlas",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Atlas",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Atlas",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Atlas",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Atlas",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Atlas",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Blade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atkSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Blade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Blade",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "moveSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Harp",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Pride",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Spine",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atkSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Skyward Spine",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Slingshot",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Slingshot",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Snare Hook",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Solar Pearl",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Solar Pearl",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Solar Pearl",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Song of Broken Pines",
    "talent": "weapon",
    "constellation": null,
    "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Song of Broken Pines",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4540,10 +8741,146 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Song of Stillness",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Song of the Vigil",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Splendor of Tranquil Waters",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Splendor of Tranquil Waters",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Staff of Homa",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Staff of Homa",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Staff of the Scarlet Sands",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Starcaller's Watch",
    "talent": "weapon",
    "constellation": null,
    "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Starcaller's Watch",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Starsealed Edict",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Starsealed Edict",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Sturdy Bone",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Summit Shaper",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Summit Shaper",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "shield_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Sunny Morning Sleep-In",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Surf's Up",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Surf's Up",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Sword of Descension",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4554,10 +8891,434 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Symphonist of Scents",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Talking Stick",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Talking Stick",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Talking Stick",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Talking Stick",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Talking Stick",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Talking Stick",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Talking Stick",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Talking Stick",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Tamayuratei no Ohanashi",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Alley Flash",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Bell",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Black Sword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Black Sword",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Daybreak Chronicles",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Daybreak Chronicles",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Daybreak Chronicles",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Dockhand's Assistant",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The First Great Magic",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The First Great Magic",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The First Great Magic",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "moveSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Stringless",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Stringless",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Unforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Unforged",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "shield_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Widsith",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Widsith",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Widsith",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Widsith",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Widsith",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Widsith",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Widsith",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Widsith",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Widsith",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Thrilling Tales of Dragon Slayers",
    "talent": "weapon",
    "constellation": null,
    "stat": "atk_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Thundering Pulse",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Thundering Pulse",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Tidal Shadow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Tome of the Eternal Flow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "charged_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Tome of the Eternal Flow",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Toukabou Shigure",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "all_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Tulaytullah's Remembrance",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atkSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Tulaytullah's Remembrance",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Twin Nephrite",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Twin Nephrite",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "moveSPD_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Uraku Misugiri",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Uraku Misugiri",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Uraku Misugiri",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Verdict",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Verdict",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Vivid Notions",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Vivid Notions",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "plunging_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Vortex Vanquisher",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Vortex Vanquisher",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "shield_",
+   "self": true
   },
   {
    "sourceType": "weapon",
@@ -4568,6 +9329,238 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Wandering Evenstar",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Wavebreaker's Fin",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Waveriding Whirl",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hp_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "White Tassel",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "normal_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whiteblind",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whiteblind",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whitelake Frostfeather",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whitelake Frostfeather",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whitelake Frostfeather",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whitelake Frostfeather",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whitelake Frostfeather",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whitelake Frostfeather",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whitelake Frostfeather",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Whitelake Frostfeather",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Windblume Ode",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Wine and Song",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Winter's Heavy Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "anemo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Winter's Heavy Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Winter's Heavy Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "cryo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Winter's Heavy Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "dendro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Winter's Heavy Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "electro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Winter's Heavy Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "eleMas",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Winter's Heavy Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "geo_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Winter's Heavy Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "hydro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Winter's Heavy Heart",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "pyro_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Wolf-Fang",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Wolf-Fang",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "burst_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Wolf-Fang",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Wolf-Fang",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "skill_dmg_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Wolf's Gravestone",
    "talent": "weapon",
    "constellation": null,
@@ -4575,10 +9568,26 @@
   },
   {
    "sourceType": "weapon",
+   "source": "Wolf's Gravestone",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
    "source": "Xiphos' Moonlight",
    "talent": "weapon",
    "constellation": null,
    "stat": "enerRech_"
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Xiphos' Moonlight",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "enerRech_",
+   "self": true
   }
  ],
  "witch": {

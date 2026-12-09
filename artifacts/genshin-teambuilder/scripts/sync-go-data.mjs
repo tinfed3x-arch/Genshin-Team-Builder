@@ -321,14 +321,12 @@ const propName = (p, decls) => {
 
 // teamBuff: { premod: {...}, total: {...}, infusion: { team }, ... }
 const SKIP_SECTIONS = new Set(["nonStacking", "tally"]);
-const readTeamBuff = (sf, decls) => {
-  const entries = []; // { stat, node }
-  walk(sf, (n) => {
-    if (!ts.isPropertyAssignment(n) || propName(n) !== "teamBuff") return;
-    if (!ts.isObjectLiteralExpression(n.initializer)) return; // `teamBuff: true` in UI
-    for (const section of n.initializer.properties) {
+// Reads { premod: {...}, total: {...}, infusion } into { stat, node } entries.
+const readBuffSections = (obj, decls, entries, only = null) => {
+    for (const section of obj.properties) {
       const sectionName = propName(section, decls);
       if (SKIP_SECTIONS.has(sectionName)) continue;
+      if (only && !only.has(sectionName)) continue;
       if (sectionName === "infusion") {
         const init = ts.isPropertyAssignment(section) ? section.initializer : null;
         if (init) entries.push({ stat: "infusion", node: init });
@@ -356,8 +354,34 @@ const readTeamBuff = (sf, decls) => {
         }
       }
     }
+};
+
+const readTeamBuff = (sf, decls) => {
+  const entries = []; // { stat, node }
+  walk(sf, (n) => {
+    if (!ts.isPropertyAssignment(n) || propName(n) !== "teamBuff") return;
+    if (!ts.isObjectLiteralExpression(n.initializer)) return; // `teamBuff: true` in UI
+    readBuffSections(n.initializer, decls, entries);
   });
   return entries.filter((e) => STAT_KEY.test(e.stat) || e.stat === "infusion");
+};
+
+// What a weapon / artifact set gives its own holder: the premod / total
+// sections of the data object passed to dataObjFor{Weapon,Artifact}Sheet,
+// outside teamBuff (which already reaches the holder too).
+const SELF_SECTIONS = new Set(["premod", "total"]);
+const readSelfBuff = (sf, decls) => {
+  const entries = [];
+  const visit = (node) => {
+    if (ts.isPropertyAssignment(node) && propName(node) === "teamBuff") return;
+    if (ts.isObjectLiteralExpression(node) && node.properties.some((p) => SELF_SECTIONS.has(propName(p, decls))))
+      readBuffSections(node, decls, entries, SELF_SECTIONS);
+    ts.forEachChild(node, visit);
+  };
+  walk(sf, (n) => {
+    if (ts.isCallExpression(n) && /^dataObjFor(Weapon|Artifact)Sheet$/.test(calleeName(n))) n.arguments.forEach(visit);
+  });
+  return entries.filter((e) => STAT_KEY.test(e.stat));
 };
 
 // The talent sheet object (`const sheet: TalentSheet = { skill: ..., ... }`)
@@ -451,7 +475,8 @@ const pushBuff = (b) => {
   if (override) b.requires = { ...b.requires, ...override };
   if (!b.requires || !Object.keys(b.requires).length || b.requires.elements?.length === 0 || b.requires.weapons?.length === 0)
     delete b.requires;
-  const id = [b.sourceType, b.source, b.talent, b.stat].join("|");
+  if (!b.self) delete b.self;
+  const id = [b.sourceType, b.source, b.talent, b.stat, b.self ? "self" : ""].join("|");
   const existing = seenBuff.get(id);
   if (existing) {
     // Same stat from two branches: keep the looser restriction.
@@ -691,6 +716,8 @@ for (const type of readdirSync(weaponDir)) {
     const decls = collectDecls(sf);
     for (const { stat, node } of readTeamBuff(sf, decls))
       pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, ...reqOf(node, decls) });
+    for (const { stat } of readSelfBuff(sf, decls))
+      pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, self: true });
   }
 }
 
@@ -712,6 +739,11 @@ for (const key of readdirSync(artifactDir)) {
     const gate = gateOf(node, decls);
     const pieces = gate?.set ?? (findSection(node, decls, sections, ["4", "2"]) === "2" ? 2 : 4);
     pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat, ...reqOf(node, decls) });
+  }
+  for (const { stat, node } of readSelfBuff(sf, decls)) {
+    const gate = gateOf(node, decls);
+    const pieces = gate?.set ?? (findSection(node, decls, sections, ["4", "2"]) === "2" ? 2 : 4);
+    pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat, self: true });
   }
 }
 
@@ -749,6 +781,9 @@ const EXTRA_BUFFS = [
   ["artifact", "Scholar", "set4", null, "energyRestore", { weapons: ["bow", "catalyst"] }],
   // Passive: 6 Energy to the other party members after a Cryo/Hydro-related reaction.
   ["weapon", "Frostbreath", "weapon", null, "energyRestore"],
+  // A4: characters healed by Seamless Shields gain Burning/Bloom/Hyperbloom/Burgeon,
+  // Lunar-Bloom and Aggravate/Spread DMG from Baizhu's Max HP (GO only displays it).
+  ...["burning", "bloom", "hyperbloom", "burgeon", "lunarbloom", "aggravate", "spread"].map((r) => ["character", "Baizhu", "passive2", null, `${r}_dmg_`]),
 ];
 for (const [sourceType, source, talent, constellation, stat, requires] of EXTRA_BUFFS)
   pushBuff({ sourceType, source, goKey: source, talent, constellation, stat, ...(requires ? { requires } : {}) });

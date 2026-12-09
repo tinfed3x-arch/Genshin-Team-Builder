@@ -24,7 +24,7 @@ import {
   getWeaponIcon,
 } from "@/lib/genshin";
 import { getCharacterConstellation, useInventory } from "@/lib/inventory";
-import { AMPLIFY_OPTIONS, type AmplifyReaction, reactionLabel,
+import { findFoodBuffs, type FoodFinding, AMPLIFY_OPTIONS, type AmplifyReaction, reactionLabel,
   ATTACK_TYPES,
   ATTACK_TYPE_LABEL,
   CATEGORY_INFO,
@@ -206,8 +206,8 @@ function SourceRow({
 const SOURCE_SECTIONS: { type: SourceType; title: string; hint: string }[] = [
   { type: "character", title: "Teammates", hint: "Characters with the most kinds of buffs for this hit come first." },
   { type: "team", title: "Team bonuses", hint: "Elemental Resonance and Moonsign." },
-  { type: "weapon", title: "Weapons", hint: "Party buffs from a teammate's weapon." },
-  { type: "artifact", title: "Artifact sets", hint: "Party buffs from a teammate's artifact set." },
+  { type: "weapon", title: "Weapons", hint: "Party buffs from a teammate's weapon, and \"wielder only\" bonuses if this character equips it." },
+  { type: "artifact", title: "Artifact sets", hint: "Party buffs from a teammate's set, and \"wearer only\" bonuses if this character wears it." },
 ];
 
 function ResultCard({
@@ -235,6 +235,49 @@ function ResultCard({
       <CardContent>
         <ul className="grid items-start gap-2 md:grid-cols-2">{children}</ul>
       </CardContent>
+    </Card>
+  );
+}
+
+function FoodCard({ foods }: { foods: FoodFinding[] }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <Card className="bg-card border-card-border shadow-lg">
+      <CardHeader className="pb-3">
+        <button
+          type="button"
+          className="flex w-full items-baseline justify-between gap-3 text-left"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          data-testid="synergy-food-toggle"
+        >
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <ChevronDown className={`h-4 w-4 transition-transform ${open ? "" : "-rotate-90"}`} aria-hidden />
+            Food
+          </CardTitle>
+          <span className="text-xs font-normal text-muted-foreground">
+            {foods.length} effect{foods.length === 1 ? "" : "s"}
+          </span>
+        </button>
+        <p className="text-xs text-muted-foreground">
+          Dishes whose party buff helps this hit, at Delicious quality. Potions aren't in the game data this app uses.
+        </p>
+      </CardHeader>
+      {open && (
+        <CardContent>
+          <ul className="grid items-start gap-2 md:grid-cols-2">
+            {foods.map((f) => (
+              <li key={f.effect} className="rounded-md border border-border/60 bg-muted/20 p-2.5">
+                <div className="text-sm font-medium">{f.effect}</div>
+                <div className="mt-1 text-xs text-muted-foreground">
+                  {f.dishes.slice(0, 4).join(", ")}
+                  {f.dishes.length > 4 ? ` and ${f.dishes.length - 4} more` : ""}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      )}
     </Card>
   );
 }
@@ -309,6 +352,12 @@ export default function Synergy() {
         : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [saved, targetIsManekin, hit?.id, hit?.element, hit?.attackType, hit?.amplify, ownedOnly, ownedChars, ownedWeapons],
+  );
+
+  const foods = React.useMemo(
+    () => (saved.target && hit ? findFoodBuffs(hit, saved.showUtility) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [saved.target, saved.showUtility, hit?.id, hit?.element, hit?.attackType, hit?.amplify],
   );
 
   return (
@@ -643,6 +692,7 @@ export default function Synergy() {
                     </ResultCard>
                   ));
                 })()}
+            {foods.length > 0 && <FoodCard foods={foods} />}
             <p className="text-[11px] text-muted-foreground">
               Buff data from{" "}
               <a className="underline" href={GO_SOURCE.repo} target="_blank" rel="noreferrer">

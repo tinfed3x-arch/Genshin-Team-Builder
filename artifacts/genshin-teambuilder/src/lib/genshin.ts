@@ -13,6 +13,15 @@ export type GenshinData = {
   constellations: Record<string, any>;
   weapons: Record<string, any>;
   artifacts: Record<string, any>;
+  /** Stat-boosting dishes (see scripts/precompute-data.mjs). */
+  foods?: FoodData[];
+};
+
+export type FoodData = {
+  name: string;
+  rarity: number | null;
+  effects: { stat: string; value: number; pct: boolean }[];
+  duration: number;
 };
 
 // Live data snapshot — starts as the bundled fallback; can be swapped at
@@ -144,6 +153,9 @@ const buildArtifactNames = (): string[] =>
     .sort((x, y) => x.localeCompare(y));
 
 export let ARTIFACT_NAMES = buildArtifactNames();
+
+// A live snapshot from an older api-server may lack foods: keep the bundled list.
+export const getFoods = (): FoodData[] => data.foods ?? (bundledData as unknown as GenshinData).foods ?? [];
 
 export const getArtifactData = (name: string) => {
   return data.artifacts[name] ?? null;
