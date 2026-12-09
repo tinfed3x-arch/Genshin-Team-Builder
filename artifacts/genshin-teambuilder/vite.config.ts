@@ -153,6 +153,9 @@ export default defineConfig({
     dedupe: ["react", "react-dom"],
   },
   root: path.resolve(import.meta.dirname),
+  // Emit JSON imports as JSON.parse("...") — much faster to parse than an
+  // equivalent JS object literal for the large game-data snapshot.
+  json: { stringify: true },
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,

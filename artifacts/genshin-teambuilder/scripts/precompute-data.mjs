@@ -249,6 +249,30 @@ for (const name of ARTIFACT_NAMES) {
   }
 }
 
+// Drop fields the app never reads (material costs, lore, raw-markup copies,
+// per-piece artifact text, voice actors). They were ~a third of the bundle.
+// Weapon r1..r5 stay: the weapon panel shows the selected refinement's text.
+const UNUSED = {
+  characters: ["costs", "cv", "story"],
+  talents: ["costs", "passive4"],
+  talentEntry: ["descriptionRaw", "flavorText"],
+  constellationEntry: ["descriptionRaw"],
+  weapons: ["costs", "story", "descriptionRaw", "effectTemplateRaw"],
+  artifacts: ["flower", "plume", "sands", "goblet", "circlet"],
+};
+const strip = (obj, keys) => {
+  if (obj && typeof obj === "object") for (const k of keys) delete obj[k];
+};
+for (const c of Object.values(characters)) strip(c, UNUSED.characters);
+for (const t of Object.values(talents)) {
+  strip(t, UNUSED.talents);
+  for (const v of Object.values(t)) strip(v, UNUSED.talentEntry);
+}
+for (const k of Object.values(constellations))
+  for (const v of Object.values(k)) strip(v, UNUSED.constellationEntry);
+for (const w of Object.values(weapons)) strip(w, UNUSED.weapons);
+for (const a of Object.values(artifacts)) strip(a, UNUSED.artifacts);
+
 const data = {
   characterNames,
   travelerForms: TRAVELER_FORMS,
