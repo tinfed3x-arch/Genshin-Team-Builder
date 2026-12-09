@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { RichPickerDialog } from "@/components/RichPickerDialog";
+import { ProfileSwitcher } from "@/components/ProfileSwitcher";
 import { cn } from "@/lib/utils";
 import {
   ELEMENT_COLORS,
@@ -368,6 +369,7 @@ export default function Synergy() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-1.5">
+                  <ProfileSwitcher compact className="mb-3" />
                   <Label>Teammate constellations</Label>
                   <Select
                     value={String(saved.maxConstellation)}

@@ -1,16 +1,124 @@
 import * as React from "react";
 import { getAllWeaponNames, getCharacterNames } from "./genshin";
 
-const CHAR_KEY = "gtb:owned-characters";
-const WEAP_KEY = "gtb:owned-weapons";
+const CHAR_BASE = "gtb:owned-characters";
+const WEAP_BASE = "gtb:owned-weapons";
 const FLAG_CHAR_KEY = "gtb:owned-only-characters";
 const FLAG_WEAP_KEY = "gtb:owned-only-weapons";
 // Legacy single-toggle key from the previous version. Read once to migrate
 // users who already enabled "Owned only" before the split.
 const LEGACY_FLAG_KEY = "gtb:owned-only";
 const EVENT = "gtb:inventory-changed";
-const CHAR_CONSTELLATION_KEY = "gtb:character-constellations";
-const WEAP_REFINEMENT_KEY = "gtb:weapon-refinements";
+const CHAR_CONSTELLATION_BASE = "gtb:character-constellations";
+const WEAP_REFINEMENT_BASE = "gtb:weapon-refinements";
+const PROFILES_KEY = "gtb:inventory-profiles";
+
+// ---------------------------------------------------------------------------
+// Profiles: separate inventories (e.g. one per game account). The "default"
+// profile keeps the original, unsuffixed keys so existing data needs no
+// migration; other profiles store under "<key>@<profileId>". The "Owned only"
+// toggles are UI preferences and stay global.
+// ---------------------------------------------------------------------------
+
+export type InventoryProfile = { id: string; name: string };
+type ProfilesState = { active: string; profiles: InventoryProfile[] };
+
+export const DEFAULT_PROFILE_ID = "default";
+const DEFAULT_PROFILES: ProfilesState = {
+  active: DEFAULT_PROFILE_ID,
+  profiles: [{ id: DEFAULT_PROFILE_ID, name: "Default" }],
+};
+
+let profilesCache: { raw: string | null; value: ProfilesState } = {
+  raw: "__init__",
+  value: DEFAULT_PROFILES,
+};
+
+const parseProfiles = (raw: string | null): ProfilesState => {
+  try {
+    const parsed = raw ? JSON.parse(raw) : null;
+    const list: InventoryProfile[] = Array.isArray(parsed?.profiles)
+      ? parsed.profiles.filter(
+          (p: unknown): p is InventoryProfile =>
+            !!p && typeof (p as InventoryProfile).id === "string" && typeof (p as InventoryProfile).name === "string",
+        )
+      : [];
+    if (!list.some((p) => p.id === DEFAULT_PROFILE_ID)) list.unshift(DEFAULT_PROFILES.profiles[0]);
+    const active = list.some((p) => p.id === parsed?.active) ? parsed.active : DEFAULT_PROFILE_ID;
+    return { active, profiles: list };
+  } catch {
+    return DEFAULT_PROFILES;
+  }
+};
+
+const readProfiles = (): ProfilesState => {
+  if (typeof window === "undefined") return DEFAULT_PROFILES;
+  const raw = window.localStorage.getItem(PROFILES_KEY);
+  if (raw === profilesCache.raw) return profilesCache.value;
+  profilesCache = { raw, value: parseProfiles(raw) };
+  return profilesCache.value;
+};
+
+const writeProfiles = (state: ProfilesState): void => {
+  window.localStorage.setItem(PROFILES_KEY, JSON.stringify(state));
+  notify();
+};
+
+const scoped = (base: string, profileId = readProfiles().active): string =>
+  profileId === DEFAULT_PROFILE_ID ? base : `${base}@${profileId}`;
+const charKey = (id?: string) => scoped(CHAR_BASE, id);
+const weapKey = (id?: string) => scoped(WEAP_BASE, id);
+const constellationKey = (id?: string) => scoped(CHAR_CONSTELLATION_BASE, id);
+const refinementKey = (id?: string) => scoped(WEAP_REFINEMENT_BASE, id);
+const PROFILE_DATA_KEYS = [charKey, weapKey, constellationKey, refinementKey];
+
+export const getProfilesState = (): ProfilesState => readProfiles();
+export const getActiveProfile = (): InventoryProfile => {
+  const st = readProfiles();
+  return st.profiles.find((p) => p.id === st.active) ?? DEFAULT_PROFILES.profiles[0];
+};
+
+export const setActiveProfile = (id: string): void => {
+  const st = readProfiles();
+  if (!st.profiles.some((p) => p.id === id) || st.active === id) return;
+  writeProfiles({ ...st, active: id });
+};
+
+/** Creates a profile (empty, or a copy of another profile) and switches to it. */
+export const createProfile = (name: string, copyFrom?: string | null): InventoryProfile => {
+  const st = readProfiles();
+  const profile = { id: `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name: name.trim() || "Profile" };
+  if (copyFrom && st.profiles.some((p) => p.id === copyFrom)) {
+    for (const key of PROFILE_DATA_KEYS) {
+      const value = window.localStorage.getItem(key(copyFrom));
+      if (value !== null) window.localStorage.setItem(key(profile.id), value);
+    }
+  }
+  writeProfiles({ active: profile.id, profiles: [...st.profiles, profile] });
+  return profile;
+};
+
+export const renameProfile = (id: string, name: string): void => {
+  const st = readProfiles();
+  const trimmed = name.trim();
+  if (!trimmed) return;
+  writeProfiles({ ...st, profiles: st.profiles.map((p) => (p.id === id ? { ...p, name: trimmed } : p)) });
+};
+
+/** Deletes a profile and its data. The Default profile can't be deleted. */
+export const deleteProfile = (id: string): void => {
+  if (id === DEFAULT_PROFILE_ID) return;
+  const st = readProfiles();
+  if (!st.profiles.some((p) => p.id === id)) return;
+  for (const key of PROFILE_DATA_KEYS) window.localStorage.removeItem(key(id));
+  writeProfiles({
+    active: st.active === id ? DEFAULT_PROFILE_ID : st.active,
+    profiles: st.profiles.filter((p) => p.id !== id),
+  });
+};
+
+export const useInventoryProfiles = () =>
+  React.useSyncExternalStore(subscribe, readProfiles, () => DEFAULT_PROFILES);
 
 const EMPTY_SET: ReadonlySet<string> = new Set();
 
@@ -95,10 +203,10 @@ export const importGoodInventory = (raw: string): GoodImportResult => {
   const importedCharacters = new Set(getOwnedCharacters());
   const importedWeapons = new Set(getOwnedWeapons());
   const characterConstellations = safeParseNumberMap(
-    window.localStorage.getItem(CHAR_CONSTELLATION_KEY),
+    window.localStorage.getItem(constellationKey()),
   );
   const weaponRefinements = safeParseNumberMap(
-    window.localStorage.getItem(WEAP_REFINEMENT_KEY),
+    window.localStorage.getItem(refinementKey()),
   );
   const unknownCharacters: string[] = [];
   const unknownWeapons: string[] = [];
@@ -156,13 +264,13 @@ export const importGoodInventory = (raw: string): GoodImportResult => {
     weaponsImported++;
   }
 
-  window.localStorage.setItem(CHAR_KEY, JSON.stringify([...importedCharacters]));
-  window.localStorage.setItem(WEAP_KEY, JSON.stringify([...importedWeapons]));
+  window.localStorage.setItem(charKey(), JSON.stringify([...importedCharacters]));
+  window.localStorage.setItem(weapKey(), JSON.stringify([...importedWeapons]));
   window.localStorage.setItem(
-    CHAR_CONSTELLATION_KEY,
+    constellationKey(),
     JSON.stringify(characterConstellations),
   );
-  window.localStorage.setItem(WEAP_REFINEMENT_KEY, JSON.stringify(weaponRefinements));
+  window.localStorage.setItem(refinementKey(), JSON.stringify(weaponRefinements));
   notify();
 
   return {
@@ -177,7 +285,7 @@ export const getCharacterConstellation = (name: string): number | null => {
   if (typeof window === "undefined") return null;
   if (!getOwnedCharacters().has(name)) return null;
   return (
-    safeParseNumberMap(window.localStorage.getItem(CHAR_CONSTELLATION_KEY))[name] ??
+    safeParseNumberMap(window.localStorage.getItem(constellationKey()))[name] ??
     null
   );
 };
@@ -185,7 +293,7 @@ export const getCharacterConstellation = (name: string): number | null => {
 export const getWeaponRefinement = (name: string): number => {
   if (typeof window === "undefined") return 1;
   if (!getOwnedWeapons().has(name)) return 1;
-  return safeParseNumberMap(window.localStorage.getItem(WEAP_REFINEMENT_KEY))[name] ?? 1;
+  return safeParseNumberMap(window.localStorage.getItem(refinementKey()))[name] ?? 1;
 };
 
 const writeNumberMapValue = (
@@ -207,13 +315,13 @@ export const setCharacterConstellation = (
 ): void => {
   const value = validConstellation(constellation);
   if (value === null || !getOwnedCharacters().has(name)) return;
-  writeNumberMapValue(CHAR_CONSTELLATION_KEY, name, value);
+  writeNumberMapValue(constellationKey(), name, value);
 };
 
 export const setWeaponRefinement = (name: string, refinement: number): void => {
   const value = validRefinement(refinement);
   if (value === null || !getOwnedWeapons().has(name)) return;
-  writeNumberMapValue(WEAP_REFINEMENT_KEY, name, value);
+  writeNumberMapValue(refinementKey(), name, value);
 };
 
 // Cached snapshots — required for useSyncExternalStore stability.
@@ -237,6 +345,7 @@ const readCachedSet = (key: string, cache: SetCache): ReadonlySet<string> => {
 };
 
 const invalidateCaches = (): void => {
+  profilesCache.raw = "__init__";
   charCache.raw = "__init__";
   weapCache.raw = "__init__";
   flagCharCache.raw = "__init__";
@@ -256,10 +365,10 @@ const writeSet = (key: string, value: Set<string>): void => {
 };
 
 export const getOwnedCharacters = (): ReadonlySet<string> =>
-  readCachedSet(CHAR_KEY, charCache);
+  readCachedSet(charKey(), charCache);
 
 export const getOwnedWeapons = (): ReadonlySet<string> =>
-  readCachedSet(WEAP_KEY, weapCache);
+  readCachedSet(weapKey(), weapCache);
 
 // One-time migration: if the user previously enabled the single combined
 // "Owned only" toggle, carry that intent forward to BOTH new toggles so the
@@ -302,21 +411,21 @@ export const setCharacterOwned = (name: string, owned: boolean): void => {
   if (owned) {
     cur.add(name);
     const constellations = safeParseNumberMap(
-      window.localStorage.getItem(CHAR_CONSTELLATION_KEY),
+      window.localStorage.getItem(constellationKey()),
     );
     if (constellations[name] === undefined) {
       constellations[name] = 0;
       window.localStorage.setItem(
-        CHAR_CONSTELLATION_KEY,
+        constellationKey(),
         JSON.stringify(constellations),
       );
     }
   }
   else {
     cur.delete(name);
-    writeNumberMapValue(CHAR_CONSTELLATION_KEY, name, null);
+    writeNumberMapValue(constellationKey(), name, null);
   }
-  writeSet(CHAR_KEY, cur);
+  writeSet(charKey(), cur);
 };
 
 export const setWeaponOwned = (name: string, owned: boolean): void => {
@@ -324,15 +433,15 @@ export const setWeaponOwned = (name: string, owned: boolean): void => {
   if (owned) cur.add(name);
   else {
     cur.delete(name);
-    writeNumberMapValue(WEAP_REFINEMENT_KEY, name, null);
+    writeNumberMapValue(refinementKey(), name, null);
   }
-  writeSet(WEAP_KEY, cur);
+  writeSet(weapKey(), cur);
 };
 
 export const setManyCharactersOwned = (names: string[], owned: boolean): void => {
   const cur = new Set(getOwnedCharacters());
   const constellations = safeParseNumberMap(
-    window.localStorage.getItem(CHAR_CONSTELLATION_KEY),
+    window.localStorage.getItem(constellationKey()),
   );
   let constellationDefaultsChanged = false;
   for (const n of names) {
@@ -345,16 +454,16 @@ export const setManyCharactersOwned = (names: string[], owned: boolean): void =>
     }
     else {
       cur.delete(n);
-      writeNumberMapValue(CHAR_CONSTELLATION_KEY, n, null);
+      writeNumberMapValue(constellationKey(), n, null);
     }
   }
   if (constellationDefaultsChanged) {
     window.localStorage.setItem(
-      CHAR_CONSTELLATION_KEY,
+      constellationKey(),
       JSON.stringify(constellations),
     );
   }
-  writeSet(CHAR_KEY, cur);
+  writeSet(charKey(), cur);
 };
 
 export const setManyWeaponsOwned = (names: string[], owned: boolean): void => {
@@ -363,10 +472,10 @@ export const setManyWeaponsOwned = (names: string[], owned: boolean): void => {
     if (owned) cur.add(n);
     else {
       cur.delete(n);
-      writeNumberMapValue(WEAP_REFINEMENT_KEY, n, null);
+      writeNumberMapValue(refinementKey(), n, null);
     }
   }
-  writeSet(WEAP_KEY, cur);
+  writeSet(weapKey(), cur);
 };
 
 export const setOwnedOnlyCharacters = (value: boolean): void => {

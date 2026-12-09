@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Link } from "wouter";
+import { ProfileSwitcher } from "@/components/ProfileSwitcher";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -425,6 +426,7 @@ export default function InventoryPage() {
             <p className="text-muted-foreground text-sm md:text-base">
               Mark the characters and weapons you own. Use the "Owned only" filter in a character or weapon browser to view your collection.
             </p>
+            <ProfileSwitcher className="mt-3 justify-center md:justify-start" />
           </div>
           <div className="flex flex-wrap justify-center md:justify-end gap-2">
             <input
