@@ -2,7 +2,7 @@
 // Descriptions sourced from the Genshin Impact Fandom wiki Team Bonus page
 // (https://genshin-impact.fandom.com/wiki/Team_Bonus).
 
-import { getEffectiveCharacterData } from "./genshin";
+import { getSlotCharacterData } from "./manekin";
 import { HEXEREI_CHARACTERS } from "./hexerei";
 import type { TeamState } from "./teamState";
 
@@ -104,7 +104,7 @@ function getTeamElements(team: TeamState): string[] {
   const elements: string[] = [];
   for (const slot of team) {
     if (!slot.characterName) continue;
-    const data = getEffectiveCharacterData(slot.characterName);
+    const data = getSlotCharacterData(slot, team);
     const el = data?.elementText;
     if (el && el !== "None") elements.push(el);
   }

@@ -55,17 +55,25 @@ import {
 } from "@/lib/inventory";
 import { getHexereiData } from "@/lib/hexerei";
 import { getRevelationData } from "@/lib/revelation";
+import {
+  MANEKIN_ELEMENTS,
+  isManekin,
+  resolveManekinElement,
+  withManekinElement,
+} from "@/lib/manekin";
 
 interface CharacterSlotProps {
   slotIndex: number;
   state: SlotState;
   onChange: (updater: (prev: SlotState) => SlotState) => void;
+  /** Element of a Traveler elsewhere in the team; a Manekin always matches it. */
+  travelerElement?: string | null;
 }
 
 const TALENT_KEYS = ["combat1", "combat2", "combat3", "passive1", "passive2", "passive3"] as const;
 const CONST_KEYS = ["c1", "c2", "c3", "c4", "c5", "c6"] as const;
 
-export default function CharacterSlot({ slotIndex, state, onChange }: CharacterSlotProps) {
+export default function CharacterSlot({ slotIndex, state, onChange, travelerElement = null }: CharacterSlotProps) {
   const {
     characterName,
     constellation,
@@ -132,10 +140,12 @@ export default function CharacterSlot({ slotIndex, state, onChange }: CharacterS
   const allCharacterNames = useMemo(() => getCharacterNames(), []);
   const characterOptions = allCharacterNames;
 
-  const charData = useMemo(
-    () => (characterName ? getEffectiveCharacterData(characterName) : null),
-    [characterName]
-  );
+  const manekin = isManekin(characterName);
+  const manekinElement = manekin ? resolveManekinElement(state, travelerElement) : null;
+  const charData = useMemo(() => {
+    const base = characterName ? getEffectiveCharacterData(characterName) : null;
+    return manekin ? withManekinElement(base, manekinElement) : base;
+  }, [characterName, manekin, manekinElement]);
 
   const talentData = useMemo(
     () => (characterName ? getTalentData(characterName) : null),
@@ -229,6 +239,34 @@ export default function CharacterSlot({ slotIndex, state, onChange }: CharacterS
             Clear
           </Button>
         </div>
+        {manekin && (
+          <div className="mt-3 space-y-1.5">
+            <Label htmlFor={`manekin-element-${slotIndex}`} className="text-xs">
+              Element
+            </Label>
+            <Select
+              value={manekinElement ?? undefined}
+              onValueChange={(v) => update({ element: v })}
+              disabled={!!travelerElement}
+            >
+              <SelectTrigger id={`manekin-element-${slotIndex}`} data-testid={`select-manekin-element-${slotIndex}`}>
+                <SelectValue placeholder="Choose element" />
+              </SelectTrigger>
+              <SelectContent>
+                {MANEKIN_ELEMENTS.map((el) => (
+                  <SelectItem key={el} value={el}>
+                    {el}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-[11px] text-muted-foreground">
+              {travelerElement
+                ? `Matches the Traveler in this team (${travelerElement}).`
+                : "Follows your Traveler's element in game."}
+            </p>
+          </div>
+        )}
       </CardHeader>
 
       <div className="flex-1 min-h-0 overflow-y-auto px-6 pb-6">
@@ -325,7 +363,9 @@ export default function CharacterSlot({ slotIndex, state, onChange }: CharacterS
 
             <Separator className="bg-border/50" />
 
-            {/* Constellations */}
+            {/* Constellations (Manekin / Manekina have none) */}
+            {!manekin && (
+            <>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <h3 className="font-semibold text-primary">Constellation</h3>
@@ -366,6 +406,8 @@ export default function CharacterSlot({ slotIndex, state, onChange }: CharacterS
             </div>
 
             <Separator className="bg-border/50" />
+            </>
+            )}
 
             {/* Talents */}
             <CollapsibleSection

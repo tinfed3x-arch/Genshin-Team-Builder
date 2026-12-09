@@ -36,6 +36,12 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   Revelation passive text:
   [Genshin Optimizer](https://github.com/frzyc/genshin-optimizer) (MIT),
   extracted into `src/data/go-data.json` by `scripts/sync-go-data.mjs`.
+- Manekin / Manekina talents (not in genshin-db or Genshin Optimizer):
+  [Project Amber](https://gi.yatta.moe/), saved to
+  `src/data/manekin-kit.json` by `scripts/sync-manekin-kit.mjs`
+  (`pnpm --filter @workspace/genshin-teambuilder run sync:manekin`). Their
+  element follows the Traveler's in game, so a team slot lets you pick it,
+  and a Traveler in the same team overrides it.
 - Character icons: the [Enka.Network](https://enka.network/) static asset CDN.
 - Build / playstyle reference links: the
   [KeqingMains](https://keqingmains.com/) community wiki.

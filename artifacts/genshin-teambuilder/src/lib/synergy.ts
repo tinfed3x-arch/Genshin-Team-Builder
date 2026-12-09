@@ -97,11 +97,15 @@ const elementOfCharacter = (name: string): DamageElement | null => {
 
 export const getCharacterElement = elementOfCharacter;
 
-export const getHits = (character: string): Hit[] => {
+/**
+ * Damage rows of a character's kit. `elementOverride` sets the element for
+ * elementless units (Manekin / Manekina follow the Traveler's element).
+ */
+export const getHits = (character: string, elementOverride?: DamageElement | null): Hit[] => {
   const talents = getTalentData(character);
   const data = getEffectiveCharacterData(character);
   if (!talents || !data) return [];
-  const element = elementOfCharacter(character) ?? "physical";
+  const element = elementOverride ?? elementOfCharacter(character) ?? "physical";
   const isCatalyst = data.weaponType === "WEAPON_CATALYST";
   const isBow = data.weaponType === "WEAPON_BOW";
   const hits: Hit[] = [];
@@ -370,6 +374,11 @@ export type SynergyOptions = {
   /** Constellation per owned character; overrides maxConstellation. */
   constellationOf?: (name: string) => number | null;
   showUtility: boolean;
+  /**
+   * For a Manekin / Manekina target: their element. A Traveler in the same
+   * party always shares it, so other Traveler forms are left out.
+   */
+  manekinElement?: string | null;
 };
 
 const knownSource = (b: GoBuff): boolean => {
@@ -385,6 +394,8 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     if (b.sourceType === "character") {
       if (b.source === target) continue;
       if (targetIsTraveler && b.source.startsWith("Traveler (")) continue; // one Traveler per party
+      if (opts.manekinElement && b.source.startsWith("Traveler (") && b.source !== `Traveler (${opts.manekinElement})`)
+        continue; // the Traveler matches the Manekin's element
       if (opts.ownedCharacters && !opts.ownedCharacters.has(b.source)) continue;
       const cons = opts.ownedCharacters ? (opts.constellationOf?.(b.source) ?? 0) : opts.maxConstellation;
       if ((b.constellation ?? 0) > cons) continue;

@@ -8,6 +8,7 @@ import {
   defaultTeam,
   decodeTeam,
 } from "@/lib/teamState";
+import { getTeamTravelerElement } from "@/lib/manekin";
 
 const mondstadtBackground = `${import.meta.env.BASE_URL}images/mondstadt-aerial.jpg`;
 
@@ -30,6 +31,8 @@ export default function Home() {
       return next;
     });
   };
+
+  const travelerElement = getTeamTravelerElement(team);
 
   return (
     <div className="relative isolate min-h-[100dvh] w-full overflow-hidden p-4 md:p-8">
@@ -64,6 +67,7 @@ export default function Home() {
               slotIndex={i + 1}
               state={slot}
               onChange={(updater) => updateSlot(i, updater)}
+              travelerElement={travelerElement}
             />
           ))}
         </div>

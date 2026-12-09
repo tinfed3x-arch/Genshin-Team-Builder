@@ -40,6 +40,7 @@ import {
   sourceText,
   talentTag,
 } from "@/lib/synergy";
+import { MANEKIN_ELEMENTS, isManekin } from "@/lib/manekin";
 
 const mondstadtBackground = `${import.meta.env.BASE_URL}images/mondstadt-aerial.jpg`;
 const STORAGE_KEY = "genshin-teambuilder.synergy.v1";
@@ -52,6 +53,8 @@ type Saved = {
   showUtility: boolean;
   maxConstellation: number;
   ownedOnly: boolean;
+  /** Element for a Manekin / Manekina target (follows the Traveler in game). */
+  manekinElement: string;
 };
 
 const DEFAULTS: Saved = {
@@ -62,6 +65,7 @@ const DEFAULTS: Saved = {
   showUtility: false,
   maxConstellation: 0,
   ownedOnly: false,
+  manekinElement: "Anemo",
 };
 
 const loadSaved = (): Saved => {
@@ -163,7 +167,14 @@ export default function Synergy() {
   const ownedOnly = saved.ownedOnly && hasInventory;
 
   const characterOptions = React.useMemo(() => getCharacterNames(), []);
-  const hits = React.useMemo(() => (saved.target ? getHits(saved.target) : []), [saved.target]);
+  const targetIsManekin = isManekin(saved.target);
+  const hits = React.useMemo(
+    () =>
+      saved.target
+        ? getHits(saved.target, targetIsManekin ? (saved.manekinElement.toLowerCase() as DamageElement) : null)
+        : [],
+    [saved.target, targetIsManekin, saved.manekinElement],
+  );
   const baseHit = hits.find((h) => h.id === saved.hitId) ?? hits[0] ?? null;
 
   // Per-hit overrides for edge cases (infusions, kits that relabel attacks).
@@ -172,7 +183,7 @@ export default function Synergy() {
   React.useEffect(() => {
     setElementOverride(null);
     setTypeOverride(null);
-  }, [saved.target, baseHit?.id]);
+  }, [saved.target, baseHit?.id, saved.manekinElement]);
 
   const hit: Hit | null = baseHit
     ? {
@@ -193,10 +204,11 @@ export default function Synergy() {
             ownedCharacters: ownedOnly ? ownedChars : null,
             ownedWeapons: ownedOnly && ownedWeapons.size > 0 ? ownedWeapons : null,
             constellationOf: getCharacterConstellation,
+            manekinElement: targetIsManekin ? saved.manekinElement : null,
           })
         : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [saved, hit?.id, hit?.element, hit?.attackType, ownedOnly, ownedChars, ownedWeapons],
+    [saved, targetIsManekin, hit?.id, hit?.element, hit?.attackType, ownedOnly, ownedChars, ownedWeapons],
   );
 
   return (
@@ -248,6 +260,27 @@ export default function Synergy() {
                   placeholder="Choose a character"
                   testId="synergy-target"
                 />
+                {targetIsManekin && (
+                  <div className="space-y-1.5">
+                    <Label>Manekin element</Label>
+                    <Select value={saved.manekinElement} onValueChange={(v) => update({ manekinElement: v })}>
+                      <SelectTrigger data-testid="synergy-manekin-element">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {MANEKIN_ELEMENTS.map((el) => (
+                          <SelectItem key={el} value={el}>
+                            {el}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-[11px] text-muted-foreground">
+                      Matches your Traveler's element in game. Their Normal, Charged and Plunging Attacks
+                      take this element for a while after their Skill; set "Element" below for those.
+                    </p>
+                  </div>
+                )}
                 {saved.target && hits.length === 0 && (
                   <p className="text-xs text-muted-foreground">No damage scalings found for this character.</p>
                 )}

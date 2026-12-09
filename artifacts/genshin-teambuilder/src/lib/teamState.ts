@@ -19,6 +19,9 @@ export type SlotState = {
   gobletMain: string;
   circletMain: string;
   leveledTalents: LevelableTalentKey[];
+  // Chosen element for elementless units (Manekin / Manekina), e.g. "Hydro".
+  // In game it follows the Traveler's element; null = not chosen.
+  element: string | null;
 };
 
 export type TeamState = [SlotState, SlotState, SlotState, SlotState];
@@ -35,6 +38,7 @@ export const defaultSlot = (): SlotState => ({
   gobletMain: "",
   circletMain: "",
   leveledTalents: [],
+  element: null,
 });
 
 const normalizeLeveled = (raw: unknown): LevelableTalentKey[] => {
@@ -80,6 +84,8 @@ const fromBase64Url = (str: string): string => {
   return decodeURIComponent(escape(atob(b64 + pad)));
 };
 
+const SLOT_ELEMENTS = ["Anemo", "Geo", "Electro", "Dendro", "Hydro", "Pyro", "Cryo"];
+
 // Normalize an unknown value into a valid SlotState, falling back to defaults
 // for missing or wrongly-typed fields. Prevents corrupt data from breaking the UI.
 const normalizeSlot = (raw: unknown): SlotState => {
@@ -108,6 +114,7 @@ const normalizeSlot = (raw: unknown): SlotState => {
     gobletMain: typeof r.gobletMain === "string" ? r.gobletMain : base.gobletMain,
     circletMain: typeof r.circletMain === "string" ? r.circletMain : base.circletMain,
     leveledTalents: normalizeLeveled(r.leveledTalents),
+    element: typeof r.element === "string" && SLOT_ELEMENTS.includes(r.element) ? r.element : null,
   };
 };
 
@@ -124,7 +131,7 @@ const normalizeTeam = (raw: unknown): TeamState | null => {
 //
 // A team becomes a JSON array of 4 slots. Each slot is either `0` (empty) or
 // a positional array:
-//   [character, constellation, weapon, mode, set1, set2, sands, goblet, circlet, leveledMask]
+//   [character, constellation, weapon, refinement, mode, set1, set2, sands, goblet, circlet, leveledMask, element]
 // where mode = 1 for "4pc" (default) and 0 for "2pc", and leveledMask is a
 // 3-bit mask (combat1=1, combat2=2, combat3=4). Trailing default values are
 // stripped from each slot's array to shorten the payload further.
@@ -165,6 +172,7 @@ type CompactSlot = [
   string, // goblet mainstat
   string, // circlet mainstat
   number, // leveled-talent bitmask
+  string, // element for Manekin / Manekina ("" = none)
 ];
 
 const slotToCompact = (s: SlotState): CompactSlot | 0 => {
@@ -181,10 +189,11 @@ const slotToCompact = (s: SlotState): CompactSlot | 0 => {
     s.gobletMain,
     s.circletMain,
     talentsToMask(s.leveledTalents),
+    s.element ?? "",
   ];
   // Strip trailing defaults (0 / "") to shorten the JSON payload.
   let end = arr.length;
-  const defaults: (string | number)[] = ["", 0, "", 1, 1, "", "", "", "", "", 0];
+  const defaults: (string | number)[] = ["", 0, "", 1, 1, "", "", "", "", "", 0, ""];
   while (end > 1 && arr[end - 1] === defaults[end - 1]) end--;
   return arr.slice(0, end) as CompactSlot;
 };
@@ -205,6 +214,7 @@ const compactToSlot = (raw: unknown): SlotState => {
   const goblet = get<string>(8, "");
   const circlet = get<string>(9, "");
   const lvMask = get<number>(10, 0);
+  const element = get<string>(11, "");
   return normalizeSlot({
     characterName: character || null,
     constellation: typeof cons === "number" ? cons : 0,
@@ -217,6 +227,7 @@ const compactToSlot = (raw: unknown): SlotState => {
     gobletMain: typeof goblet === "string" ? goblet : "",
     circletMain: typeof circlet === "string" ? circlet : "",
     leveledTalents: maskToTalents(lvMask),
+    element: element || null,
   });
 };
 
