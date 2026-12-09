@@ -24,7 +24,7 @@ import {
   getWeaponIcon,
 } from "@/lib/genshin";
 import { getCharacterConstellation, useInventory } from "@/lib/inventory";
-import { reactionLabel,
+import { AMPLIFY_OPTIONS, type AmplifyReaction, reactionLabel,
   ATTACK_TYPES,
   ATTACK_TYPE_LABEL,
   CATEGORY_INFO,
@@ -94,7 +94,7 @@ const elementColor = (el: DamageElement): string =>
   el === "physical" ? "#B8B8B8" : ELEMENT_COLORS[ELEMENT_LABEL[el]] ?? "#B8B8B8";
 
 const hitLabel = (h: Hit) =>
-  `${h.talentName} · ${h.label} (${h.scalings.map((s) => STAT_LABEL[s]).join(" + ")})`;
+  `${h.talentName} · ${h.label} (${h.triggered ? "Level + Elemental Mastery" : h.scalings.map((s) => STAT_LABEL[s]).join(" + ")})`;
 
 function SourceIcon({ f }: { f: { sourceType: SourceType; source: string } }) {
   if (f.sourceType === "team") {
@@ -274,18 +274,23 @@ export default function Synergy() {
   // Per-hit overrides for edge cases (infusions, kits that relabel attacks).
   const [elementOverride, setElementOverride] = React.useState<DamageElement | null>(null);
   const [typeOverride, setTypeOverride] = React.useState<AttackType | null>(null);
+  const [amplify, setAmplify] = React.useState<AmplifyReaction | null>(null);
   React.useEffect(() => {
     setElementOverride(null);
     setTypeOverride(null);
+    setAmplify(null);
   }, [saved.target, baseHit?.id, saved.manekinElement]);
+  React.useEffect(() => setAmplify(null), [elementOverride]);
 
   const hit: Hit | null = baseHit
     ? {
         ...baseHit,
         element: elementOverride ?? baseHit.element,
         attackType: typeOverride ?? baseHit.attackType,
+        amplify,
       }
     : null;
+  const amplifyOptions = hit && !hit.reactions?.length ? (AMPLIFY_OPTIONS[hit.element] ?? []) : [];
 
   const results = React.useMemo(
     () =>
@@ -303,7 +308,7 @@ export default function Synergy() {
           })
         : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [saved, targetIsManekin, hit?.id, hit?.element, hit?.attackType, ownedOnly, ownedChars, ownedWeapons],
+    [saved, targetIsManekin, hit?.id, hit?.element, hit?.attackType, hit?.amplify, ownedOnly, ownedChars, ownedWeapons],
   );
 
   return (
@@ -396,6 +401,7 @@ export default function Synergy() {
                         </SelectContent>
                       </Select>
                     </div>
+                    {!hit.triggered && (
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
                         <Label>Counts as</Label>
@@ -434,7 +440,27 @@ export default function Synergy() {
                         </Select>
                       </div>
                     </div>
+                    )}
+                    {amplifyOptions.length > 0 && (
+                      <div className="space-y-1.5">
+                        <Label>Reaction</Label>
+                        <Select value={hit.amplify ?? "none"} onValueChange={(v) => setAmplify(v === "none" ? null : (v as AmplifyReaction))}>
+                          <SelectTrigger data-testid="synergy-amplify">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="none">None</SelectItem>
+                            {amplifyOptions.map((r) => (
+                              <SelectItem key={r} value={r}>
+                                {reactionLabel(r)}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
                     <div className="flex flex-wrap gap-1.5">
+                      {hit.triggered && <Badge variant="secondary">Scales on level + Elemental Mastery</Badge>}
                       {hit.scalings.map((s) => (
                         <Badge key={s} variant="secondary">
                           Scales on {STAT_LABEL[s]}
@@ -446,7 +472,7 @@ export default function Synergy() {
                       >
                         {ELEMENT_LABEL[hit.element]}
                       </Badge>
-                      <Badge variant="outline">{ATTACK_TYPE_LABEL[hit.attackType]}</Badge>
+                      {!hit.triggered && <Badge variant="outline">{ATTACK_TYPE_LABEL[hit.attackType]}</Badge>}
                       {hit.reactions?.map((r) => (
                         <Badge key={r} variant="secondary" title="This hit deals reaction DMG: it uses that reaction's bonuses, CRIT and EM, not Elemental or talent DMG%.">
                           {reactionLabel(r)} DMG
@@ -459,8 +485,9 @@ export default function Synergy() {
                       )}
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                      Change "Counts as" or "Element" when a kit converts the hit, e.g. an infused
-                      Normal Attack.
+                      {hit.triggered
+                        ? "Reaction DMG this character triggers: only EM and that reaction's own bonuses count."
+                        : 'Change "Counts as" or "Element" when a kit converts the hit, e.g. an infused Normal Attack. Pick a Reaction to include Vaporize / Melt / Aggravate / Spread bonuses; Swirl, Overloaded, Bloom and the rest are listed as their own hits under Reactions.'}
                     </p>
                   </>
                 )}

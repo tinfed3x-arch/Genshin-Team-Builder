@@ -31,7 +31,11 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   Lunar-Charged burst phases) are marked and only list what Genshin
   Optimizer's reaction formula uses (the reaction's own bonuses, CRIT, EM,
   RES shred), and Swirl bonuses limited to one element say so ("Cryo
-  Swirl"). A few party effects Genshin Optimizer doesn't model
+  Swirl"). Ordinary hits can apply Vaporize / Melt / Aggravate / Spread
+  (a "Reaction" picker), and the reactions a character triggers (Swirl per
+  element, Overloaded, Bloom, Hyperbloom, Lunar reactions...) are listed as
+  their own hits, each with only the buffs that reaction's damage uses.
+  A few party effects Genshin Optimizer doesn't model
   (flat Energy restores such as Raiden's burst or Scholar, Raiden C6's
   Burst CD cut, Wriothesley C4's ATK SPD, Kachina C4's DEF) are added by
   hand from the game text in `scripts/sync-go-data.mjs`.

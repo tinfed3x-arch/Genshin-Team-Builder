@@ -19,7 +19,7 @@ import { MOONSIGN_CHARACTERS, RESONANCES } from "./resonance";
 // ---------------------------------------------------------------------------
 
 export type ScalingStat = "atk" | "hp" | "def" | "eleMas";
-export type AttackType = "normal" | "charged" | "plunging" | "skill" | "burst";
+export type AttackType = "normal" | "charged" | "plunging" | "skill" | "burst" | "reaction";
 export type DamageElement =
   | "pyro"
   | "hydro"
@@ -54,6 +54,7 @@ export const ATTACK_TYPE_LABEL: Record<AttackType, string> = {
   plunging: "Plunging Attack",
   skill: "Elemental Skill",
   burst: "Elemental Burst",
+  reaction: "Reaction",
 };
 export const ELEMENT_LABEL: Record<DamageElement, string> = {
   pyro: "Pyro",
@@ -68,7 +69,7 @@ export const ELEMENT_LABEL: Record<DamageElement, string> = {
 
 export type Hit = {
   id: string;
-  talentKey: "combat1" | "combat2" | "combat3";
+  talentKey: "combat1" | "combat2" | "combat3" | "reaction";
   talentName: string;
   label: string;
   attackType: AttackType;
@@ -82,7 +83,73 @@ export type Hit = {
    * hits use the reaction's own bonuses, not Elemental / talent DMG%.
    */
   reactions?: string[];
+  /**
+   * A reaction the target triggers itself (Swirl, Overloaded, Bloom...):
+   * level + EM based, uses only the reaction's own bonuses.
+   */
+  triggered?: boolean;
+  /** Amplifying / additive reaction this hit applies (Vaporize, Melt, Aggravate, Spread). */
+  amplify?: AmplifyReaction | null;
 };
+
+export type AmplifyReaction = "vaporize" | "melt" | "aggravate" | "spread";
+/** Which amplifying / additive reactions a hit of this element can apply. */
+export const AMPLIFY_OPTIONS: Partial<Record<DamageElement, AmplifyReaction[]>> = {
+  pyro: ["vaporize", "melt"],
+  hydro: ["vaporize"],
+  cryo: ["melt"],
+  electro: ["aggravate"],
+  dendro: ["spread"],
+};
+
+// Reactions a character of each element triggers, with the element the
+// damage counts as (its RES): GO's transformativeReactions table.
+type TriggeredReaction = { reaction: string; element: DamageElement };
+const TRIGGERS: Partial<Record<DamageElement, TriggeredReaction[]>> = {
+  pyro: [
+    { reaction: "overloaded", element: "pyro" },
+    { reaction: "burning", element: "pyro" },
+    { reaction: "burgeon", element: "dendro" },
+  ],
+  hydro: [
+    { reaction: "electrocharged", element: "electro" },
+    { reaction: "bloom", element: "dendro" },
+    { reaction: "lunarcharged", element: "electro" },
+    { reaction: "lunarbloom", element: "dendro" },
+    { reaction: "lunarcrystallize", element: "geo" },
+  ],
+  electro: [
+    { reaction: "overloaded", element: "pyro" },
+    { reaction: "electrocharged", element: "electro" },
+    { reaction: "superconduct", element: "cryo" },
+    { reaction: "hyperbloom", element: "dendro" },
+    { reaction: "lunarcharged", element: "electro" },
+    { reaction: "stellarconduct", element: "electro" },
+  ],
+  cryo: [
+    { reaction: "superconduct", element: "cryo" },
+    { reaction: "stellarconduct", element: "cryo" },
+  ],
+  dendro: [
+    { reaction: "bloom", element: "dendro" },
+    { reaction: "burning", element: "pyro" },
+    { reaction: "lunarbloom", element: "dendro" },
+  ],
+  anemo: [
+    { reaction: "swirl", element: "pyro" },
+    { reaction: "swirl", element: "hydro" },
+    { reaction: "swirl", element: "electro" },
+    { reaction: "swirl", element: "cryo" },
+    { reaction: "stellarswirl", element: "anemo" },
+  ],
+  geo: [
+    { reaction: "shattered", element: "physical" },
+    { reaction: "lunarcrystallize", element: "geo" },
+  ],
+};
+// Lunar / Stellar reactions use GO's special formula (ordinary CRIT counts);
+// the rest are classic transformative reactions (only their own CRIT, if any).
+const SPECIAL_REACTIONS = new Set(["lunarcharged", "lunarbloom", "lunarcrystallize", "stellarconduct", "stellarswirl"]);
 
 // combat1/2/3 -> game {paramN} -> the reaction a talent row deals.
 const REACTION_HITS = (goData as {
@@ -187,6 +254,22 @@ export const getHits = (character: string, elementOverride?: DamageElement | nul
       });
     });
   }
+  const triggers = [...(TRIGGERS[element] ?? [])];
+  // Heavy attacks shatter Frozen enemies.
+  if (data.weaponType === "WEAPON_CLAYMORE" && !triggers.some((t) => t.reaction === "shattered"))
+    triggers.push({ reaction: "shattered", element: "physical" });
+  for (const t of triggers)
+    hits.push({
+      id: `reaction:${t.reaction}:${t.element}`,
+      talentKey: "reaction",
+      talentName: "Reactions",
+      label: t.reaction === "swirl" ? `Swirl (${cap(t.element)})` : REACTIONS[t.reaction]?.label ?? t.reaction,
+      attackType: "reaction",
+      scalings: [],
+      element: t.element,
+      reactions: [t.reaction],
+      triggered: true,
+    });
   return hits;
 };
 
@@ -302,7 +385,7 @@ export const CATEGORY_INFO: Record<Category, { title: string; hint: string }> = 
   crit: { title: "CRIT", hint: "CRIT Rate and CRIT DMG." },
   flat: { title: "Flat & base DMG", hint: "Adds damage on top of the hit's own scaling, or raises its base." },
   shred: { title: "RES / DEF shred", hint: "Lowers the enemy's RES or DEF." },
-  reaction: { title: "Reactions", hint: "Only matters if this hit's element is part of that reaction." },
+  reaction: { title: "Reactions", hint: "EM and bonuses for the reaction this hit applies or deals." },
   energy: { title: "Energy", hint: "Energy Recharge helps you burst on rotation." },
   utility: { title: "Utility", hint: "Infusion, ATK SPD, shields, healing and similar." },
 };
@@ -391,19 +474,33 @@ export const classify = (stat: string, hit: Hit, variant?: string): Classified =
   const m = stat.match(REACTION_STAT);
   const family = m && REACTIONS[m[1]] ? m[1] : null;
   if (!hit.reactions?.length) {
-    // "Direct" flat DMG only adds to talent hits that deal Lunar DMG
-    // (Illuga), not to reactions an ordinary hit triggers.
-    if (family && m![3] === "directDmgInc") return { ...c, relevant: false };
+    // An ordinary hit gains only from the amplifying / additive reaction it
+    // applies (GO: ampMulti / addTerm). Pick a reaction hit for the rest.
+    if (stat === "eleMas") return { ...c, relevant: c.category === "scaling" || !!hit.amplify };
+    if (family) return { ...c, relevant: family === hit.amplify };
     return c;
   }
-  // A Lunar / Stellar hit uses GO's reaction formula: the scaling stat, EM,
-  // CRIT (general, the reaction's and its element's), the reaction's own
-  // DMG% / base / flat / special DMG, and RES shred of its element. Elemental,
-  // talent and universal DMG%, other flat DMG and DEF shred don't apply.
+  // Reaction DMG (a Lunar / Stellar talent hit, or a reaction the target
+  // triggers). GO's formulas use EM, the reaction's own DMG% / base / flat /
+  // special DMG and CRIT, and RES shred of its element; Lunar / Stellar also
+  // use ordinary CRIT and the element's CRIT. Elemental, talent and universal
+  // DMG%, other flat DMG and DEF shred don't apply.
   if (c.category === "energy" || c.category === "utility" || c.category === "scaling") return c;
-  if (stat === "eleMas" || stat === "critRate_" || stat === "critDMG_") return c;
-  if (family) return { ...c, relevant: hit.reactions.includes(family) && (!m![2] || m![2] === hit.element) };
-  if (new RegExp(`^${hit.element}_(critRate_|critDMG_|enemyRes_)$`).test(stat)) return { ...c, relevant: true };
+  if (stat === "eleMas") return { ...c, relevant: true };
+  const special = hit.reactions.some((r) => SPECIAL_REACTIONS.has(r));
+  if (stat === "critRate_" || stat === "critDMG_") return { ...c, relevant: special };
+  if (family) {
+    const relevant =
+      hit.reactions.includes(family) &&
+      // "Direct" flat DMG only adds to talent hits that deal Lunar DMG (Illuga).
+      !(m![3] === "directDmgInc" && hit.triggered) &&
+      // A one-element Swirl bonus (Qiqi: Cryo) only for that Swirl.
+      !(variant && family === "swirl" && variant !== hit.element) &&
+      (!m![2] || m![2] === hit.element);
+    return { ...c, relevant };
+  }
+  if (stat === `${hit.element}_enemyRes_`) return { ...c, relevant: true };
+  if (special && (stat === `${hit.element}_critRate_` || stat === `${hit.element}_critDMG_`)) return { ...c, relevant: true };
   return { ...c, relevant: false };
 };
 
