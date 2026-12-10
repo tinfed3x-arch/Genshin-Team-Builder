@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -24,7 +25,7 @@ import {
   getWeaponIcon,
 } from "@/lib/genshin";
 import { getCharacterConstellation, useInventory } from "@/lib/inventory";
-import { findFoodBuffs, type FoodFinding, AMPLIFY_OPTIONS, type AmplifyReaction, reactionLabel,
+import { UTILITY_KINDS, DEFAULT_UTILITY, findFoodBuffs, type FoodFinding, AMPLIFY_OPTIONS, type AmplifyReaction, reactionLabel,
   ATTACK_TYPES,
   ATTACK_TYPE_LABEL,
   CATEGORY_INFO,
@@ -58,7 +59,10 @@ type Saved = {
   hitId: string | null;
   includeWeapons: boolean;
   includeArtifacts: boolean;
-  showUtility: boolean;
+  /** Energy / utility buff kinds to show (see UTILITY_KINDS). */
+  utility: string[];
+  /** Old on/off switch for all utility buffs; read once to seed `utility`. */
+  showUtility?: boolean;
   includeTeam: boolean;
   /** Results grouped by buff category, or by teammate / source. */
   view: "category" | "source";
@@ -73,7 +77,7 @@ const DEFAULTS: Saved = {
   hitId: null,
   includeWeapons: true,
   includeArtifacts: true,
-  showUtility: false,
+  utility: DEFAULT_UTILITY,
   includeTeam: true,
   view: "category",
   maxConstellation: 0,
@@ -84,7 +88,13 @@ const DEFAULTS: Saved = {
 const loadSaved = (): Saved => {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : DEFAULTS;
+    if (!raw) return DEFAULTS;
+    const parsed = JSON.parse(raw) as Partial<Saved>;
+    // Older saves had one switch for all utility buffs.
+    if (!Array.isArray(parsed.utility))
+      parsed.utility = parsed.showUtility ? UTILITY_KINDS.map((k) => k.id) : DEFAULT_UTILITY;
+    delete parsed.showUtility;
+    return { ...DEFAULTS, ...parsed };
   } catch {
     return DEFAULTS;
   }
@@ -335,13 +345,14 @@ export default function Synergy() {
     : null;
   const amplifyOptions = hit && !hit.reactions?.length ? (AMPLIFY_OPTIONS[hit.element] ?? []) : [];
 
+  const utilitySet = React.useMemo(() => new Set(saved.utility), [saved.utility]);
   const results = React.useMemo(
     () =>
       saved.target && hit
         ? findSynergies(saved.target, hit, {
             includeWeapons: saved.includeWeapons,
             includeArtifacts: saved.includeArtifacts,
-            showUtility: saved.showUtility,
+            utility: utilitySet,
             includeTeam: saved.includeTeam,
             maxConstellation: saved.maxConstellation,
             ownedCharacters: ownedOnly ? ownedChars : null,
@@ -355,9 +366,9 @@ export default function Synergy() {
   );
 
   const foods = React.useMemo(
-    () => (saved.target && hit ? findFoodBuffs(hit, saved.showUtility) : []),
+    () => (saved.target && hit ? findFoodBuffs(hit, utilitySet) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [saved.target, saved.showUtility, hit?.id, hit?.element, hit?.attackType, hit?.amplify],
+    [saved.target, utilitySet, hit?.id, hit?.element, hit?.attackType, hit?.amplify],
   );
 
   return (
@@ -598,13 +609,6 @@ export default function Synergy() {
                     checked: saved.includeTeam,
                     set: (v: boolean) => update({ includeTeam: v }),
                   },
-                  {
-                    id: "utility",
-                    label: "Utility buffs",
-                    hint: "ATK SPD, shields, healing, stamina and similar.",
-                    checked: saved.showUtility,
-                    set: (v: boolean) => update({ showUtility: v }),
-                  },
                 ].map((s) => (
                   <div key={s.id} className="flex items-start justify-between gap-3">
                     <div>
@@ -619,6 +623,7 @@ export default function Synergy() {
                     />
                   </div>
                 ))}
+                <UtilityChecklist value={saved.utility} onChange={(utility) => update({ utility })} />
               </CardContent>
             </Card>
           </div>
@@ -704,6 +709,64 @@ export default function Synergy() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Expandable checklist of energy / utility buff kinds. */
+function UtilityChecklist({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+  const [open, setOpen] = React.useState(false);
+  const on = new Set(value);
+  const toggle = (id: string, checked: boolean) =>
+    onChange(UTILITY_KINDS.map((k) => k.id).filter((k) => (k === id ? checked : on.has(k))));
+  const summary =
+    on.size === 0
+      ? "None shown"
+      : on.size === UTILITY_KINDS.length
+        ? "All shown"
+        : UTILITY_KINDS.filter((k) => on.has(k.id))
+            .map((k) => k.label)
+            .join(", ");
+  return (
+    <div className="space-y-2" data-testid="synergy-utility">
+      <button
+        type="button"
+        className="flex w-full items-start justify-between gap-3 text-left"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+      >
+        <div className="min-w-0">
+          <Label className="cursor-pointer">Energy & utility buffs</Label>
+          <p className="truncate text-[11px] text-muted-foreground">{summary}</p>
+        </div>
+        <ChevronDown className={cn("mt-0.5 h-4 w-4 shrink-0 transition-transform", open && "rotate-180")} />
+      </button>
+      {open && (
+        <div className="space-y-1.5 rounded-md border border-border/60 p-2">
+          <div className="flex gap-2 text-[11px]">
+            <button type="button" className="text-primary hover:underline" onClick={() => onChange(UTILITY_KINDS.map((k) => k.id))}>
+              All
+            </button>
+            <button type="button" className="text-primary hover:underline" onClick={() => onChange([])}>
+              None
+            </button>
+          </div>
+          {UTILITY_KINDS.map((k) => (
+            <label key={k.id} className="flex cursor-pointer items-start gap-2 text-sm">
+              <Checkbox
+                className="mt-0.5"
+                checked={on.has(k.id)}
+                onCheckedChange={(v) => toggle(k.id, v === true)}
+                data-testid={`synergy-utility-${k.id}`}
+              />
+              <span>
+                {k.label}
+                {"hint" in k && <span className="block text-[11px] text-muted-foreground">{k.hint}</span>}
+              </span>
+            </label>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -465,6 +465,36 @@ const UTILITY_LABEL: Record<string, string> = {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** Kinds of energy and utility buffs, each switchable on its own. */
+export const UTILITY_KINDS = [
+  { id: "energy", label: "Energy", hint: "Energy Recharge, Energy restored, Burst CD" },
+  { id: "atkSpd", label: "ATK SPD" },
+  { id: "infusion", label: "Elemental infusion" },
+  { id: "cdRed", label: "CD reduction" },
+  { id: "shield", label: "Shields" },
+  { id: "healing", label: "Healing" },
+  { id: "defense", label: "DMG reduction & RES" },
+  { id: "stamina", label: "Stamina" },
+  { id: "moveSpd", label: "Move SPD" },
+  { id: "other", label: "Other" },
+] as const;
+export type UtilityKind = (typeof UTILITY_KINDS)[number]["id"];
+export const DEFAULT_UTILITY: UtilityKind[] = ["energy"];
+
+/** Which utility kind a stat belongs to (for energy and utility buffs). */
+export const utilityKind = (stat: string): UtilityKind => {
+  if (["enerRech_", "particles", "energyRestore", "burstCdRed"].includes(stat)) return "energy";
+  if (stat === "atkSPD_") return "atkSpd";
+  if (stat === "infusion") return "infusion";
+  if (stat === "cdRed_") return "cdRed";
+  if (stat === "shield_") return "shield";
+  if (stat === "heal_" || stat === "incHeal_") return "healing";
+  if (stat === "dmgRed_" || stat === "allRes_" || /^[a-z]+_res_$/.test(stat)) return "defense";
+  if (stat.startsWith("stamina")) return "stamina";
+  if (stat === "moveSPD_") return "moveSpd";
+  return "other";
+};
+
 export type Classified = { category: Category; label: string; relevant: boolean };
 
 const REACTION_STAT = /^([a-z]+?)(?:_([a-z]+))?_(dmg_|baseDmg_|critRate_|critDMG_|dmgInc|specialDmg_|directDmgInc)$/;
@@ -622,7 +652,8 @@ export type SynergyOptions = {
   ownedWeapons?: ReadonlySet<string> | null;
   /** Constellation per owned character; overrides maxConstellation. */
   constellationOf?: (name: string) => number | null;
-  showUtility: boolean;
+  /** Energy / utility kinds to show; the rest are left out. */
+  utility: ReadonlySet<string>;
   /** Include Elemental Resonance and Moonsign bonuses. */
   includeTeam?: boolean;
   /**
@@ -674,7 +705,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
 
     const c = classify(b.stat, hit, b.variant);
     if (!c.relevant) continue;
-    if (c.category === "utility" && !opts.showUtility) continue;
+    if ((c.category === "utility" || c.category === "energy") && !opts.utility.has(utilityKind(b.stat))) continue;
     let byKey = groups.get(c.category);
     if (!byKey) groups.set(c.category, (byKey = new Map()));
     const key = [b.sourceType, b.source, b.talent, b.self ? "self" : ""].join("|");
@@ -866,13 +897,14 @@ export type FoodFinding = {
 };
 
 /** Dishes whose party buff helps this hit, grouped by identical effect, strongest first. */
-export const findFoodBuffs = (hit: Hit, showUtility: boolean): FoodFinding[] => {
+export const findFoodBuffs = (hit: Hit, utility: ReadonlySet<string>): FoodFinding[] => {
   const byEffect = new Map<string, FoodFinding & { score: number }>();
   for (const f of getFoods()) {
     const parts: { label: string; text: string; value: number }[] = [];
     for (const e of f.effects) {
       const c = classify(e.stat, hit);
-      if (!c.relevant || (c.category === "utility" && !showUtility)) continue;
+      if (!c.relevant || ((c.category === "utility" || c.category === "energy") && !utility.has(utilityKind(e.stat))))
+        continue;
       const label = e.stat === "atk" || e.stat === "def" ? STAT_LABEL[e.stat as ScalingStat] : c.label;
       parts.push({ label, text: `${label.replace(/%$/, "")} +${e.value}${e.pct ? "%" : ""}`, value: e.value });
     }
