@@ -194,7 +194,12 @@ export const loadReferences = (
         try {
           const img = await loadImage(`${ENKA_UI}/${item.file}.png`);
           const px = downscale(img, 0, 0, img.naturalWidth, img.naturalHeight);
-          refs.push({ name: item.name, px, rarity: item.rarity, hist: kind === "weapon" ? iconHistogram(px) : undefined });
+          refs.push({
+            name: item.name,
+            px,
+            rarity: item.rarity,
+            hist: kind === "weapon" ? iconHistogram(px) : undefined,
+          });
         } catch {
           // A missing icon only means that one can't be recognised.
         }
@@ -342,8 +347,9 @@ const iconHistogram = (px: Uint8ClampedArray): Float32Array => {
 const cardHistogram = (por: Uint8ClampedArray, bg: [number, number, number]): Float32Array => {
   const h = new Float32Array(HIST_BINS);
   let n = 0;
-  for (let y = Math.floor(N * 0.12); y < Math.floor(N * 0.85); y++) {
-    for (let x = Math.floor(N * 0.1); x < Math.floor(N * 0.9); x++) {
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      if (!cleanArt((x + 0.5) / N, (y + 0.5) / N)) continue;
       const i = (y * N + x) * 4;
       const r = por[i], g = por[i + 1], b = por[i + 2];
       if (Math.abs(r - bg[0]) + Math.abs(g - bg[1]) + Math.abs(b - bg[2]) < 60) continue;
@@ -362,7 +368,7 @@ const histOverlap = (a: Float32Array, b: Float32Array) => {
 };
 
 /** Card background colour, from the middle of its left and right edges. */
-const cardBackground = (img: ImageData, card: Rect): [number, number, number] => {
+export const cardBackground = (img: ImageData, card: Rect): [number, number, number] => {
   const pts: [number, number, number][] = [];
   for (const fx of [0.03, 0.05, 0.95, 0.97]) {
     for (const fy of [0.4, 0.5, 0.6]) {
@@ -377,7 +383,7 @@ const cardBackground = (img: ImageData, card: Rect): [number, number, number] =>
 };
 
 /** Rarity from the background: orange 5★, purple 4★, blue 3★, green 2★, grey 1★. */
-const rarityOf = ([r, g, b]: [number, number, number]): number | null => {
+export const rarityOf = ([r, g, b]: [number, number, number]): number | null => {
   if (r > 150 && b < 100 && r - b > 70) return 5;
   if (b > 130 && r > g + 15 && b > g + 30) return 4;
   if (b > r + 30 && g > r + 10) return 3;
@@ -388,14 +394,73 @@ const rarityOf = ([r, g, b]: [number, number, number]): number | null => {
 
 type Fit = { name: string; score: number; px: Uint8ClampedArray };
 
-const matchWeapon = (src: HTMLCanvasElement, img: ImageData, card: Rect, refs: Ref[]): Fit[] | null => {
+/**
+ * Whether a point (in card-width units, from the card square's top-left) is
+ * clean weapon art: on this card, and clear of the refinement badge and
+ * lock (top-left), the wielder's portrait and "New" tag (top-right) and the
+ * stars (bottom).
+ */
+const cleanArt = (u: number, v: number) =>
+  u > 0.04 && u < 0.96 && v > 0.03 && v < 0.8 && !(u < 0.22 && v < 0.33) && !(u > 0.6 && v < 0.27);
+
+/** Like compare(), but only over pixels whose spot on the card is clean art. */
+export const compareMasked = (por: Uint8ClampedArray, ref: Uint8ClampedArray, valid: Uint8Array): number => {
+  let d = 0;
+  let n = 0;
+  for (let k = 0; k < N * N; k++) {
+    if (!valid[k]) continue;
+    const i = k * 4;
+    if (ref[i + 3] <= 230) continue;
+    d += Math.abs(por[i] - ref[i]) + Math.abs(por[i + 1] - ref[i + 1]) + Math.abs(por[i + 2] - ref[i + 2]);
+    n++;
+  }
+  return n > 25 ? d / n : 999;
+};
+
+/** Clean-art mask for an S-wide crop whose top-left is (x, y), relative to the card. */
+export const cleanMask = (card: Rect, x: number, y: number, S: number): Uint8Array => {
+  const m = new Uint8Array(N * N);
+  for (let py = 0; py < N; py++) {
+    for (let px = 0; px < N; px++) {
+      const u = (x + ((px + 0.5) / N) * S - card.x) / card.w;
+      const v = (y + ((py + 0.5) / N) * S - card.y) / card.w;
+      m[py * N + px] = cleanArt(u, v) ? 1 : 0;
+    }
+  }
+  return m;
+};
+
+export const matchWeapon = (src: HTMLCanvasElement, img: ImageData, card: Rect, refs: Ref[]): Fit[] | null => {
   const bg = cardBackground(img, card);
   const rarity = rarityOf(bg);
   // 1–2★ weapons (green or grey cards) are skipped.
   if (rarity !== null && rarity < 3) return null;
   const pool = rarity ? refs.filter((r) => r.rarity === rarity) : refs;
-  const plain = downscale(src, card.x, card.y, card.w, card.w);
-  const hist = cardHistogram(plain, bg);
+  const best = new Map<string, Fit & { s: number; cx: number; cy: number }>();
+  const tryFit = (s: number, cx: number, cy: number, cands: Ref[]) => {
+    const S = card.w * s;
+    const x = card.x + card.w / 2 + cx * card.w - S / 2;
+    const y = card.y + card.w / 2 + cy * card.w - S / 2;
+    const p = downscale(src, x, y, S, S);
+    const valid = cleanMask(card, x, y, S);
+    for (const r of cands) {
+      const score = compareMasked(p, r.px, valid);
+      if (score < (best.get(r.name)?.score ?? Infinity)) best.set(r.name, { name: r.name, score, px: r.px, s, cx, cy });
+    }
+  };
+  const refine = (count: number, ds: number, dc: number) => {
+    for (const f of [...best.values()].sort((a, b) => a.score - b.score).slice(0, count)) {
+      const cands = pool.filter((r) => r.name === f.name);
+      for (let s = f.s - 2 * ds; s <= f.s + 2.01 * ds; s += ds)
+        for (let cx = f.cx - 2 * dc; cx <= f.cx + 2.01 * dc; cx += dc)
+          for (let cy = f.cy - 2 * dc; cy <= f.cy + 2.01 * dc; cy += dc) tryFit(s, cx, cy, cands);
+    }
+  };
+  const bestScore = () => Math.min(...[...best.values()].map((f) => f.score), 999);
+
+  // 1. Fast: shortlist by colours and by a direct comparison at the two
+  //    commonest framings, then search scale and position for the shortlist.
+  //    Long weapons are usually shown smaller than their icon and shifted.
   const shortNames = new Set<string>();
   const takeTop = (ranked: Ref[], count: number) => {
     let added = 0;
@@ -407,38 +472,32 @@ const matchWeapon = (src: HTMLCanvasElement, img: ImageData, card: Rect, refs: R
       }
     }
   };
-  // Colours, plus a direct comparison at the two most common framings.
+  const plain = downscale(src, card.x, card.y, card.w, card.w);
+  const hist = cardHistogram(plain, bg);
   takeTop([...pool].sort((a, b) => histOverlap(hist, b.hist!) - histOverlap(hist, a.hist!)), 15);
-  const zoomed = (() => {
-    const S = card.w * 1.25;
-    return downscale(src, card.x + card.w / 2 - S / 2, card.y + card.w / 2 - S / 2, S, S);
-  })();
-  for (const p of [plain, zoomed]) {
-    const scores = new Map(pool.map((r) => [r, compare(p, r.px, "weapon")]));
+  for (const s of [1, 1.25]) {
+    const S = card.w * s;
+    const x = card.x + card.w / 2 - S / 2, y = card.y + card.w / 2 - S / 2;
+    const p = downscale(src, x, y, S, S);
+    const valid = cleanMask(card, x, y, S);
+    const scores = new Map(pool.map((r) => [r, compareMasked(p, r.px, valid)]));
     takeTop([...pool].sort((a, b) => scores.get(a)! - scores.get(b)!), 8);
   }
   const short = pool.filter((r) => shortNames.has(r.name));
-  const best = new Map<string, Fit & { s: number; cx: number; cy: number }>();
-  const tryFit = (s: number, cx: number, cy: number, cands: Ref[]) => {
-    const S = card.w * s;
-    const x = card.x + card.w / 2 + cx * card.w - S / 2;
-    const y = card.y + card.w / 2 + cy * card.w - S / 2;
-    const p = downscale(src, x, y, S, S);
-    for (const r of cands) {
-      const score = compare(p, r.px, "weapon");
-      if (score < (best.get(r.name)?.score ?? Infinity)) best.set(r.name, { name: r.name, score, px: r.px, s, cx, cy });
-    }
-  };
   for (let s = 1; s <= 1.61; s += 0.15)
     for (let cx = -0.24; cx <= 0.241; cx += 0.06)
       for (let cy = -0.24; cy <= 0.241; cy += 0.06) tryFit(s, cx, cy, short);
-  // Refine around the three best.
-  const lead = [...best.values()].sort((a, b) => a.score - b.score).slice(0, 3);
-  for (const f of lead) {
-    const cands = short.filter((r) => r.name === f.name);
-    for (let s = f.s - 0.075; s <= f.s + 0.076; s += 0.025)
-      for (let cx = f.cx - 0.04; cx <= f.cx + 0.041; cx += 0.02)
-        for (let cy = f.cy - 0.04; cy <= f.cy + 0.041; cy += 0.02) tryFit(s, cx, cy, cands);
+  refine(3, 0.025, 0.02);
+
+  // 2. Thorough, only when that isn't convincing: every weapon of this
+  //    rarity, including art shown larger than its icon (some books), then
+  //    narrow in on the leaders.
+  if (bestScore() > SURE_SCORE) {
+    for (const s of [0.65, 0.85, 1.05, 1.25, 1.45])
+      for (const cx of [-0.2, -0.1, 0, 0.1, 0.2])
+        for (const cy of [-0.2, -0.1, 0, 0.1, 0.2]) tryFit(s, cx, cy, pool);
+    refine(6, 0.05, 0.035);
+    refine(3, 0.02, 0.015);
   }
   return [...best.values()].map(({ name, score, px }) => ({ name, score, px })).sort((a, b) => a.score - b.score);
 };
