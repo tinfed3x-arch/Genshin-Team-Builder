@@ -1026,7 +1026,12 @@
    "talent": "set4",
    "constellation": null,
    "stat": "critRate_",
-   "self": true
+   "self": true,
+   "requires": {
+    "elements": [
+     "anemo"
+    ]
+   }
   },
   {
    "sourceType": "artifact",
@@ -5617,7 +5622,12 @@
    "talent": "weapon",
    "constellation": null,
    "stat": "atk_",
-   "self": true
+   "self": true,
+   "requires": {
+    "elements": [
+     "anemo"
+    ]
+   }
   },
   {
    "sourceType": "weapon",
@@ -5816,7 +5826,13 @@
    "talent": "weapon",
    "constellation": null,
    "stat": "critDMG_",
-   "self": true
+   "self": true,
+   "requires": {
+    "elements": [
+     "hydro",
+     "electro"
+    ]
+   }
   },
   {
    "sourceType": "weapon",
@@ -7444,7 +7460,13 @@
    "talent": "weapon",
    "constellation": null,
    "stat": "all_dmg_",
-   "self": true
+   "self": true,
+   "requires": {
+    "elements": [
+     "pyro",
+     "dendro"
+    ]
+   }
   },
   {
    "sourceType": "weapon",

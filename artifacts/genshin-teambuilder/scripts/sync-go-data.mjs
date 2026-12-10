@@ -444,6 +444,19 @@ const REQUIRES_OVERRIDES = {
   // A4: the active character gains EM only if they're Moonsign. GO tests
   // active.flags.isMoonsign, which is the receiver here.
   "Linnea|passive2|eleMas": { moonsign: true },
+  // Wearer-only bonuses that switch on after the WEARER triggers a reaction,
+  // so only elements that can trigger it ever get them. GO leaves these to a
+  // manual toggle. Found by scanning weapon / artifact text for "after
+  // triggering <reaction>"; bonuses any party member can trigger, or that
+  // other actions also grant, are left alone.
+  // 4pc: "CRIT Rate by 16% ... after they trigger a Stellar Swirl reaction".
+  "Scarlet Proof|set4|critRate_": { elements: ["anemo"] },
+  // "For 12s after triggering a Swirl or Stellar Swirl reaction, ATK increases by 24%".
+  "Astral Vulture's Crimson Plumage|weapon|atk_": { elements: ["anemo"] },
+  // "after triggering a Lunar-Charged reaction ... CRIT DMG is increased by 28%".
+  "Bloodsoaked Ruins|weapon|critDMG_": { elements: ["hydro", "electro"] },
+  // "After the equipping character triggers Burning ... the DMG dealt is increased by 18%".
+  "Lumidouce Elegy|weapon|all_dmg_": { elements: ["pyro", "dendro"] },
 };
 
 // A buff everyone gets, with a bigger Hexerei-only branch (Albedo's and
