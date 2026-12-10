@@ -20,7 +20,10 @@
    "talent": "set4",
    "constellation": null,
    "stat": "critRate_",
-   "self": true
+   "self": true,
+   "requires": {
+    "hexerei": true
+   }
   },
   {
    "sourceType": "artifact",

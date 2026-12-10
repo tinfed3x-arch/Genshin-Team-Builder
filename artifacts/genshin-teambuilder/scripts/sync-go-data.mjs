@@ -198,10 +198,15 @@ const sameReq = (reqs) => {
   const keys = reqs.map((r) => JSON.stringify(r));
   return keys.every((k) => k === keys[0]) ? reqs[0] : null;
 };
+// Self-only weapon / artifact bonuses test the wearer as `input.*` rather
+// than `target.*` (A Day Carved From Rising Winds: CRIT Rate only if the
+// wearer is Hexerei). restrictOfSelf() reads those the same way.
+let selfSubjects = false;
 const targetTest = (call) => {
   const name = calleeName(call);
   if (!["equal", "equalStr"].includes(name) || call.arguments.length < 2) return null;
-  const subject = call.arguments[0].getText().replace(/\s+/g, "");
+  let subject = call.arguments[0].getText().replace(/\s+/g, "");
+  if (selfSubjects) subject = subject.replace(/^input\./, "target.");
   const value = call.arguments[1];
   if (subject === "target.charEle" && ts.isStringLiteral(value)) return { elements: [value.text] };
   if (subject === "target.flags.isHexerei") return { hexerei: true };
@@ -444,6 +449,19 @@ const REQUIRES_OVERRIDES = {
 // A buff everyone gets, with a bigger Hexerei-only branch (Albedo's and
 // Sucrose's Witch passives: Solar vs Silver / Small vs Large Wind Spirit;
 // Sucrose C6). restrictOf drops a limit only some branches carry, so mark it.
+/** Wearer limits on a self-only weapon / artifact bonus. */
+const selfReqOf = (node, decls) => {
+  selfSubjects = true;
+  try {
+    const requires = restrictOf(node, decls);
+    // "Only the holder" is implied for a self bonus.
+    if (requires) delete requires.selfOnly;
+    return requires && Object.keys(requires).length ? { requires } : {};
+  } finally {
+    selfSubjects = false;
+  }
+};
+
 const reqOf = (node, decls) => {
   const requires = restrictOf(node, decls);
   const out = { requires };
@@ -716,8 +734,8 @@ for (const type of readdirSync(weaponDir)) {
     const decls = collectDecls(sf);
     for (const { stat, node } of readTeamBuff(sf, decls))
       pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, ...reqOf(node, decls) });
-    for (const { stat } of readSelfBuff(sf, decls))
-      pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, self: true });
+    for (const { stat, node } of readSelfBuff(sf, decls))
+      pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, self: true, ...selfReqOf(node, decls) });
   }
 }
 
@@ -743,7 +761,7 @@ for (const key of readdirSync(artifactDir)) {
   for (const { stat, node } of readSelfBuff(sf, decls)) {
     const gate = gateOf(node, decls);
     const pieces = gate?.set ?? (findSection(node, decls, sections, ["4", "2"]) === "2" ? 2 : 4);
-    pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat, self: true });
+    pushBuff({ sourceType: "artifact", source: name, goKey: key, talent: `set${pieces}`, constellation: null, stat, self: true, ...selfReqOf(node, decls) });
   }
 }
 
