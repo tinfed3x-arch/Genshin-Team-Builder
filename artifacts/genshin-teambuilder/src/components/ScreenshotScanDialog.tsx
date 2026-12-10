@@ -95,7 +95,7 @@ export function ScreenshotScanDialog({
     const p = KIND_LABEL[row.kind].rank;
     if (cur === null) return { tone: "new", text: "New" };
     const next = finalRank(row);
-    if (next !== row.rank) return { tone: "kept", text: `Keeps your ${p}${cur}` };
+    if (next !== row.rank) return { tone: "kept", text: `Keeps your ${p}${cur} (scan read ${p}${row.rank})` };
     if (next === cur) return { tone: "same", text: "No change" };
     return { tone: "change", text: `${p}${cur} → ${p}${next}` };
   };
@@ -350,7 +350,7 @@ export function ScreenshotScanDialog({
                         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                           <select
                             className={cn(selectClass, "h-7 text-xs")}
-                            value={row.rank}
+                            value={finalRank(row)}
                             onChange={(e) =>
                               update(row.id, { rank: Number(e.target.value), check: false, edited: true, rankSure: true })
                             }
