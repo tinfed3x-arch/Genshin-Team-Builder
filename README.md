@@ -48,6 +48,13 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   their own attacks (Arlecchino, Yoimiya, Navia...) default to their element.
 - Inventory profiles: keep separate owned characters / weapons /
   constellations / refinements per account and switch between them.
+- Screenshot scan (Inventory → Scan screenshots): upload screenshots of the
+  game's Characters screen, sorted by Constellation Unlock Level, and the app
+  reads which characters you own and their constellations. It matches each
+  portrait against the character icons (enka.network) and reads the badge in
+  its corner, all in the browser. Review and correct the results, then import
+  them or download a GOOD file. Levels, talents, weapons and artifacts aren't
+  read.
 - Installable as a PWA, works offline after first load.
 - Game data updates automatically: a precomputed snapshot ships with each
   build, and the app falls back to that snapshot when no API is reachable

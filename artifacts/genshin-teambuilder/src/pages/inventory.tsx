@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Link } from "wouter";
 import { ProfileSwitcher } from "@/components/ProfileSwitcher";
+import { ScreenshotScanDialog } from "@/components/ScreenshotScanDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -374,6 +375,7 @@ export default function InventoryPage() {
   const { ownedChars, ownedWeapons } = useInventory();
   const { toast } = useToast();
   const importInputRef = React.useRef<HTMLInputElement>(null);
+  const [scanOpen, setScanOpen] = React.useState(false);
 
   const charRows = React.useMemo(
     () => getCharacterNames().map(buildCharRow),
@@ -444,6 +446,14 @@ export default function InventoryPage() {
             >
               Import GOOD
             </Button>
+            <Button
+              variant="default"
+              onClick={() => setScanOpen(true)}
+              data-testid="scan-screenshots"
+            >
+              Scan screenshots
+            </Button>
+            <ScreenshotScanDialog open={scanOpen} onOpenChange={setScanOpen} />
             <Link href="/synergy">
               <Button variant="outline" data-testid="link-synergy">
                 Synergy Finder
