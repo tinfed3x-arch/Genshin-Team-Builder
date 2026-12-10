@@ -177,6 +177,7 @@ export function ScreenshotScanDialog({
       .filter((n, i, all) => all.indexOf(n) !== i),
   );
   const toCheck = rows.filter((r) => r.check).length;
+  const refinable = rows.filter((r) => r.kind === "weapon" && r.include && r.refineTo).length;
   const tally = { new: 0, change: 0, same: 0, kept: 0 };
   for (const r of chosen) {
     const st = statusOf(r);
@@ -285,6 +286,12 @@ export function ScreenshotScanDialog({
               {rows.length} found{toCheck ? `, ${toCheck} marked to check` : ""}. Selected: {tally.new} new,{" "}
               {tally.change} changed, {tally.same} unchanged
               {tally.kept ? `, ${tally.kept} keeping your current value` : ""}. Nothing you own is removed.
+              {refinable > 0 && (
+                <span className="text-violet-400">
+                  {" "}
+                  {refinable} {refinable > 1 ? "weapons have" : "weapon has"} spare copies to refine with.
+                </span>
+              )}
             </p>
           )}
 
@@ -396,7 +403,16 @@ export function ScreenshotScanDialog({
                               </span>
                             );
                           })()}
-                          {kind === "weapon" && (row.copies ?? 1) > 1 && <span>seen {row.copies}×</span>}
+                          {kind === "weapon" && row.refineTo ? (
+                            <span
+                              className="text-violet-400"
+                              title={`You have ${row.spares!.length} more ${row.spares!.length > 1 ? "copies" : "copy"} (${row.spares!.map((r) => `R${r}`).join(", ")}). Combining them in-game (unequipped and unlocked) would take it to R${row.refineTo}.`}
+                            >
+                              {row.spares!.length} spare {row.spares!.length > 1 ? "copies" : "copy"} → can refine to R{row.refineTo}
+                            </span>
+                          ) : (
+                            kind === "weapon" && (row.copies ?? 1) > 1 && <span>{row.copies} copies</span>
+                          )}
                           {row.name && duplicates.has(row.name) && row.include && (
                             <span className="text-amber-500">Listed twice</span>
                           )}

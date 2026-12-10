@@ -43,6 +43,11 @@ export type ScanCard = {
   badgesHidden?: boolean;
   /** Weapons: how many copies were merged into this entry. */
   copies?: number;
+  /** Weapons: the badge is orange, i.e. this copy is at its highest refinement. */
+  maxed?: boolean;
+  /** Weapons: refinements of spare copies, and the refinement combining them would reach. */
+  spares?: number[];
+  refineTo?: number;
 };
 
 // Per-screen geometry, as fractions of the card's width. The icon square
@@ -639,13 +644,13 @@ const readDigit = (img: ImageData, card: Rect, kind: ScanKind, allowed: number[]
  * digit) when the weapon is at its highest refinement: R5 for most, but R1
  * for weapons that can't be refined, so the digit is read either way.
  */
-const readRefinement = (img: ImageData, card: Rect): { rank: number; sure: boolean } => {
+const readRefinement = (img: ImageData, card: Rect): { rank: number; sure: boolean; maxed: boolean } => {
   const box = areaPx(card, LAYOUT.weapon.box, img.width, img.height);
   // The box is see-through orange, so on a blue card it comes out muted.
   const orange = share(img, box, (r, g, b) => r > 160 && r - b > 60 && g < r - 25) > 0.35;
   const d = readDigit(img, card, "weapon", orange ? [1, 5] : [1, 2, 3, 4], orange);
-  if (!d) return { rank: orange ? 5 : 1, sure: false };
-  return { rank: d.digit, sure: d.sure && d.plausible };
+  if (!d) return { rank: orange ? 5 : 1, sure: false, maxed: orange };
+  return { rank: d.digit, sure: d.sure && d.plausible, maxed: orange };
 };
 
 /** Character constellation: no badge = C0, gold box = C6, else a white digit 1–5. */
@@ -890,6 +895,7 @@ export const scanScreenshot = async (
       alternatives: ranked.slice(0, 5).map(({ name, score }) => ({ name, score })),
       rank: badge.rank,
       rankSure: badge.sure,
+      maxed: "maxed" in badge ? (badge.maxed as boolean) : undefined,
     };
   };
 
@@ -949,7 +955,13 @@ export const mergeScans = (input: ScanCard[]): ScanCard[] => {
     const keep = card.score < prev.score ? card : prev;
     if (card.kind === "weapon") {
       const high = card.rank > prev.rank || (card.rank === prev.rank && card.rankSure) ? card : prev;
-      byName.set(key, { ...keep, rank: high.rank, rankSure: high.rankSure, copies: (prev.copies ?? 1) + 1 });
+      byName.set(key, {
+        ...keep,
+        rank: high.rank,
+        rankSure: high.rankSure,
+        maxed: high.maxed,
+        copies: (prev.copies ?? 1) + 1,
+      });
       continue;
     }
     // Constellation: a sighting from a screenshot that shows badges wins.
@@ -964,10 +976,38 @@ export const mergeScans = (input: ScanCard[]): ScanCard[] => {
       rankSure: src.rankSure && !conflict,
     });
   }
+  for (const entry of byName.values()) {
+    if (entry.kind === "weapon") Object.assign(entry, spareCopies(cards, entry));
+  }
   const known = [...byName.values()].sort(
     (a, b) => a.kind.localeCompare(b.kind) || a.name!.localeCompare(b.name!),
   );
   return [...unknown, ...known];
+};
+
+/**
+ * Spare copies of a weapon and what refining with them would reach. The same
+ * copy can show up in two overlapping screenshots, so copies are only
+ * trusted as separate when they appear together in one screenshot: for each
+ * refinement, the count is the most seen in any single screenshot. That can
+ * miss a spare split across screenshots, but never invents one. Feeding a
+ * refined copy adds its own refinement (an R2 copy adds 2 ranks).
+ */
+const spareCopies = (cards: ScanCard[], entry: ScanCard): Pick<ScanCard, "copies" | "spares" | "refineTo"> => {
+  const perSource = new Map<string, Map<number, number>>();
+  for (const c of cards) {
+    if (c.kind !== "weapon" || c.name !== entry.name) continue;
+    const counts = perSource.get(c.source) ?? new Map<number, number>();
+    counts.set(c.rank, (counts.get(c.rank) ?? 0) + 1);
+    perSource.set(c.source, counts);
+  }
+  const counts = new Map<number, number>();
+  for (const src of perSource.values()) for (const [r, n] of src) counts.set(r, Math.max(counts.get(r) ?? 0, n));
+  const all = [...counts].flatMap(([r, n]) => Array<number>(n).fill(r)).sort((a, b) => b - a);
+  const spares = all.slice(1);
+  const top = all[0] ?? entry.rank;
+  const refineTo = entry.maxed || top >= 5 || !spares.length ? undefined : Math.min(5, top + spares.reduce((a, b) => a + b, 0));
+  return { copies: all.length, spares, refineTo };
 };
 
 /** GOOD key: the name in PascalCase without spaces or punctuation. */
