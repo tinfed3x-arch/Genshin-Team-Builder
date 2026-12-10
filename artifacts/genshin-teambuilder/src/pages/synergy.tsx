@@ -233,7 +233,7 @@ function ResultCard({
         <p className="text-xs text-muted-foreground">{hint}</p>
       </CardHeader>
       <CardContent>
-        <ul className="grid items-start gap-2 md:grid-cols-2">{children}</ul>
+        <ul className="grid grid-cols-[minmax(0,1fr)] items-start gap-2 md:grid-cols-2">{children}</ul>
       </CardContent>
     </Card>
   );
@@ -265,7 +265,7 @@ function FoodCard({ foods }: { foods: FoodFinding[] }) {
       </CardHeader>
       {open && (
         <CardContent>
-          <ul className="grid items-start gap-2 md:grid-cols-2">
+          <ul className="grid grid-cols-[minmax(0,1fr)] items-start gap-2 md:grid-cols-2">
             {foods.map((f) => (
               <li key={f.effect} className="rounded-md border border-border/60 bg-muted/20 p-2.5">
                 <div className="text-sm font-medium">{f.effect}</div>
@@ -394,8 +394,8 @@ export default function Synergy() {
           </div>
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
-          <div className="space-y-6">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+          <div className="min-w-0 space-y-6">
             <Card className="bg-card border-card-border shadow-lg">
               <CardHeader>
                 <CardTitle className="text-lg">Character</CardTitle>
@@ -623,7 +623,7 @@ export default function Synergy() {
             </Card>
           </div>
 
-          <div className="space-y-4" data-testid="synergy-results">
+          <div className="min-w-0 space-y-4" data-testid="synergy-results">
             {saved.target && results.length > 0 && (
               <div className="flex items-center justify-end gap-2" role="group" aria-label="Group results">
                 <span className="text-xs text-muted-foreground">Group by</span>
