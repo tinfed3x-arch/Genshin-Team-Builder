@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { getCharacterNames } from "@/lib/genshin";
+import { getAllWeaponNames, getCharacterNames } from "@/lib/genshin";
 import { importGoodInventory } from "@/lib/inventory";
 import {
   SURE_SCORE,
@@ -23,6 +23,7 @@ import {
   mergeScans,
   scanScreenshot,
   type ScanCard,
+  type ScanKind,
 } from "@/lib/screenshot-scan";
 
 type Row = ScanCard & { include: boolean; check: boolean };
@@ -34,6 +35,11 @@ const characterOptions = (): string[] =>
 
 const selectClass =
   "h-8 rounded-md border border-input bg-background px-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring";
+
+const KIND_LABEL: Record<ScanKind, { plural: string; rank: string; ranks: number[] }> = {
+  character: { plural: "Characters", rank: "C", ranks: [0, 1, 2, 3, 4, 5, 6] },
+  weapon: { plural: "Weapons", rank: "R", ranks: [1, 2, 3, 4, 5] },
+};
 
 export function ScreenshotScanDialog({
   open,
@@ -49,7 +55,10 @@ export function ScreenshotScanDialog({
   const [error, setError] = React.useState<string | null>(null);
   const [hiddenBadges, setHiddenBadges] = React.useState<string[]>([]);
   const [noCards, setNoCards] = React.useState<string[]>([]);
-  const options = React.useMemo(characterOptions, []);
+  const options = React.useMemo(
+    () => ({ character: characterOptions(), weapon: [...getAllWeaponNames()].sort((a, b) => a.localeCompare(b)) }),
+    [],
+  );
   const busy = status !== null;
 
   const reset = () => {
@@ -65,18 +74,19 @@ export function ScreenshotScanDialog({
     if (!files.length) return;
     setError(null);
     try {
-      setStatus("Downloading character icons…");
-      const refs = await loadReferences((done, total) =>
-        setStatus(`Downloading character icons… ${done}/${total}`),
-      );
       // Keep earlier results so screenshots can be added in several batches.
       const scanned: ScanCard[] = rows.map(({ include: _i, check: _c, ...card }) => card);
       const empty: string[] = [];
       for (const [i, file] of files.entries()) {
-        setStatus(`Reading screenshot ${i + 1} of ${files.length}…`);
-        // Let the status render before the synchronous pixel work starts.
+        const reading = `Reading screenshot ${i + 1} of ${files.length}…`;
+        setStatus(reading);
+        // Let the status render before the pixel work starts.
         await new Promise((r) => setTimeout(r, 0));
-        const cards = await scanScreenshot(file, refs);
+        const { cards } = await scanScreenshot(file, (kind) =>
+          loadReferences(kind, (done, total) =>
+            setStatus(`Downloading ${kind} icons (first time only)… ${done}/${total}`),
+          ).finally(() => setStatus(reading)),
+        );
         if (!cards.length) empty.push(file.name);
         scanned.push(...cards);
       }
@@ -87,7 +97,7 @@ export function ScreenshotScanDialog({
         merged.map((card) => {
           // Unchanged entries keep any corrections already made.
           const prev = rows.find((r) => r.id === card.id);
-          const check = !card.name || card.score > SURE_SCORE || !card.constellationSure;
+          const check = !card.name || card.score > SURE_SCORE || !card.rankSure;
           return prev ?? { ...card, include: !!card.name, check };
         }),
       );
@@ -102,17 +112,30 @@ export function ScreenshotScanDialog({
     setRows((cur) => cur.map((r) => (r.id === id ? { ...r, ...patch } : r)));
 
   const chosen = rows.filter((r) => r.include && r.name);
+  const chosenOf = (kind: ScanKind) => {
+    // One entry per name; weapons keep the highest refinement.
+    const map = new Map<string, number>();
+    for (const r of chosen) {
+      if (r.kind !== kind) continue;
+      const prev = map.get(r.name!);
+      map.set(r.name!, kind === "weapon" ? Math.max(prev ?? 0, r.rank) : r.rank);
+    }
+    return [...map];
+  };
+  const charCount = chosenOf("character").length;
+  const weapCount = chosenOf("weapon").length;
   const duplicates = new Set(
-    chosen.map((r) => r.name).filter((n, i, all) => all.indexOf(n) !== i),
+    chosen
+      .filter((r) => r.kind === "character")
+      .map((r) => r.name)
+      .filter((n, i, all) => all.indexOf(n) !== i),
   );
   const toCheck = rows.filter((r) => r.check).length;
 
   const good = () =>
     buildGood(
-      [...new Map(chosen.map((r) => [r.name!, r.constellation])).entries()].map(([name, constellation]) => ({
-        name,
-        constellation,
-      })),
+      chosenOf("character").map(([name, constellation]) => ({ name, constellation })),
+      chosenOf("weapon").map(([name, refinement]) => ({ name, refinement })),
     );
 
   const handleImport = () => {
@@ -120,7 +143,7 @@ export function ScreenshotScanDialog({
       const result = importGoodInventory(JSON.stringify(good()));
       toast({
         title: "Screenshots imported",
-        description: `${result.charactersImported} characters added or updated.`,
+        description: `${result.charactersImported} characters and ${result.weaponsImported} weapons added or updated.`,
       });
       reset();
       onOpenChange(false);
@@ -138,10 +161,14 @@ export function ScreenshotScanDialog({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "genshin-characters.GOOD.json";
+    a.download = "genshin-inventory.GOOD.json";
     a.click();
     URL.revokeObjectURL(url);
   };
+
+  const importLabel = [charCount && `${charCount} characters`, weapCount && `${weapCount} weapons`]
+    .filter(Boolean)
+    .join(" and ");
 
   return (
     <Dialog open={open} onOpenChange={(o) => !busy && onOpenChange(o)}>
@@ -151,12 +178,15 @@ export function ScreenshotScanDialog({
           <DialogDescription asChild>
             <div className="space-y-1 text-left">
               <p>
-                In the game, open <b>Characters</b> and sort the list on the left by{" "}
+                <b>Characters:</b> open Characters and sort the list on the left by{" "}
                 <b>Constellation Unlock Level</b>. Other sorts hide the constellation badges.
               </p>
               <p>
-                Take a screenshot, scroll the list, and repeat until every character has been on screen.
-                Then add all the screenshots here. Overlap between them is fine.
+                <b>Weapons:</b> open Inventory → Weapons. Any sort works.
+              </p>
+              <p>
+                Take a screenshot, scroll, and repeat until everything has been on screen, then add all the
+                screenshots here. Overlap is fine, and both screens can go in one batch.
               </p>
             </div>
           </DialogDescription>
@@ -194,93 +224,108 @@ export function ScreenshotScanDialog({
           )}
           {noCards.length > 0 && (
             <Notice>
-              No character cards found in {noCards.join(", ")}. Use screenshots of the Characters screen with the
-              portrait list on the left.
+              No cards found in {noCards.join(", ")}. Use screenshots of the Characters screen (portrait list on the
+              left) or the Inventory weapon grid.
             </Notice>
           )}
 
           {rows.length > 0 && (
-            <>
-              <p className="text-sm text-muted-foreground">
-                {rows.length} found{toCheck ? `, ${toCheck} marked to check` : ""}. Only names and constellations are
-                read.
-              </p>
-              <ul className="grid gap-2 sm:grid-cols-2">
-                {rows.map((row) => (
-                  <li
-                    key={row.id}
-                    className={cn(
-                      "flex items-center gap-2 rounded-md border p-2",
-                      row.check ? "border-amber-500/60 bg-amber-500/5" : "border-border",
-                      !row.include && "opacity-60",
-                    )}
-                    data-testid="scan-row"
-                  >
-                    <Checkbox
-                      checked={row.include}
-                      onCheckedChange={(v) => update(row.id, { include: v === true })}
-                      aria-label="Include"
-                    />
-                    <img src={row.thumb} alt="" className="h-12 w-12 shrink-0 rounded" />
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <select
-                        className={cn(selectClass, "w-full")}
-                        value={row.name ?? ""}
-                        onChange={(e) =>
-                          update(row.id, { name: e.target.value || null, include: !!e.target.value, check: false })
-                        }
-                        aria-label="Character"
-                      >
-                        <option value="">Not recognised</option>
-                        {row.alternatives.length > 0 && (
-                          <optgroup label="Closest matches">
-                            {row.alternatives.map((a) => (
-                              <option key={`alt-${a.name}`} value={a.name}>
-                                {a.name}
+            <p className="text-sm text-muted-foreground">
+              {rows.length} found{toCheck ? `, ${toCheck} marked to check` : ""}. Only names, constellations and
+              refinements are read.
+            </p>
+          )}
+
+          {(["character", "weapon"] as const).map((kind) => {
+            const list = rows.filter((r) => r.kind === kind);
+            if (!list.length) return null;
+            const label = KIND_LABEL[kind];
+            return (
+              <section key={kind} className="space-y-2">
+                <h3 className="text-sm font-semibold">
+                  {label.plural} ({list.length})
+                </h3>
+                <ul className="grid gap-2 sm:grid-cols-2">
+                  {list.map((row) => (
+                    <li
+                      key={row.id}
+                      className={cn(
+                        "flex items-center gap-2 rounded-md border p-2",
+                        row.check ? "border-amber-500/60 bg-amber-500/5" : "border-border",
+                        !row.include && "opacity-60",
+                      )}
+                      data-testid="scan-row"
+                    >
+                      <Checkbox
+                        checked={row.include}
+                        onCheckedChange={(v) => update(row.id, { include: v === true })}
+                        aria-label="Include"
+                      />
+                      <img src={row.thumb} alt="" className="h-12 w-12 shrink-0 rounded" />
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <select
+                          className={cn(selectClass, "w-full")}
+                          value={row.name ?? ""}
+                          onChange={(e) =>
+                            update(row.id, { name: e.target.value || null, include: !!e.target.value, check: false })
+                          }
+                          aria-label={kind === "weapon" ? "Weapon" : "Character"}
+                        >
+                          <option value="">Not recognised</option>
+                          {row.alternatives.length > 0 && (
+                            <optgroup label="Closest matches">
+                              {row.alternatives.map((a) => (
+                                <option key={`alt-${a.name}`} value={a.name}>
+                                  {a.name}
+                                </option>
+                              ))}
+                            </optgroup>
+                          )}
+                          <optgroup label={`All ${label.plural.toLowerCase()}`}>
+                            {options[kind].map((n) => (
+                              <option key={n} value={n}>
+                                {n}
                               </option>
                             ))}
                           </optgroup>
-                        )}
-                        <optgroup label="All characters">
-                          {options.map((n) => (
-                            <option key={n} value={n}>
-                              {n}
-                            </option>
-                          ))}
-                        </optgroup>
-                      </select>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <select
-                          className={cn(selectClass, "h-7 text-xs")}
-                          value={row.constellation}
-                          onChange={(e) => update(row.id, { constellation: Number(e.target.value), check: false })}
-                          aria-label="Constellation"
-                        >
-                          {[0, 1, 2, 3, 4, 5, 6].map((c) => (
-                            <option key={c} value={c}>
-                              C{c}
-                            </option>
-                          ))}
                         </select>
-                        {row.check && (
-                          <span className="text-amber-500">
-                            {!row.name
-                              ? "Pick the character"
-                              : row.score > SURE_SCORE
-                                ? "Check the character"
-                                : "Check the constellation"}
-                          </span>
-                        )}
-                        {row.name && duplicates.has(row.name) && row.include && (
-                          <span className="text-amber-500">Listed twice</span>
-                        )}
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                          <select
+                            className={cn(selectClass, "h-7 text-xs")}
+                            value={row.rank}
+                            onChange={(e) => update(row.id, { rank: Number(e.target.value), check: false })}
+                            aria-label={kind === "weapon" ? "Refinement" : "Constellation"}
+                          >
+                            {label.ranks.map((c) => (
+                              <option key={c} value={c}>
+                                {label.rank}
+                                {c}
+                              </option>
+                            ))}
+                          </select>
+                          {row.check && (
+                            <span className="text-amber-500">
+                              {!row.name
+                                ? `Pick the ${kind}`
+                                : row.score > SURE_SCORE
+                                  ? `Check the ${kind}`
+                                  : kind === "weapon"
+                                    ? "Check the refinement"
+                                    : "Check the constellation"}
+                            </span>
+                          )}
+                          {kind === "weapon" && (row.copies ?? 1) > 1 && <span>seen {row.copies}×</span>}
+                          {row.name && duplicates.has(row.name) && row.include && (
+                            <span className="text-amber-500">Listed twice</span>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
         </div>
 
         <DialogFooter className="gap-2 sm:gap-2">
@@ -288,7 +333,7 @@ export function ScreenshotScanDialog({
             Download GOOD
           </Button>
           <Button onClick={handleImport} disabled={!chosen.length || busy} data-testid="scan-import">
-            Import {chosen.length ? `${new Set(chosen.map((r) => r.name)).size} characters` : ""}
+            Import {importLabel}
           </Button>
         </DialogFooter>
       </DialogContent>
