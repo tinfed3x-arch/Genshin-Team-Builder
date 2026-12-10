@@ -60,7 +60,14 @@ const artifactNames = readJson(join(LOCALE, "artifactNames_gen.json"));
 const genshinData = readJson(GENSHIN_DATA);
 
 const ELEMENTS = ["pyro", "hydro", "electro", "cryo", "anemo", "geo", "dendro"];
+// Lists GO builds stat keys from (`${key}_critDMG_` over a list). Reaction
+// lists come first: a stat built from allLunarReactionKeys is Lunar reaction
+// CRIT DMG (lunarcharged_critDMG_), not CRIT DMG for every element.
 const ELEMENT_LISTS = [
+  [/\ballLunarReactionKeys\b/, ["lunarcharged", "lunarbloom", "lunarcrystallize"]],
+  [/\ballStellarReactionKeys\b/, ["stellarconduct", "stellarswirl"]],
+  [/\bnonElectroEle\b/, ["pyro", "hydro", "cryo", "anemo", "geo", "dendro"]],
+  [/\bbuffableEle\b/, ["pyro", "hydro", "cryo", "electro"]],
   [/\babsorbableEle\b/, ["pyro", "hydro", "electro", "cryo"]],
   [/\ballElementWithPhyKeys\b/, [...ELEMENTS, "physical"]],
   [/\ballElementKeys\b/, ELEMENTS],

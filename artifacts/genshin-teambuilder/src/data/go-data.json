@@ -82,7 +82,7 @@
    "source": "Aubade of Morningstar and Moon",
    "talent": "set4",
    "constellation": null,
-   "stat": "anemo_dmg_",
+   "stat": "lunarbloom_dmg_",
    "self": true
   },
   {
@@ -90,7 +90,7 @@
    "source": "Aubade of Morningstar and Moon",
    "talent": "set4",
    "constellation": null,
-   "stat": "cryo_dmg_",
+   "stat": "lunarcharged_dmg_",
    "self": true
   },
   {
@@ -98,39 +98,7 @@
    "source": "Aubade of Morningstar and Moon",
    "talent": "set4",
    "constellation": null,
-   "stat": "dendro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Aubade of Morningstar and Moon",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "electro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Aubade of Morningstar and Moon",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "geo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Aubade of Morningstar and Moon",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "hydro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Aubade of Morningstar and Moon",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "pyro_dmg_",
+   "stat": "lunarcrystallize_dmg_",
    "self": true
   },
   {
@@ -650,13 +618,6 @@
    "source": "Heart of the Furnace",
    "talent": "set4",
    "constellation": null,
-   "stat": "anemo_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Heart of the Furnace",
-   "talent": "set4",
-   "constellation": null,
    "stat": "atk_",
    "self": true
   },
@@ -665,42 +626,14 @@
    "source": "Heart of the Furnace",
    "talent": "set4",
    "constellation": null,
-   "stat": "cryo_dmg_"
+   "stat": "stellarconduct_dmg_"
   },
   {
    "sourceType": "artifact",
    "source": "Heart of the Furnace",
    "talent": "set4",
    "constellation": null,
-   "stat": "dendro_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Heart of the Furnace",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "electro_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Heart of the Furnace",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "geo_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Heart of the Furnace",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "hydro_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Heart of the Furnace",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "pyro_dmg_"
+   "stat": "stellarswirl_dmg_"
   },
   {
    "sourceType": "artifact",
@@ -833,13 +766,6 @@
    "source": "Night of the Sky's Unveiling",
    "talent": "set4",
    "constellation": null,
-   "stat": "anemo_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Night of the Sky's Unveiling",
-   "talent": "set4",
-   "constellation": null,
    "stat": "critRate_",
    "self": true
   },
@@ -848,42 +774,21 @@
    "source": "Night of the Sky's Unveiling",
    "talent": "set4",
    "constellation": null,
-   "stat": "cryo_dmg_"
+   "stat": "lunarbloom_dmg_"
   },
   {
    "sourceType": "artifact",
    "source": "Night of the Sky's Unveiling",
    "talent": "set4",
    "constellation": null,
-   "stat": "dendro_dmg_"
+   "stat": "lunarcharged_dmg_"
   },
   {
    "sourceType": "artifact",
    "source": "Night of the Sky's Unveiling",
    "talent": "set4",
    "constellation": null,
-   "stat": "electro_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Night of the Sky's Unveiling",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "geo_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Night of the Sky's Unveiling",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "hydro_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Night of the Sky's Unveiling",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "pyro_dmg_"
+   "stat": "lunarcrystallize_dmg_"
   },
   {
    "sourceType": "artifact",
@@ -1156,34 +1061,6 @@
    "source": "Silken Moon's Serenade",
    "talent": "set4",
    "constellation": null,
-   "stat": "anemo_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Silken Moon's Serenade",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "cryo_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Silken Moon's Serenade",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "dendro_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Silken Moon's Serenade",
-   "talent": "set4",
-   "constellation": null,
-   "stat": "electro_dmg_"
-  },
-  {
-   "sourceType": "artifact",
-   "source": "Silken Moon's Serenade",
-   "talent": "set4",
-   "constellation": null,
    "stat": "eleMas"
   },
   {
@@ -1191,21 +1068,21 @@
    "source": "Silken Moon's Serenade",
    "talent": "set4",
    "constellation": null,
-   "stat": "geo_dmg_"
+   "stat": "lunarbloom_dmg_"
   },
   {
    "sourceType": "artifact",
    "source": "Silken Moon's Serenade",
    "talent": "set4",
    "constellation": null,
-   "stat": "hydro_dmg_"
+   "stat": "lunarcharged_dmg_"
   },
   {
    "sourceType": "artifact",
    "source": "Silken Moon's Serenade",
    "talent": "set4",
    "constellation": null,
-   "stat": "pyro_dmg_"
+   "stat": "lunarcrystallize_dmg_"
   },
   {
    "sourceType": "artifact",
@@ -2080,98 +1957,42 @@
    "source": "Columbina",
    "talent": "burst",
    "constellation": null,
-   "stat": "anemo_dmg_"
+   "stat": "lunarbloom_dmg_"
   },
   {
    "sourceType": "character",
    "source": "Columbina",
    "talent": "burst",
    "constellation": null,
-   "stat": "cryo_dmg_"
+   "stat": "lunarcharged_dmg_"
   },
   {
    "sourceType": "character",
    "source": "Columbina",
    "talent": "burst",
    "constellation": null,
-   "stat": "dendro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "burst",
-   "constellation": null,
-   "stat": "electro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "burst",
-   "constellation": null,
-   "stat": "geo_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "burst",
-   "constellation": null,
-   "stat": "hydro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "burst",
-   "constellation": null,
-   "stat": "pyro_dmg_"
+   "stat": "lunarcrystallize_dmg_"
   },
   {
    "sourceType": "character",
    "source": "Columbina",
    "talent": "constellation1",
    "constellation": 1,
-   "stat": "anemo_specialDmg_"
+   "stat": "lunarbloom_specialDmg_"
   },
   {
    "sourceType": "character",
    "source": "Columbina",
    "talent": "constellation1",
    "constellation": 1,
-   "stat": "cryo_specialDmg_"
+   "stat": "lunarcharged_specialDmg_"
   },
   {
    "sourceType": "character",
    "source": "Columbina",
    "talent": "constellation1",
    "constellation": 1,
-   "stat": "dendro_specialDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "constellation1",
-   "constellation": 1,
-   "stat": "electro_specialDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "constellation1",
-   "constellation": 1,
-   "stat": "geo_specialDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "constellation1",
-   "constellation": 1,
-   "stat": "hydro_specialDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "constellation1",
-   "constellation": 1,
-   "stat": "pyro_specialDmg_"
+   "stat": "lunarcrystallize_specialDmg_"
   },
   {
    "sourceType": "character",
@@ -2227,49 +2048,21 @@
    "source": "Columbina",
    "talent": "passive3",
    "constellation": null,
-   "stat": "anemo_baseDmg_"
+   "stat": "lunarbloom_baseDmg_"
   },
   {
    "sourceType": "character",
    "source": "Columbina",
    "talent": "passive3",
    "constellation": null,
-   "stat": "cryo_baseDmg_"
+   "stat": "lunarcharged_baseDmg_"
   },
   {
    "sourceType": "character",
    "source": "Columbina",
    "talent": "passive3",
    "constellation": null,
-   "stat": "dendro_baseDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "passive3",
-   "constellation": null,
-   "stat": "electro_baseDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "passive3",
-   "constellation": null,
-   "stat": "geo_baseDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "passive3",
-   "constellation": null,
-   "stat": "hydro_baseDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Columbina",
-   "talent": "passive3",
-   "constellation": null,
-   "stat": "pyro_baseDmg_"
+   "stat": "lunarcrystallize_baseDmg_"
   },
   {
    "sourceType": "character",
@@ -3815,147 +3608,42 @@
    "source": "Odette",
    "talent": "constellation4",
    "constellation": 4,
-   "stat": "anemo_dmg_"
+   "stat": "stellarconduct_dmg_"
   },
   {
    "sourceType": "character",
    "source": "Odette",
    "talent": "constellation4",
    "constellation": 4,
-   "stat": "cryo_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation4",
-   "constellation": 4,
-   "stat": "dendro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation4",
-   "constellation": 4,
-   "stat": "electro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation4",
-   "constellation": 4,
-   "stat": "geo_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation4",
-   "constellation": 4,
-   "stat": "hydro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation4",
-   "constellation": 4,
-   "stat": "pyro_dmg_"
+   "stat": "stellarswirl_dmg_"
   },
   {
    "sourceType": "character",
    "source": "Odette",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "anemo_specialDmg_"
+   "stat": "stellarconduct_specialDmg_"
   },
   {
    "sourceType": "character",
    "source": "Odette",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "cryo_specialDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "dendro_specialDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "electro_specialDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "geo_specialDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "hydro_specialDmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "pyro_specialDmg_"
+   "stat": "stellarswirl_specialDmg_"
   },
   {
    "sourceType": "character",
    "source": "Odette",
    "talent": "passive1",
    "constellation": null,
-   "stat": "anemo_dmg_"
+   "stat": "stellarconduct_dmg_"
   },
   {
    "sourceType": "character",
    "source": "Odette",
    "talent": "passive1",
    "constellation": null,
-   "stat": "cryo_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "passive1",
-   "constellation": null,
-   "stat": "dendro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "passive1",
-   "constellation": null,
-   "stat": "electro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "passive1",
-   "constellation": null,
-   "stat": "geo_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "passive1",
-   "constellation": null,
-   "stat": "hydro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Odette",
-   "talent": "passive1",
-   "constellation": null,
-   "stat": "pyro_dmg_"
+   "stat": "stellarswirl_dmg_"
   },
   {
    "sourceType": "character",
@@ -4144,49 +3832,14 @@
    "source": "Sandrone",
    "talent": "constellation1",
    "constellation": 1,
-   "stat": "anemo_dmg_"
+   "stat": "stellarconduct_dmg_"
   },
   {
    "sourceType": "character",
    "source": "Sandrone",
    "talent": "constellation1",
    "constellation": 1,
-   "stat": "cryo_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Sandrone",
-   "talent": "constellation1",
-   "constellation": 1,
-   "stat": "dendro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Sandrone",
-   "talent": "constellation1",
-   "constellation": 1,
-   "stat": "electro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Sandrone",
-   "talent": "constellation1",
-   "constellation": 1,
-   "stat": "geo_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Sandrone",
-   "talent": "constellation1",
-   "constellation": 1,
-   "stat": "hydro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Sandrone",
-   "talent": "constellation1",
-   "constellation": 1,
-   "stat": "pyro_dmg_"
+   "stat": "stellarswirl_dmg_"
   },
   {
    "sourceType": "character",
@@ -4538,49 +4191,14 @@
    "source": "Traveler (Cryo)",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "anemo_dmg_"
+   "stat": "stellarconduct_dmg_"
   },
   {
    "sourceType": "character",
    "source": "Traveler (Cryo)",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "cryo_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Traveler (Cryo)",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "dendro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Traveler (Cryo)",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "electro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Traveler (Cryo)",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "geo_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Traveler (Cryo)",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "hydro_dmg_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Traveler (Cryo)",
-   "talent": "constellation6",
-   "constellation": 6,
-   "stat": "pyro_dmg_"
+   "stat": "stellarswirl_dmg_"
   },
   {
    "sourceType": "character",
@@ -5048,21 +4666,7 @@
    "source": "Xilonen",
    "talent": "skill",
    "constellation": null,
-   "stat": "anemo_enemyRes_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Xilonen",
-   "talent": "skill",
-   "constellation": null,
    "stat": "cryo_enemyRes_"
-  },
-  {
-   "sourceType": "character",
-   "source": "Xilonen",
-   "talent": "skill",
-   "constellation": null,
-   "stat": "dendro_enemyRes_"
   },
   {
    "sourceType": "character",
@@ -5855,34 +5459,6 @@
    "source": "Breezeborne Refrain",
    "talent": "weapon",
    "constellation": null,
-   "stat": "anemo_dmg_"
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Breezeborne Refrain",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "cryo_dmg_"
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Breezeborne Refrain",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "dendro_dmg_"
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Breezeborne Refrain",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "electro_dmg_"
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Breezeborne Refrain",
-   "talent": "weapon",
-   "constellation": null,
    "stat": "enerRech_",
    "self": true
   },
@@ -5891,21 +5467,14 @@
    "source": "Breezeborne Refrain",
    "talent": "weapon",
    "constellation": null,
-   "stat": "geo_dmg_"
+   "stat": "stellarconduct_dmg_"
   },
   {
    "sourceType": "weapon",
    "source": "Breezeborne Refrain",
    "talent": "weapon",
    "constellation": null,
-   "stat": "hydro_dmg_"
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Breezeborne Refrain",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "pyro_dmg_"
+   "stat": "stellarswirl_dmg_"
   },
   {
    "sourceType": "weapon",
@@ -6239,38 +5808,6 @@
    "source": "Echoes of the Heart",
    "talent": "weapon",
    "constellation": null,
-   "stat": "anemo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Echoes of the Heart",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "cryo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Echoes of the Heart",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "dendro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Echoes of the Heart",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "electro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Echoes of the Heart",
-   "talent": "weapon",
-   "constellation": null,
    "stat": "eleMas",
    "self": true
   },
@@ -6279,7 +5816,7 @@
    "source": "Echoes of the Heart",
    "talent": "weapon",
    "constellation": null,
-   "stat": "geo_dmg_",
+   "stat": "stellarconduct_dmg_",
    "self": true
   },
   {
@@ -6287,15 +5824,7 @@
    "source": "Echoes of the Heart",
    "talent": "weapon",
    "constellation": null,
-   "stat": "hydro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Echoes of the Heart",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "pyro_dmg_",
+   "stat": "stellarswirl_dmg_",
    "self": true
   },
   {
@@ -6325,14 +5854,6 @@
    "source": "Emberwell",
    "talent": "weapon",
    "constellation": null,
-   "stat": "anemo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Emberwell",
-   "talent": "weapon",
-   "constellation": null,
    "stat": "atk_",
    "self": true
   },
@@ -6341,7 +5862,7 @@
    "source": "Emberwell",
    "talent": "weapon",
    "constellation": null,
-   "stat": "cryo_dmg_",
+   "stat": "stellarconduct_dmg_",
    "self": true
   },
   {
@@ -6349,39 +5870,7 @@
    "source": "Emberwell",
    "talent": "weapon",
    "constellation": null,
-   "stat": "dendro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Emberwell",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "electro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Emberwell",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "geo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Emberwell",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "hydro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Emberwell",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "pyro_dmg_",
+   "stat": "stellarswirl_dmg_",
    "self": true
   },
   {
@@ -6628,39 +6117,7 @@
    "source": "Forged by the Golden Melody",
    "talent": "weapon",
    "constellation": null,
-   "stat": "anemo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Forged by the Golden Melody",
-   "talent": "weapon",
-   "constellation": null,
    "stat": "atk_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Forged by the Golden Melody",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "cryo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Forged by the Golden Melody",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "dendro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Forged by the Golden Melody",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "electro_dmg_",
    "self": true
   },
   {
@@ -6676,7 +6133,7 @@
    "source": "Forged by the Golden Melody",
    "talent": "weapon",
    "constellation": null,
-   "stat": "geo_dmg_",
+   "stat": "stellarconduct_dmg_",
    "self": true
   },
   {
@@ -6684,15 +6141,7 @@
    "source": "Forged by the Golden Melody",
    "talent": "weapon",
    "constellation": null,
-   "stat": "hydro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Forged by the Golden Melody",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "pyro_dmg_",
+   "stat": "stellarswirl_dmg_",
    "self": true
   },
   {
@@ -7727,39 +7176,7 @@
    "source": "New Bough",
    "talent": "weapon",
    "constellation": null,
-   "stat": "anemo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "New Bough",
-   "talent": "weapon",
-   "constellation": null,
    "stat": "atk_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "New Bough",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "cryo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "New Bough",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "dendro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "New Bough",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "electro_dmg_",
    "self": true
   },
   {
@@ -7775,7 +7192,7 @@
    "source": "New Bough",
    "talent": "weapon",
    "constellation": null,
-   "stat": "geo_dmg_",
+   "stat": "stellarconduct_dmg_",
    "self": true
   },
   {
@@ -7783,15 +7200,7 @@
    "source": "New Bough",
    "talent": "weapon",
    "constellation": null,
-   "stat": "hydro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "New Bough",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "pyro_dmg_",
+   "stat": "stellarswirl_dmg_",
    "self": true
   },
   {
@@ -7835,46 +7244,6 @@
    "source": "Nocturne's Curtain Call",
    "talent": "weapon",
    "constellation": null,
-   "stat": "anemo_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Nocturne's Curtain Call",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "cryo_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Nocturne's Curtain Call",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "dendro_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Nocturne's Curtain Call",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "electro_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Nocturne's Curtain Call",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "geo_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Nocturne's Curtain Call",
-   "talent": "weapon",
-   "constellation": null,
    "stat": "hp_",
    "self": true
   },
@@ -7883,7 +7252,7 @@
    "source": "Nocturne's Curtain Call",
    "talent": "weapon",
    "constellation": null,
-   "stat": "hydro_critDMG_",
+   "stat": "lunarbloom_critDMG_",
    "self": true
   },
   {
@@ -7891,7 +7260,15 @@
    "source": "Nocturne's Curtain Call",
    "talent": "weapon",
    "constellation": null,
-   "stat": "pyro_critDMG_",
+   "stat": "lunarcharged_critDMG_",
+   "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Nocturne's Curtain Call",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "lunarcrystallize_critDMG_",
    "self": true
   },
   {
@@ -9405,14 +8782,6 @@
    "source": "Whitelake Frostfeather",
    "talent": "weapon",
    "constellation": null,
-   "stat": "anemo_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Whitelake Frostfeather",
-   "talent": "weapon",
-   "constellation": null,
    "stat": "atk_",
    "self": true
   },
@@ -9421,7 +8790,7 @@
    "source": "Whitelake Frostfeather",
    "talent": "weapon",
    "constellation": null,
-   "stat": "cryo_critDMG_",
+   "stat": "stellarconduct_critDMG_",
    "self": true
   },
   {
@@ -9429,39 +8798,7 @@
    "source": "Whitelake Frostfeather",
    "talent": "weapon",
    "constellation": null,
-   "stat": "dendro_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Whitelake Frostfeather",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "electro_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Whitelake Frostfeather",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "geo_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Whitelake Frostfeather",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "hydro_critDMG_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Whitelake Frostfeather",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "pyro_critDMG_",
+   "stat": "stellarswirl_critDMG_",
    "self": true
   },
   {
@@ -9485,39 +8822,7 @@
    "source": "Winter's Heavy Heart",
    "talent": "weapon",
    "constellation": null,
-   "stat": "anemo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Winter's Heavy Heart",
-   "talent": "weapon",
-   "constellation": null,
    "stat": "atk_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Winter's Heavy Heart",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "cryo_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Winter's Heavy Heart",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "dendro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Winter's Heavy Heart",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "electro_dmg_",
    "self": true
   },
   {
@@ -9533,7 +8838,7 @@
    "source": "Winter's Heavy Heart",
    "talent": "weapon",
    "constellation": null,
-   "stat": "geo_dmg_",
+   "stat": "stellarconduct_dmg_",
    "self": true
   },
   {
@@ -9541,15 +8846,7 @@
    "source": "Winter's Heavy Heart",
    "talent": "weapon",
    "constellation": null,
-   "stat": "hydro_dmg_",
-   "self": true
-  },
-  {
-   "sourceType": "weapon",
-   "source": "Winter's Heavy Heart",
-   "talent": "weapon",
-   "constellation": null,
-   "stat": "pyro_dmg_",
+   "stat": "stellarswirl_dmg_",
    "self": true
   },
   {
