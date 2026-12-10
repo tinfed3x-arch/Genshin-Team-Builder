@@ -294,9 +294,27 @@ export type GoBuff = {
   variant?: string;
   /** Everyone gets it, but Hexerei characters get a bigger version. */
   hexereiBonus?: boolean;
+  /**
+   * Hexerei: Secret Rite (2+ Hexerei characters in the party): "required"
+   * when the bonus needs it, "bonus" when it only makes the bonus bigger.
+   */
+  secretRite?: "required" | "bonus";
 };
 
-export type BuffRequirement = { elements?: string[]; weapons?: string[]; hexerei?: boolean; moonsign?: boolean };
+export type BuffRequirement = {
+  elements?: string[];
+  weapons?: string[];
+  hexerei?: boolean;
+  moonsign?: boolean;
+  /** Characters with Nightsoul's Blessing (Natlan). */
+  nightsoul?: boolean;
+  /** Only these characters (Predator's ATK for Aloy). */
+  characters?: string[];
+};
+
+/** Natlan characters are the ones with Nightsoul's Blessing. */
+const hasNightsoul = (name: string): boolean =>
+  /natlan/i.test(String((getEffectiveCharacterData(name) as { region?: unknown } | null)?.region ?? ""));
 
 // GO weapon keys for genshin-db's weaponType.
 const GO_WEAPON: Record<string, string> = {
@@ -670,6 +688,7 @@ const knownSource = (b: GoBuff): boolean => {
 };
 
 const HEXEREI_BONUS_LABEL = "Stronger for Hexerei";
+const SECRET_RITE_LABEL = "Stronger with 2+ Hexerei in party";
 
 export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): CategoryResult[] => {
   const groups = new Map<Category, Map<string, Finding>>();
@@ -678,7 +697,9 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     (!r.elements || (!!targetElement && r.elements.includes(targetElement))) &&
     (!r.weapons || r.weapons.includes(GO_WEAPON[String(getEffectiveCharacterData(target)?.weaponType)] ?? "")) &&
     (!r.hexerei || HEXEREI_CHARACTERS.has(target)) &&
-    (!r.moonsign || MOONSIGN_CHARACTERS.has(target));
+    (!r.moonsign || MOONSIGN_CHARACTERS.has(target)) &&
+    (!r.nightsoul || hasNightsoul(target)) &&
+    (!r.characters || r.characters.includes(target));
   const targetIsTraveler = target.startsWith("Traveler (");
   for (const b of ALL_BUFFS) {
     if (b.sourceType === "character") {
@@ -703,8 +724,11 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     } else if (!knownSource(b)) continue;
     if (b.requires && !receives(b.requires)) continue;
 
-    const c = classify(b.stat, hit, b.variant);
-    if (!c.relevant) continue;
+    const classified = classify(b.stat, hit, b.variant);
+    if (!classified.relevant) continue;
+    // A bonus that needs Secret Rite says so on its own label.
+    const c =
+      b.secretRite === "required" ? { ...classified, label: `${classified.label} (needs 2+ Hexerei in party)` } : classified;
     if ((c.category === "utility" || c.category === "energy") && !opts.utility.has(utilityKind(b.stat))) continue;
     let byKey = groups.get(c.category);
     if (!byKey) groups.set(c.category, (byKey = new Map()));
@@ -725,6 +749,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     }
     if (b.hexereiBonus && HEXEREI_CHARACTERS.has(target) && !finding.labels.includes(HEXEREI_BONUS_LABEL))
       finding.labels.push(HEXEREI_BONUS_LABEL);
+    if (b.secretRite === "bonus" && !finding.labels.includes(SECRET_RITE_LABEL)) finding.labels.push(SECRET_RITE_LABEL);
   }
   const typeOrder: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3 };
   return CATEGORY_ORDER.filter((c) => groups.has(c)).map((category) => ({
