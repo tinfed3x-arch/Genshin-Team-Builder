@@ -223,10 +223,11 @@ export const getCharacterIcon = (name: string): string | null => {
   // Travelers reuse Aether's icon since per-form icons aren't shipped.
   const baseName = isTravelerForm(name) ? "Aether" : name;
   const c = data.characters[baseName] as { images?: Record<string, unknown> } | undefined;
-  return pickImage(
-    c?.images,
-    ["mihoyo_icon", "hoyolab-avatar", "hoyowiki_icon"],
-    ["filename_icon"],
+  return (
+    pickImage(c?.images, ["mihoyo_icon", "hoyolab-avatar", "hoyowiki_icon"], ["filename_icon"]) ??
+    // The newest characters can arrive without image data (Valeriy, Mitya);
+    // the game's icon naming is predictable and enka.network hosts them.
+    (c ? `${ENKA_CDN}/UI_AvatarIcon_${baseName.replace(/[^A-Za-z]/g, "")}.png` : null)
   );
 };
 
