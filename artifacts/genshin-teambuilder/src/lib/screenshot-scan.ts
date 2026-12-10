@@ -75,7 +75,32 @@ const refsPromise: Partial<Record<ScanKind, Promise<Ref[]>>> = {};
 
 type IconItem = { name: string; file: string; rarity: number };
 
-const iconList = (kind: ScanKind): IconItem[] => {
+// Enka's character list names every outfit's icon. Fetched when scanning
+// (not bundled), so new outfits are recognised without an app update.
+const ENKA_AVATARS = "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/avatars.json";
+
+/** Outfit icons by the character's icon key ("Charlotte" → ["UI_AvatarIcon_CharlotteCostumeDong"]). */
+const costumeIcons = async (): Promise<Map<string, string[]>> => {
+  const map = new Map<string, string[]>();
+  try {
+    const res = await fetch(ENKA_AVATARS);
+    if (!res.ok) return map;
+    const data = (await res.json()) as Record<string, { SideIconName?: string; Costumes?: Record<string, { Icon?: string }> }>;
+    const file = (path: string) => path.replace(/^.*\//, "").replace(/\.png$/, "");
+    for (const v of Object.values(data)) {
+      const key = v.SideIconName ? file(v.SideIconName).replace("UI_AvatarIcon_Side_", "") : null;
+      const icons = Object.values(v.Costumes ?? {})
+        .map((c) => (c.Icon ? file(c.Icon) : null))
+        .filter((f): f is string => !!f);
+      if (key && icons.length) map.set(key, [...(map.get(key) ?? []), ...icons]);
+    }
+  } catch {
+    // Without the list, outfits just aren't recognised.
+  }
+  return map;
+};
+
+const iconList = async (kind: ScanKind): Promise<IconItem[]> => {
   const out: IconItem[] = [];
   const add = (name: string, data: unknown, keys: string[]) => {
     const d = data as { images?: Record<string, unknown>; rarity?: unknown } | null;
@@ -85,13 +110,21 @@ const iconList = (kind: ScanKind): IconItem[] => {
     }
   };
   if (kind === "character") {
-    out.push(
-      { name: TRAVELER, file: "UI_AvatarIcon_PlayerBoy", rarity: 5 },
-      { name: TRAVELER, file: "UI_AvatarIcon_PlayerGirl", rarity: 5 },
-    );
+    const costumes = await costumeIcons();
+    const withOutfits = (name: string, file: string, rarity: number) => {
+      out.push({ name, file, rarity });
+      for (const c of costumes.get(file.replace("UI_AvatarIcon_", "")) ?? []) out.push({ name, file: c, rarity });
+    };
+    withOutfits(TRAVELER, "UI_AvatarIcon_PlayerBoy", 5);
+    withOutfits(TRAVELER, "UI_AvatarIcon_PlayerGirl", 5);
     for (const name of getCharacterNames()) {
       if (name.startsWith("Traveler (")) continue;
-      add(name, getCharacterData(name), ["filename_icon"]);
+      const d = getCharacterData(name) as { images?: Record<string, unknown>; rarity?: unknown } | null;
+      // The newest characters can lack an icon name in the data; the game's
+      // naming is predictable enough to try.
+      const known = d?.images?.filename_icon;
+      const file = typeof known === "string" && known ? known : `UI_AvatarIcon_${name.replace(/[^A-Za-z]/g, "")}`;
+      withOutfits(name, file, Number(d?.rarity) || 0);
     }
   } else {
     // Weapons switch to their "awakened" art after the second ascension.
@@ -146,7 +179,7 @@ export const loadReferences = (
   const cached = refsPromise[kind];
   if (cached) return cached;
   const promise = (async () => {
-    const list = iconList(kind);
+    const list = await iconList(kind);
     const refs: Ref[] = [];
     let done = 0;
     let next = 0;

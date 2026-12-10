@@ -52,7 +52,7 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   game's Characters screen (sorted by Constellation Unlock Level) and/or the
   Inventory weapon grid, and the app reads which characters and weapons you
   own, with constellations and refinements. It matches each card against the
-  icon art (enka.network), including weapons' ascended art, and reads the
+  icon art (enka.network), including outfits and weapons' ascended art, and reads the
   badge in its corner, all in the browser. Review and correct the results,
   then import them or download a GOOD file. The review shows what each
   entry changes against your inventory; nothing is removed, refinements are
