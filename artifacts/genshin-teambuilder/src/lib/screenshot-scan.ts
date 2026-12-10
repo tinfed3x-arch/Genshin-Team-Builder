@@ -475,6 +475,21 @@ const GAME_DIGITS: { digit: number; aspect: number; rows: string }[] = [
     aspect: 0.68,
     rows: "000111111000/011111111100/011110111110/111100011110/111100001110/111000011110/000000011110/000000111100/000001111000/000011110000/001111000000/011110000000/011110000000/111111111110/111111111110/111111111100",
   },
+  {
+    digit: 3,
+    aspect: 0.67,
+    rows: "001111111100/011100011110/111000001110/111000001110/000000001110/000000001110/000000011110/000011111100/000000011110/000000001110/000000000110/110000000110/111000000110/111000001110/011100011110/001111111100",
+  },
+  {
+    digit: 4,
+    aspect: 0.78,
+    rows: "000000011000/000000111100/000001111100/000001111100/000001111100/000011111100/000010111100/001110111100/001000111100/011000111100/111000111110/111111111111/111111111111/000000111110/000000111100/000000011100",
+  },
+  {
+    digit: 5,
+    aspect: 0.68,
+    rows: "000111111100/001111111110/001111111100/001110000000/011100000000/011100000000/011111110000/011111111100/001000111110/000000011110/000000001110/110000001110/111000001110/111000011110/011100111110/001111111100",
+  },
   // From weapon refinement badges (same typeface, drawn smaller).
   {
     digit: 1,
@@ -564,7 +579,7 @@ const share = (img: ImageData, a: ReturnType<typeof areaPx>, test: (r: number, g
   return all ? hit / all : 0;
 };
 
-const readDigit = (img: ImageData, card: Rect, kind: ScanKind, allowed: number[]) => {
+const readDigit = (img: ImageData, card: Rect, kind: ScanKind, allowed: number[], yellow = false) => {
   const a = areaPx(card, LAYOUT[kind].digit, img.width, img.height);
   const mw = a.x1 - a.x0, mh = a.y1 - a.y0;
   const mask = new Uint8Array(mw * mh);
@@ -572,7 +587,10 @@ const readDigit = (img: ImageData, card: Rect, kind: ScanKind, allowed: number[]
     for (let x = 0; x < mw; x++) {
       const i = ((a.y0 + y) * img.width + a.x0 + x) * 4;
       const r = img.data[i], g = img.data[i + 1], b = img.data[i + 2];
-      mask[y * mw + x] = Math.min(r, g, b) > 165 && Math.max(r, g, b) - Math.min(r, g, b) < 50 ? 1 : 0;
+      mask[y * mw + x] = yellow
+        ? // Pale yellow digit on an orange box.
+          r > 200 && lum(r, g, b) > 180 ? 1 : 0
+        : Math.min(r, g, b) > 165 && Math.max(r, g, b) - Math.min(r, g, b) < 50 ? 1 : 0;
     }
   }
   const glyph = glyphFromMask(mask, mw, mh);
@@ -583,14 +601,18 @@ const readDigit = (img: ImageData, card: Rect, kind: ScanKind, allowed: number[]
   return { ...classifyDigit(glyph, allowed), plausible };
 };
 
-/** Weapon refinement: orange box = R5, otherwise a white digit 1–4. */
+/**
+ * Weapon refinement from the badge digit. The box is orange (with a yellow
+ * digit) when the weapon is at its highest refinement: R5 for most, but R1
+ * for weapons that can't be refined, so the digit is read either way.
+ */
 const readRefinement = (img: ImageData, card: Rect): { rank: number; sure: boolean } => {
   const box = areaPx(card, LAYOUT.weapon.box, img.width, img.height);
   // The box is see-through orange, so on a blue card it comes out muted.
-  const orange = share(img, box, (r, g, b) => r > 160 && r - b > 60 && g < r - 25);
-  if (orange > 0.35) return { rank: 5, sure: true };
-  const d = readDigit(img, card, "weapon", [1, 2, 3, 4]);
-  return d ? { rank: d.digit, sure: d.sure && d.plausible } : { rank: 1, sure: false };
+  const orange = share(img, box, (r, g, b) => r > 160 && r - b > 60 && g < r - 25) > 0.35;
+  const d = readDigit(img, card, "weapon", orange ? [1, 5] : [1, 2, 3, 4], orange);
+  if (!d) return { rank: orange ? 5 : 1, sure: false };
+  return { rank: d.digit, sure: d.sure && d.plausible };
 };
 
 /** Character constellation: no badge = C0, gold box = C6, else a white digit 1–5. */
@@ -608,7 +630,7 @@ const readConstellation = (
 
   // Dark box? The badge darkens whatever is behind it to roughly a third.
   // Compare with what the icon art (or the card background) would show there.
-  let seen = 0, expected = 0, count = 0, white = 0;
+  let seen = 0, expected = 0, count = 0, white = 0, darkPx = 0;
   let bg = 0, bgN = 0;
   if (ref) {
     for (let y = 0; y < N * 0.6; y++) {
@@ -626,6 +648,7 @@ const readConstellation = (
       if (Math.min(r, g, b) > 185) { white++; continue; }
       seen += lum(r, g, b);
       count++;
+      if (lum(r, g, b) < 100) darkPx++;
       if (ref) {
         const rx = Math.min(N - 1, Math.floor(((x - card.x) / card.w) * N));
         const ry = Math.min(N - 1, Math.floor(((y - card.y) / card.w) * N));
@@ -641,9 +664,12 @@ const readConstellation = (
   const d = white > 0 ? readDigit(img, card, "character", [1, 2, 3, 4, 5]) : null;
   const digit = d?.plausible ? d : null;
   if (!digit) return { rank: 0, sure: ratio > 0.6 };
-  if (ratio < 0.85) return { rank: digit.digit, sure: digit.sure && ratio < 0.75 };
-  // A digit-like mark without the dark box: most likely white art.
-  return { rank: 0, sure: false };
+  // The badge box is dark: most of what isn't the digit is below mid-grey.
+  // A digit-like mark without that is white art in an empty corner.
+  const darkFrac = darkPx / count;
+  if (digit.sure && darkFrac >= 0.4) return { rank: digit.digit, sure: true };
+  if (darkFrac >= 0.4 || ratio < 0.7) return { rank: digit.digit, sure: false };
+  return { rank: 0, sure: darkFrac < 0.15 };
 };
 
 // ---------------------------------------------------------------------------
@@ -666,7 +692,8 @@ export const readElement = (img: ImageData, card: Rect, ref: Uint8ClampedArray):
       const r = img.data[i] / 255, g = img.data[i + 1] / 255, b = img.data[i + 2] / 255;
       const max = Math.max(r, g, b), min = Math.min(r, g, b);
       const sat = max ? (max - min) / max : 0;
-      if (max < 0.78 || sat < 0.4) continue;
+      // Cryo's icon is pale, so the saturation bar is low.
+      if (max < 0.78 || sat < 0.22) continue;
       const rx = Math.min(N - 1, Math.floor(((x - card.x) / card.w) * N));
       const ry = Math.min(N - 1, Math.floor(((y - card.y) / card.w) * N));
       const j = (ry * N + rx) * 4;
@@ -687,9 +714,10 @@ export const readElement = (img: ImageData, card: Rect, ref: Uint8ClampedArray):
   const sat = satSum / hues.length;
   if (h < 30 || h >= 335) return "Pyro";
   if (h < 60) return "Geo";
-  if (h < 135) return "Dendro";
-  if (h < 178) return "Anemo";
-  if (h < 220) return sat < 0.65 ? "Cryo" : "Hydro";
+  if (h < 140) return "Dendro";
+  // Measured: Anemo hue ~150–155, Cryo ~177–190 (both pale), Hydro ~187–193
+  // but far more saturated.
+  if (h < 220) return sat >= 0.6 ? "Hydro" : h < 166 ? "Anemo" : "Cryo";
   if (h >= 250 && h < 305) return "Electro";
   return null;
 };
