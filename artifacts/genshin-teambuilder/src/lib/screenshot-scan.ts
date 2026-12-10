@@ -221,7 +221,8 @@ export const loadReferences = (
 // Card detection
 // ---------------------------------------------------------------------------
 
-type Strip = { x: number; top: number; w: number };
+/** top: strip edge measured over its left part; edgeTop: at its very left, clear of weapon stars. */
+type Strip = { x: number; top: number; edgeTop: number; w: number };
 type Rect = { x: number; y: number; w: number };
 
 // The label strips are one flat warm grey, rgb(233, 229, 220). White hair and
@@ -286,7 +287,19 @@ export const findStrips = (img: ImageData): Strip[] => {
           break;
         }
       }
-      if (top - w >= 0) found.push({ x: x0, top, w });
+      // Weapon cards' 4–5 stars sit on that part of the edge; just inside the
+      // left end is clear of them.
+      const ex0 = x0 + Math.round(w * 0.03), ex1 = x0 + Math.round(w * 0.12);
+      let edgeTop = top;
+      for (let y = Math.max(0, top - Math.round(w * 0.1)); y <= top; y++) {
+        let c = 0;
+        for (let x = ex0; x < ex1; x++) if (isLabel(data, (y * W + x) * 4)) c++;
+        if (c >= (ex1 - ex0) * 0.6) {
+          edgeTop = y;
+          break;
+        }
+      }
+      if (top - w >= 0) found.push({ x: x0, top, edgeTop, w });
     }
   }
   if (!found.length) return [];
@@ -493,11 +506,13 @@ export const matchWeapon = (src: HTMLCanvasElement, img: ImageData, card: Rect, 
   //    rarity, including art shown larger than its icon (some books), then
   //    narrow in on the leaders.
   if (bestScore() > SURE_SCORE) {
+    // Matches are sharp: a few pixels off and the right weapon scores badly,
+    // so positions are stepped finely.
     for (const s of [0.65, 0.85, 1.05, 1.25, 1.45])
-      for (const cx of [-0.2, -0.1, 0, 0.1, 0.2])
-        for (const cy of [-0.2, -0.1, 0, 0.1, 0.2]) tryFit(s, cx, cy, pool);
-    refine(6, 0.05, 0.035);
-    refine(3, 0.02, 0.015);
+      for (let cx = -0.2; cx <= 0.201; cx += 0.05)
+        for (let cy = -0.2; cy <= 0.201; cy += 0.05) tryFit(s, cx, cy, pool);
+    refine(6, 0.05, 0.025);
+    refine(3, 0.02, 0.012);
   }
   return [...best.values()].map(({ name, score, px }) => ({ name, score, px })).sort((a, b) => a.score - b.score);
 };
@@ -896,7 +911,8 @@ export const scanScreenshot = async (
 
   const scanCard = (strip: Strip): ScanCard | null => {
     const w = strip.w;
-    const base: Rect = { x: strip.x, y: Math.round(strip.top - w + iconTop * w), w };
+    const top = kind === "weapon" ? strip.edgeTop : strip.top;
+    const base: Rect = { x: strip.x, y: Math.round(top - w + iconTop * w), w };
     let card = base;
     let por = downscale(c, card.x, card.y, w, w);
     if (kind === "weapon") {
