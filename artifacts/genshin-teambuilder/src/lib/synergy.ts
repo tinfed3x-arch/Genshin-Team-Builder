@@ -13,6 +13,7 @@ import {
 } from "./genshin";
 import { HEXEREI_CHARACTERS, getHexereiData } from "./hexerei";
 import { getRevelationData } from "./revelation";
+import { getTravelerPassive } from "./traveler-passive";
 import { MOONSIGN_CHARACTERS, RESONANCES } from "./resonance";
 
 // ---------------------------------------------------------------------------
@@ -801,6 +802,7 @@ export const talentTag = (ref: SourceRef): string => {
   if (ref.sourceType === "team") return ref.talent === "moonsign" ? "Team bonus" : "Resonance";
   const t = ref.talent;
   if (t.startsWith("constellation")) return `C${t.slice(-1)}`;
+  if (t === "lockedPassive" && ref.source.startsWith("Traveler (")) return "Traveler passive";
   return (
     {
       auto: "Normal Attack",
@@ -843,7 +845,7 @@ const rawSourceText = (ref: SourceRef): { title: string; text: string } | null =
     return c ? { title: String(c.name), text: stripHtml(String(c.description ?? "")) } : null;
   }
   if (t === "lockedPassive") {
-    const w = getHexereiData(ref.source) ?? getRevelationData(ref.source);
+    const w = getHexereiData(ref.source) ?? getRevelationData(ref.source) ?? getTravelerPassive(ref.source);
     return w ? { title: w.name, text: w.description } : null;
   }
   const dbKey = GO_TALENT_TO_DB[t];

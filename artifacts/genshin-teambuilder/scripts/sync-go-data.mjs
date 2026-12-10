@@ -808,8 +808,18 @@ const toPlainText = (desc) => {
 
 const hexerei = {};
 const revelation = {};
+// The Traveler's "Foreign ..." passive (Foreign Adamantine, Foreign
+// Permafrost...) sits in GO's lockedPassive slot too, but isn't a Witch
+// passive. Keyed by form, from the F sheets (M is identical).
+const travelerPassives = {};
 for (const file of readdirSync(LOCALE)) {
   const m = file.match(/^char_(.+)_gen\.json$/);
+  const tm = m?.[1].match(/^Traveler(Anemo|Geo|Electro|Dendro|Hydro|Pyro|Cryo)F$/);
+  if (tm) {
+    const locked = readJson(join(LOCALE, file)).lockedPassive;
+    if (locked?.name) travelerPassives[`Traveler (${tm[1]})`] = { name: locked.name, description: toPlainText(locked.description) };
+    continue;
+  }
   if (!m || m[1].startsWith("Traveler")) continue;
   const locked = readJson(join(LOCALE, file)).lockedPassive;
   if (!locked?.name) continue;
@@ -847,6 +857,7 @@ const out = {
   source: { repo: GO_REPO, commit: goCommit, commitDate: goCommitDate, license: "MIT" },
   buffs,
   witch: { hexerei, revelation },
+  travelerPassives,
   selfInfusion,
   reactionHits,
 };

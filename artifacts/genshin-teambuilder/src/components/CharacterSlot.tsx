@@ -55,6 +55,7 @@ import {
 } from "@/lib/inventory";
 import { getHexereiData } from "@/lib/hexerei";
 import { getRevelationData } from "@/lib/revelation";
+import { getTravelerPassive } from "@/lib/traveler-passive";
 import {
   MANEKIN_ELEMENTS,
   isManekin,
@@ -524,6 +525,24 @@ export default function CharacterSlot({ slotIndex, state, onChange, travelerElem
                         </div>
                         <AccordionContent className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line bg-cyan-500/5 rounded-md p-2 -mx-2">
                           {revData.description}
+                        </AccordionContent>
+                      </AccordionItem>
+                    );
+                  })()}
+                  {/* Traveler's "Foreign ..." passive (not in genshin-db) */}
+                  {(() => {
+                    const tp = getTravelerPassive(characterName);
+                    if (!tp) return null;
+                    return (
+                      <AccordionItem value="traveler-passive" key="traveler-passive" className="border-border/50">
+                        <div className="flex items-center gap-1">
+                          <span className="w-6 shrink-0" aria-hidden />
+                          <AccordionTrigger className="hover:no-underline py-2 text-primary hover:text-primary/80 transition-colors flex-1">
+                            <span className="truncate pr-4 text-left">{tp.name}</span>
+                          </AccordionTrigger>
+                        </div>
+                        <AccordionContent className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line">
+                          {tp.description}
                         </AccordionContent>
                       </AccordionItem>
                     );
