@@ -96,6 +96,8 @@ const iconList = (kind: ScanKind): IconItem[] => {
   } else {
     // Weapons switch to their "awakened" art after the second ascension.
     for (const name of getAllWeaponNames()) {
+      // 1–2★ weapons are never worth tracking; their cards are skipped too.
+      if (Number((getWeaponData(name) as { rarity?: unknown } | null)?.rarity) < 3) continue;
       add(name, getWeaponData(name), ["filename_icon", "filename_awakenIcon"]);
     }
   }
@@ -348,9 +350,11 @@ const rarityOf = ([r, g, b]: [number, number, number]): number | null => {
 
 type Fit = { name: string; score: number; px: Uint8ClampedArray };
 
-const matchWeapon = (src: HTMLCanvasElement, img: ImageData, card: Rect, refs: Ref[]): Fit[] => {
+const matchWeapon = (src: HTMLCanvasElement, img: ImageData, card: Rect, refs: Ref[]): Fit[] | null => {
   const bg = cardBackground(img, card);
   const rarity = rarityOf(bg);
+  // 1–2★ weapons (green or grey cards) are skipped.
+  if (rarity !== null && rarity < 3) return null;
   const pool = rarity ? refs.filter((r) => r.rarity === rarity) : refs;
   const plain = downscale(src, card.x, card.y, card.w, card.w);
   const hist = cardHistogram(plain, bg);
@@ -405,7 +409,7 @@ const matchWeapon = (src: HTMLCanvasElement, img: ImageData, card: Rect, refs: R
 // Badge digits
 // ---------------------------------------------------------------------------
 
-type Glyph = { grid: Uint8Array; aspect: number };
+type Glyph = { grid: Uint8Array; aspect: number; h?: number };
 const GW = 12, GH = 16;
 
 export const glyphFromMask = (mask: Uint8Array, mw: number, mh: number): Glyph | null => {
@@ -456,7 +460,7 @@ export const glyphFromMask = (mask: Uint8Array, mw: number, mh: number): Glyph |
       grid[gy * GW + gx + off] = on * 2 >= all ? 1 : 0;
     }
   }
-  return { grid, aspect: bw / bh };
+  return { grid, aspect: bw / bh, h: bh };
 };
 
 // Digits read from real badges (12×16 grids, rows separated by "/").
@@ -572,7 +576,11 @@ const readDigit = (img: ImageData, card: Rect, kind: ScanKind, allowed: number[]
     }
   }
   const glyph = glyphFromMask(mask, mw, mh);
-  return glyph ? classifyDigit(glyph, allowed) : null;
+  if (!glyph) return null;
+  // A badge digit is about a tenth of the card wide-tall and upright; white
+  // bits of the art behind an empty corner rarely are.
+  const plausible = glyph.h! >= card.w * 0.055 && glyph.h! <= card.w * 0.15 && glyph.aspect >= 0.18 && glyph.aspect <= 0.95;
+  return { ...classifyDigit(glyph, allowed), plausible };
 };
 
 /** Weapon refinement: orange box = R5, otherwise a white digit 1–4. */
@@ -582,7 +590,7 @@ const readRefinement = (img: ImageData, card: Rect): { rank: number; sure: boole
   const orange = share(img, box, (r, g, b) => r > 160 && r - b > 60 && g < r - 25);
   if (orange > 0.35) return { rank: 5, sure: true };
   const d = readDigit(img, card, "weapon", [1, 2, 3, 4]);
-  return d ? { rank: d.digit, sure: d.sure } : { rank: 1, sure: false };
+  return d ? { rank: d.digit, sure: d.sure && d.plausible } : { rank: 1, sure: false };
 };
 
 /** Character constellation: no badge = C0, gold box = C6, else a white digit 1–5. */
@@ -628,11 +636,101 @@ const readConstellation = (
   }
   if (!count) return { rank: 0, sure: false };
   const ratio = ref && expected > 0 ? seen / expected : seen / count / 130;
-  // A badge shows a white digit on a box much darker than the art behind it.
-  const whiteFrac = white / (white + count);
-  if (!(whiteFrac > 0.06 && ratio < 0.8)) return { rank: 0, sure: whiteFrac < 0.02 || ratio > 0.9 };
-  const d = readDigit(img, card, "character", [1, 2, 3, 4, 5]);
-  return d ? { rank: d.digit, sure: d.sure } : { rank: 1, sure: false };
+  // A badge is a digit-shaped white mark on a box much darker than the art
+  // behind it. Without a proper digit there is no badge: C0.
+  const d = white > 0 ? readDigit(img, card, "character", [1, 2, 3, 4, 5]) : null;
+  const digit = d?.plausible ? d : null;
+  if (!digit) return { rank: 0, sure: ratio > 0.6 };
+  if (ratio < 0.85) return { rank: digit.digit, sure: digit.sure && ratio < 0.75 };
+  // A digit-like mark without the dark box: most likely white art.
+  return { rank: 0, sure: false };
+};
+
+// ---------------------------------------------------------------------------
+// Traveler element and sort order
+// ---------------------------------------------------------------------------
+
+/**
+ * Element from the icon in the card's top-left corner, by the hue of its
+ * bright pixels. Pixels that match the portrait art are left out (the
+ * Traveler's blond hair would otherwise read as Geo), and so is the orange
+ * 5★ background, which is darker than any icon.
+ */
+export const readElement = (img: ImageData, card: Rect, ref: Uint8ClampedArray): string | null => {
+  const hues: number[] = [];
+  let satSum = 0;
+  const x1 = card.x + Math.round(card.w * 0.22), y1 = card.y + Math.round(card.w * 0.22);
+  for (let y = Math.max(0, card.y); y < y1; y++) {
+    for (let x = card.x; x < x1; x++) {
+      const i = (y * img.width + x) * 4;
+      const r = img.data[i] / 255, g = img.data[i + 1] / 255, b = img.data[i + 2] / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      const sat = max ? (max - min) / max : 0;
+      if (max < 0.78 || sat < 0.4) continue;
+      const rx = Math.min(N - 1, Math.floor(((x - card.x) / card.w) * N));
+      const ry = Math.min(N - 1, Math.floor(((y - card.y) / card.w) * N));
+      const j = (ry * N + rx) * 4;
+      if (ref[j + 3] > 200) {
+        const diff = Math.abs(img.data[i] - ref[j]) + Math.abs(img.data[i + 1] - ref[j + 1]) + Math.abs(img.data[i + 2] - ref[j + 2]);
+        if (diff < 90) continue;
+      }
+      const d = max - min;
+      let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h = (h * 60 + 360) % 360;
+      hues.push(h);
+      satSum += sat;
+    }
+  }
+  if (hues.length < 15) return null;
+  hues.sort((a, b) => a - b);
+  const h = hues[hues.length >> 1];
+  const sat = satSum / hues.length;
+  if (h < 30 || h >= 335) return "Pyro";
+  if (h < 60) return "Geo";
+  if (h < 135) return "Dendro";
+  if (h < 178) return "Anemo";
+  if (h < 220) return sat < 0.65 ? "Cryo" : "Hydro";
+  if (h >= 250 && h < 305) return "Electro";
+  return null;
+};
+
+/**
+ * Whether the sort menu under the list shows a two-line label, which in the
+ * English client is "Constellation Unlock Level" (the sort that shows badges).
+ */
+export const sortLabelHasTwoLines = (img: ImageData, strips: Strip[]): boolean => {
+  if (!strips.length) return false;
+  const cardW = strips[0].w;
+  const left = Math.min(...strips.map((s) => s.x));
+  const y0 = Math.max(...strips.map((s) => s.top)) + Math.round(cardW * 0.15);
+  // The menu is a wide label-coloured pill below the last row of cards.
+  for (let y = y0; y < img.height; y++) {
+    let run = 0, best = 0, bestEnd = 0;
+    for (let x = 0; x < Math.min(img.width, left + cardW * 4); x++) {
+      if (isLabel(img.data, (y * img.width + x) * 4)) {
+        if (++run > best) { best = run; bestEnd = x; }
+      } else run = 0;
+    }
+    if (best < cardW * 1.3) continue;
+    // Found the pill; count text lines (rows with dark pixels) inside it.
+    const px0 = bestEnd - best + Math.round(best * 0.08), px1 = bestEnd - Math.round(best * 0.25);
+    let lines = 0, inLine = false, gapRows = 0;
+    for (let yy = y; yy < Math.min(img.height, y + cardW * 0.6); yy++) {
+      let dark = 0;
+      for (let x = px0; x < px1; x++) {
+        const i = (yy * img.width + x) * 4;
+        if (!isLabel(img.data, i) && lum(img.data[i], img.data[i + 1], img.data[i + 2]) < 120) dark++;
+      }
+      if (dark > (px1 - px0) * 0.9) break; // below the pill
+      if (dark >= 2) {
+        if (!inLine) lines++;
+        inLine = true;
+        gapRows = 0;
+      } else if (++gapRows >= 2) inLine = false;
+    }
+    return lines >= 2;
+  }
+  return false;
 };
 
 // ---------------------------------------------------------------------------
@@ -671,12 +769,15 @@ export const scanScreenshot = async (
     return [...best].map(([name, v]) => ({ name, ...v })).sort((a, b) => a.score - b.score);
   };
 
-  const scanCard = (strip: Strip): ScanCard => {
+  const scanCard = (strip: Strip): ScanCard | null => {
     const w = strip.w;
     const base: Rect = { x: strip.x, y: Math.round(strip.top - w + iconTop * w), w };
     let card = base;
     let por = downscale(c, card.x, card.y, w, w);
-    if (kind === "weapon") return finish(card, matchWeapon(c, img, base, refs), por);
+    if (kind === "weapon") {
+      const fits = matchWeapon(c, img, base, refs);
+      return fits ? finish(card, fits, por) : null;
+    }
     let ranked = rank(por, refs);
     // The strip edge can be a few pixels off; nudge the square to where the
     // leading candidates fit best.
@@ -707,6 +808,15 @@ export const scanScreenshot = async (
     const recognised = !!top && top.score <= MAX_SCORE;
     const badge =
       kind === "weapon" ? readRefinement(img, card) : readConstellation(img, card, por, recognised ? top.px : null);
+    // The Traveler's constellations are per element; the card shows the
+    // current element's icon in its top-left corner.
+    let name = recognised ? top.name : null;
+    let elementSure = true;
+    if (name === TRAVELER) {
+      const el = readElement(img, card, top.px);
+      name = `Traveler (${el ?? "Anemo"})`;
+      elementSure = !!el;
+    }
     thumbCanvas.ctx.clearRect(0, 0, 72, 72);
     thumbCanvas.ctx.drawImage(c, card.x, Math.max(0, card.y), w, w, 0, 0, 72, 72);
     return {
@@ -714,8 +824,8 @@ export const scanScreenshot = async (
       kind,
       source: file.name,
       thumb: thumbCanvas.c.toDataURL("image/jpeg", 0.8),
-      name: recognised ? top.name : null,
-      score: top?.score ?? 999,
+      name,
+      score: elementSure ? (top?.score ?? 999) : Math.max(SURE_SCORE + 1, top?.score ?? 999),
       alternatives: ranked.slice(0, 5).map(({ name, score }) => ({ name, score })),
       rank: badge.rank,
       rankSure: badge.sure,
@@ -724,25 +834,31 @@ export const scanScreenshot = async (
 
   const cards: ScanCard[] = [];
   for (const strip of strips) {
-    cards.push(scanCard(strip));
+    const card = scanCard(strip);
+    if (card) cards.push(card);
     // Weapon matching is heavier; let the page breathe between cards.
     if (kind === "weapon") await new Promise((r) => setTimeout(r, 0));
+  }
+  if (kind === "character") {
+    // The game only draws constellation badges when the list is sorted by
+    // "Constellation Unlock Level". If any badge is on screen, or the sort
+    // menu shows that two-line label, an empty corner really means C0.
+    const badges = cards.some((k) => k.rank > 0) || sortLabelHasTwoLines(img, strips);
+    for (const k of cards) {
+      if (badges && k.rank === 0 && k.name) k.rankSure = true;
+      if (!badges && cards.length >= 4) {
+        k.badgesHidden = true;
+        k.rankSure = false;
+      }
+    }
   }
   return { kind, cards };
 };
 
 /** Character screenshots (by file name) with several cards but no constellation badge on any. */
-export const badgelessSources = (cards: ScanCard[]): string[] => {
-  const stats = new Map<string, { cards: number; badges: number }>();
-  for (const c of cards) {
-    if (c.kind !== "character") continue;
-    const s = stats.get(c.source) ?? { cards: 0, badges: 0 };
-    s.cards++;
-    if (c.rank > 0) s.badges++;
-    stats.set(c.source, s);
-  }
-  return [...stats].filter(([, s]) => s.cards >= 4 && s.badges === 0).map(([src]) => src);
-};
+export const badgelessSources = (cards: ScanCard[]): string[] => [
+  ...new Set(cards.filter((c) => c.kind === "character" && c.badgesHidden).map((c) => c.source)),
+];
 
 /**
  * Merges cards from several screenshots: one entry per character or weapon.
@@ -755,8 +871,7 @@ export const badgelessSources = (cards: ScanCard[]): string[] => {
  *    refinement (screenshots overlap, so copies can't be counted reliably).
  */
 export const mergeScans = (input: ScanCard[]): ScanCard[] => {
-  const hidden = new Set(badgelessSources(input));
-  const cards = input.map((c) => (hidden.has(c.source) ? { ...c, rankSure: false, badgesHidden: true } : c));
+  const cards = input;
   const byName = new Map<string, ScanCard>();
   const unknown: ScanCard[] = [];
   for (const card of cards) {

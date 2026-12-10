@@ -54,8 +54,11 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   own, with constellations and refinements. It matches each card against the
   icon art (enka.network), including weapons' ascended art, and reads the
   badge in its corner, all in the browser. Review and correct the results,
-  then import them or download a GOOD file. Levels, talents and artifacts
-  aren't read.
+  then import them or download a GOOD file. The review shows what each
+  entry changes against your inventory; nothing is removed, refinements are
+  never lowered, and an unsure constellation reading never replaces a saved
+  one. The Traveler is read per element (from the card's element icon), and
+  1–2★ weapons are skipped. Levels, talents and artifacts aren't read.
 - Installable as a PWA, works offline after first load.
 - Game data updates automatically: a precomputed snapshot ships with each
   build, and the app falls back to that snapshot when no API is reachable

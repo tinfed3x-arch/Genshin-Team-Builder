@@ -12,11 +12,15 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { getAllWeaponNames, getCharacterNames } from "@/lib/genshin";
-import { importGoodInventory } from "@/lib/inventory";
+import { getAllWeaponNames, getCharacterNames, getWeaponData } from "@/lib/genshin";
+import {
+  getCharacterConstellation,
+  getWeaponRefinement,
+  importGoodInventory,
+  useInventory,
+} from "@/lib/inventory";
 import {
   SURE_SCORE,
-  TRAVELER,
   badgelessSources,
   buildGood,
   loadReferences,
@@ -26,12 +30,15 @@ import {
   type ScanKind,
 } from "@/lib/screenshot-scan";
 
-type Row = ScanCard & { include: boolean; check: boolean };
+type Row = ScanCard & { include: boolean; check: boolean; edited?: boolean; renamed?: boolean };
 
-const characterOptions = (): string[] =>
-  [TRAVELER, ...getCharacterNames().filter((n) => !n.startsWith("Traveler ("))].sort((a, b) =>
-    a.localeCompare(b),
-  );
+const characterOptions = (): string[] => [...getCharacterNames()].sort((a, b) => a.localeCompare(b));
+const weaponOptions = (): string[] =>
+  getAllWeaponNames()
+    .filter((n) => Number((getWeaponData(n) as { rarity?: unknown } | null)?.rarity) >= 3)
+    .sort((a, b) => a.localeCompare(b));
+
+type Status = { tone: "new" | "change" | "same" | "kept"; text: string };
 
 const selectClass =
   "h-8 rounded-md border border-input bg-background px-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring";
@@ -56,10 +63,42 @@ export function ScreenshotScanDialog({
   const [hiddenBadges, setHiddenBadges] = React.useState<string[]>([]);
   const [noCards, setNoCards] = React.useState<string[]>([]);
   const options = React.useMemo(
-    () => ({ character: characterOptions(), weapon: [...getAllWeaponNames()].sort((a, b) => a.localeCompare(b)) }),
+    () => ({ character: characterOptions(), weapon: weaponOptions() }),
     [],
   );
   const busy = status !== null;
+  const { ownedChars, ownedWeapons } = useInventory();
+
+  /** What you have now, or null if it isn't in the inventory. */
+  const current = (row: Row): number | null => {
+    if (!row.name) return null;
+    if (row.kind === "character")
+      return ownedChars.has(row.name) ? (getCharacterConstellation(row.name) ?? 0) : null;
+    return ownedWeapons.has(row.name) ? getWeaponRefinement(row.name) : null;
+  };
+
+  /**
+   * The value an import would save. An unsure constellation reading never
+   * replaces one you already have (unless you set it yourself), and a
+   * refinement never goes down.
+   */
+  const finalRank = (row: Row): number => {
+    const cur = current(row);
+    if (cur === null) return row.rank;
+    if (row.kind === "weapon") return Math.max(cur, row.rank);
+    return row.rankSure || row.edited ? row.rank : cur;
+  };
+
+  const statusOf = (row: Row): Status | null => {
+    if (!row.name) return null;
+    const cur = current(row);
+    const p = KIND_LABEL[row.kind].rank;
+    if (cur === null) return { tone: "new", text: "New" };
+    const next = finalRank(row);
+    if (next !== row.rank) return { tone: "kept", text: `Keeps your ${p}${cur}` };
+    if (next === cur) return { tone: "same", text: "No change" };
+    return { tone: "change", text: `${p}${cur} → ${p}${next}` };
+  };
 
   const reset = () => {
     setRows([]);
@@ -95,10 +134,17 @@ export function ScreenshotScanDialog({
       setNoCards((prev) => [...prev, ...empty]);
       setRows(
         merged.map((card) => {
-          // Unchanged entries keep any corrections already made.
-          const prev = rows.find((r) => r.id === card.id);
-          const check = !card.name || card.score > SURE_SCORE || !card.rankSure;
-          return prev ?? { ...card, include: !!card.name, check };
+          // New readings replace old ones, but your own choices stay.
+          const prev =
+            rows.find((r) => r.id === card.id) ??
+            (card.name ? rows.find((r) => r.kind === card.kind && r.name === card.name) : undefined);
+          const row: Row = { ...card, include: !!card.name, check: !card.name || card.score > SURE_SCORE || !card.rankSure };
+          if (!prev) return row;
+          row.include = prev.include;
+          if (prev.renamed) Object.assign(row, { name: prev.name, renamed: true, score: 0 });
+          if (prev.edited) Object.assign(row, { rank: prev.rank, rankSure: true, edited: true });
+          row.check = !row.name || row.score > SURE_SCORE || !row.rankSure;
+          return row;
         }),
       );
     } catch (e) {
@@ -118,7 +164,7 @@ export function ScreenshotScanDialog({
     for (const r of chosen) {
       if (r.kind !== kind) continue;
       const prev = map.get(r.name!);
-      map.set(r.name!, kind === "weapon" ? Math.max(prev ?? 0, r.rank) : r.rank);
+      map.set(r.name!, kind === "weapon" ? Math.max(prev ?? 0, finalRank(r)) : finalRank(r));
     }
     return [...map];
   };
@@ -131,6 +177,11 @@ export function ScreenshotScanDialog({
       .filter((n, i, all) => all.indexOf(n) !== i),
   );
   const toCheck = rows.filter((r) => r.check).length;
+  const tally = { new: 0, change: 0, same: 0, kept: 0 };
+  for (const r of chosen) {
+    const st = statusOf(r);
+    if (st) tally[st.tone]++;
+  }
 
   const good = () =>
     buildGood(
@@ -231,8 +282,9 @@ export function ScreenshotScanDialog({
 
           {rows.length > 0 && (
             <p className="text-sm text-muted-foreground">
-              {rows.length} found{toCheck ? `, ${toCheck} marked to check` : ""}. Only names, constellations and
-              refinements are read.
+              {rows.length} found{toCheck ? `, ${toCheck} marked to check` : ""}. Selected: {tally.new} new,{" "}
+              {tally.change} changed, {tally.same} unchanged
+              {tally.kept ? `, ${tally.kept} keeping your current value` : ""}. Nothing you own is removed.
             </p>
           )}
 
@@ -267,7 +319,13 @@ export function ScreenshotScanDialog({
                           className={cn(selectClass, "w-full")}
                           value={row.name ?? ""}
                           onChange={(e) =>
-                            update(row.id, { name: e.target.value || null, include: !!e.target.value, check: false })
+                            update(row.id, {
+                              name: e.target.value || null,
+                              include: !!e.target.value,
+                              renamed: true,
+                              score: 0,
+                              check: !e.target.value || !row.rankSure,
+                            })
                           }
                           aria-label={kind === "weapon" ? "Weapon" : "Character"}
                         >
@@ -293,7 +351,9 @@ export function ScreenshotScanDialog({
                           <select
                             className={cn(selectClass, "h-7 text-xs")}
                             value={row.rank}
-                            onChange={(e) => update(row.id, { rank: Number(e.target.value), check: false })}
+                            onChange={(e) =>
+                              update(row.id, { rank: Number(e.target.value), check: false, edited: true, rankSure: true })
+                            }
                             aria-label={kind === "weapon" ? "Refinement" : "Constellation"}
                           >
                             {label.ranks.map((c) => (
@@ -314,6 +374,28 @@ export function ScreenshotScanDialog({
                                     : "Check the constellation"}
                             </span>
                           )}
+                          {(() => {
+                            const st = row.include ? statusOf(row) : null;
+                            if (!st) return null;
+                            return (
+                              <span
+                                className={cn(
+                                  st.tone === "new" && "text-emerald-500",
+                                  st.tone === "change" && "text-sky-400",
+                                  st.tone === "kept" && "text-amber-500",
+                                )}
+                                title={
+                                  st.tone === "kept"
+                                    ? row.kind === "weapon"
+                                      ? "Refinements are never lowered by an import."
+                                      : "The reading is unsure, so your saved constellation is kept. Pick a value to override it."
+                                    : undefined
+                                }
+                              >
+                                {st.text}
+                              </span>
+                            );
+                          })()}
                           {kind === "weapon" && (row.copies ?? 1) > 1 && <span>seen {row.copies}×</span>}
                           {row.name && duplicates.has(row.name) && row.include && (
                             <span className="text-amber-500">Listed twice</span>
