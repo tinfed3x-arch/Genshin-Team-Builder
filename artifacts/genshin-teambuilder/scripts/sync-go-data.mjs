@@ -694,9 +694,10 @@ const dmParamIndex = (sf, decls) => {
       return;
     }
     if (ts.isPropertyAssignment(node)) return visit(node.initializer, [...path, propName(node)]);
-    // hitArr entries aren't addressable as dm.normal.hitArr; mark them so a
-    // dm.normal.hitArr reference never matches the first entry.
-    if (ts.isArrayLiteralExpression(node)) return ts.forEachChild(node, (c) => visit(c, [...path, "[]"]));
+    // hitArr entries aren't addressable as dm.normal.hitArr; mark them with
+    // their position so a dm.normal.hitArr reference never matches the first
+    // entry, and hitArr.map((arr, i) => ...) can find entry i.
+    if (ts.isArrayLiteralExpression(node)) return node.elements.forEach((c, i) => visit(c, [...path, `[${i}]`]));
     ts.forEachChild(node, (c) => visit(c, path));
   };
   visit(dm, []);
@@ -731,6 +732,84 @@ const readReactionHits = (sf, decls) => {
   return Object.keys(out).length ? out : null;
 };
 
+// ---------------------------------------------------------------------------
+// Hit types: the attack type GO gives each damage row (the move argument of
+// dmgNode / customDmgNode / splitScaleDmgNode; plungingDmgNodes is Plunging).
+// genshin-db lists a row under the talent it comes from, so Clorinde's Swift
+// Hunt (Skill) or Sethos' Dusk Bolts (Burst) would otherwise count as Skill /
+// Burst DMG; GO says Normal / Charged Attack DMG. Keyed combat1/2/3 -> param
+// number like reactionHits, and only rows whose type differs from their
+// talent's (Skill rows that aren't Skill DMG, and so on).
+// ---------------------------------------------------------------------------
+
+const GO_MOVES = { ...AUTO_MOVES, skill: "skill", burst: "burst" };
+const MOVE_ARG = { dmgNode: 2, splitScaleDmgNode: 2, customDmgNode: 1 };
+const COMBAT_TYPE = { combat2: "skill", combat3: "burst" };
+
+const readHitTypes = (sf, decls) => {
+  const params = dmParamIndex(sf, decls);
+  if (!params) return null;
+  const out = {};
+  const record = (key, move) => {
+    // A group (dm.skill.plunging, a hitArr row): every param under it.
+    const found = params.has(key) ? [params.get(key)] : [...params].filter(([k]) => k.startsWith(`${key}.`)).map(([, p]) => p);
+    for (const p of found) {
+      const combat = TALENT_COMBAT[p.talent];
+      // Normal Attack rows are left to the app (normal / charged / plunging);
+      // GO's Skill / Burst nodes that reuse them (Razor) would mislabel them.
+      if (!combat || combat === "combat1" || !Number.isInteger(p.index)) continue;
+      if (move === COMBAT_TYPE[combat]) continue;
+      (out[combat] ??= {})[p.index + 1] ??= move;
+    }
+  };
+  // dm.skill.normalHitArr[2] -> "skill.normalHitArr.[2]"
+  const refsIn = (text) =>
+    [...text.matchAll(/\bdm\.([\w.]+)((?:\[\d+\])*)/g)].map((m) => m[1] + m[2].replace(/\[(\d+)\]/g, ".[$1]"));
+  // Rows an identifier stands for: the entries of dm.x.y.map((arr, i) => ...).
+  const mappedRows = (node, text) => {
+    for (let p = node.parent; p; p = p.parent) {
+      if (!ts.isCallExpression(p) || !/\bdm\.[\w.]+\.map$/.test(p.expression.getText())) continue;
+      const cb = p.arguments[0];
+      const param = cb && (ts.isArrowFunction(cb) || ts.isFunctionExpression(cb)) && cb.parameters[0]?.name.getText();
+      if (!param || !new RegExp(`\\b${param}\\b`).test(text)) continue;
+      const arr = p.expression.getText().replace(/^dm\./, "").replace(/\.map$/, "");
+      return [...new Set([...params.keys()].filter((k) => k.startsWith(`${arr}.[`)).map((k) => k.slice(0, k.indexOf("]", arr.length) + 1)))];
+    }
+    return [];
+  };
+  const moveOf = (n) => {
+    const fn = calleeName(n);
+    if (fn === "plungingDmgNodes") return { move: "plunging", ref: n.arguments[1] };
+    if (!(fn in MOVE_ARG)) return null;
+    const m = n.arguments[MOVE_ARG[fn]];
+    const move = m && ts.isStringLiteral(m) ? GO_MOVES[m.text] : null;
+    return move ? { move, ref: n.arguments[fn === "customDmgNode" ? 0 : 1] } : null;
+  };
+  // Local helpers that wrap one (const leapDmg = (mult) => customDmgNode(..., 'plunging_impact')).
+  const helpers = new Map();
+  walk(sf, (n) => {
+    if (!ts.isCallExpression(n)) return;
+    const found = moveOf(n);
+    if (!found?.ref) return;
+    const text = found.ref.getText();
+    const refs = refsIn(text);
+    if (refs.length) return refs.forEach((r) => record(r, found.move));
+    const rows = mappedRows(n, text);
+    if (rows.length) return rows.forEach((r) => record(r, found.move));
+    let fnNode = n.parent;
+    while (fnNode && !ts.isArrowFunction(fnNode) && !ts.isFunctionDeclaration(fnNode)) fnNode = fnNode.parent;
+    const holder = fnNode && (ts.isFunctionDeclaration(fnNode) ? fnNode : fnNode.parent);
+    const name = holder && (ts.isVariableDeclaration(holder) || ts.isFunctionDeclaration(holder)) && holder.name?.getText();
+    if (name) helpers.set(name, found.move);
+  });
+  walk(sf, (n) => {
+    if (!ts.isCallExpression(n) || !helpers.has(calleeName(n))) return;
+    for (const r of refsIn(n.arguments.map((a) => a.getText()).join(" "))) record(r, helpers.get(calleeName(n)));
+  });
+  return Object.keys(out).length ? out : null;
+};
+
+const hitTypes = {};
 const reactionHits = {};
 const selfInfusion = {};
 
@@ -900,6 +979,8 @@ for (const key of readdirSync(charDir)) {
   if (Object.keys(infusion).length) selfInfusion[name] = infusion;
   const rh = readReactionHits(sf, decls);
   if (rh) reactionHits[name] = rh;
+  const ht = readHitTypes(sf, decls);
+  if (ht) hitTypes[name] = ht;
   // Party buffs, then what the kit gives the character themself (the premod /
   // total sections outside teamBuff), shown when they are the target.
   const split = (entries) => entries.flatMap((e) => splitSum(e.node, decls).map((node) => ({ ...e, node })));
@@ -1135,6 +1216,7 @@ const out = {
   travelerPassives,
   selfInfusion,
   reactionHits,
+  hitTypes,
   reactionEnablers,
 };
 writeFileSync(OUT_PATH, JSON.stringify(out, null, 1) + "\n");

@@ -28,6 +28,7 @@ import { getCharacterConstellation, useInventory } from "@/lib/inventory";
 import { UTILITY_KINDS, DEFAULT_UTILITY, findFoodBuffs, AMPLIFY_OPTIONS, type AmplifyReaction, reactionLabel,
   ATTACK_TYPES,
   ATTACK_TYPE_LABEL,
+  ON_FIELD_ATTACKS,
   CATEGORY_INFO,
   DAMAGE_ELEMENTS,
   ELEMENT_LABEL,
@@ -396,10 +397,12 @@ export default function Synergy() {
   const [elementOverride, setElementOverride] = React.useState<DamageElement | null>(null);
   const [typeOverride, setTypeOverride] = React.useState<AttackType | null>(null);
   const [amplify, setAmplify] = React.useState<AmplifyReaction | null>(null);
+  const [offField, setOffField] = React.useState(false);
   React.useEffect(() => {
     setElementOverride(null);
     setTypeOverride(null);
     setAmplify(null);
+    setOffField(false);
   }, [saved.target, baseHit?.id, saved.manekinElement]);
   React.useEffect(() => setAmplify(null), [elementOverride]);
 
@@ -409,8 +412,11 @@ export default function Synergy() {
         element: elementOverride ?? baseHit.element,
         attackType: typeOverride ?? baseHit.attackType,
         amplify,
+        offField,
       }
     : null;
+  // Normal, Charged and Plunging Attacks always land on-field.
+  const canBeOffField = !!hit && !ON_FIELD_ATTACKS.has(hit.attackType);
   const amplifyOptions = hit && !hit.reactions?.length ? (AMPLIFY_OPTIONS[hit.element] ?? []) : [];
 
   const utilitySet = React.useMemo(() => new Set(saved.utility), [saved.utility]);
@@ -431,7 +437,7 @@ export default function Synergy() {
           })
         : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [saved, targetIsManekin, hit?.id, hit?.element, hit?.attackType, hit?.amplify, ownedOnly, ownedChars, ownedWeapons],
+    [saved, targetIsManekin, hit?.id, hit?.element, hit?.attackType, hit?.amplify, hit?.offField, ownedOnly, ownedChars, ownedWeapons],
   );
 
   const foods = React.useMemo(
@@ -604,6 +610,23 @@ export default function Synergy() {
                             ))}
                           </SelectContent>
                         </Select>
+                      </div>
+                    )}
+                    {canBeOffField && (
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <Label htmlFor="synergy-off-field">Lands while this character is off-field</Label>
+                          <p className="text-[11px] text-muted-foreground">
+                            Turn on for hits that keep going after you swap out (Oz, Pyronado, Rain Swords). Off-field
+                            hits get buffs like Lohen's but lose ones for the on-field character, like Yelan's.
+                          </p>
+                        </div>
+                        <Switch
+                          id="synergy-off-field"
+                          checked={offField}
+                          onCheckedChange={setOffField}
+                          data-testid="synergy-off-field"
+                        />
                       </div>
                     )}
                     <div className="flex flex-wrap gap-1.5">

@@ -93,7 +93,15 @@ export type Hit = {
   triggered?: boolean;
   /** Amplifying / additive reaction this hit applies (Vaporize, Melt, Aggravate, Spread). */
   amplify?: AmplifyReaction | null;
+  /**
+   * The target deals this hit while off-field (Oz, Pyronado...), set by the
+   * user. Decides which on-field / off-field buffs apply.
+   */
+  offField?: boolean;
 };
+
+/** Hits the unit can only deal on-field. */
+export const ON_FIELD_ATTACKS: ReadonlySet<AttackType> = new Set(["normal", "charged", "plunging"]);
 
 export type AmplifyReaction = "vaporize" | "melt" | "aggravate" | "spread";
 /** Which amplifying / additive reactions a hit of this element can apply. */
@@ -158,6 +166,12 @@ const SPECIAL_REACTIONS = new Set(["lunarcharged", "lunarbloom", "lunarcrystalli
 const REACTION_HITS = (goData as {
   reactionHits?: Record<string, Partial<Record<"combat1" | "combat2" | "combat3", Record<string, { reaction: string; element: DamageElement }>>>>;
 }).reactionHits ?? {};
+
+// combat2/3 -> game {paramN} -> the attack type GO gives a Skill / Burst row
+// that isn't Skill / Burst DMG (Clorinde's Swift Hunt: Normal Attack DMG).
+const HIT_TYPES = (goData as {
+  hitTypes?: Record<string, Partial<Record<"combat2" | "combat3", Record<string, AttackType>>>>;
+}).hitTypes ?? {};
 
 // Kits whose own Normal / Charged / Plunging Attacks can turn elemental,
 // extracted from Genshin Optimizer (C0, no Witch-passive gates).
@@ -229,6 +243,14 @@ export const getHits = (character: string, elementOverride?: DamageElement | nul
         (isBow && attackType === "charged" && !/^aimed shot$/i.test(label.trim()));
       let hitElement: DamageElement = elemental ? element : "physical";
       let infused = false;
+      // What the row counts as, per GO (Skirk's Seven-Phase Flash attacks are
+      // Normal Attack DMG). Its element still follows the talent above.
+      if (talentKey === "combat2" || talentKey === "combat3") {
+        const goType = [...format.matchAll(/\{param(\d+)/g)]
+          .map((p) => HIT_TYPES[character]?.[talentKey]?.[p[1]])
+          .find(Boolean);
+        if (goType) attackType = goType;
+      }
       const infusion = SELF_INFUSION[character]?.[attackType as "normal" | "charged" | "plunging"];
       // A bow's plain uncharged "Aimed Shot" stays physical.
       if (hitElement === "physical" && infusion && !(isBow && /^aimed shot$/i.test(label.trim()))) {
@@ -312,13 +334,7 @@ export type GoBuff = {
   field?: "off" | "on" | "grant";
 };
 
-/** Hits the unit can only deal on-field. */
-const ON_FIELD_ATTACKS: ReadonlySet<AttackType> = new Set(["normal", "charged", "plunging"]);
-const FIELD_LABEL: Record<NonNullable<GoBuff["field"]>, string> = {
-  off: "Off-field hits only",
-  on: "On-field hits only",
-  grant: "Goes to the on-field character",
-};
+const GRANT_LABEL = "Given while on-field, before swapping out";
 
 export type BuffRequirement = {
   elements?: string[];
@@ -469,6 +485,7 @@ export type Category =
   | "def"
   | "res"
   | "amplify"
+  | "additive"
   | "reaction"
   | "energy"
   | "utility";
@@ -476,13 +493,17 @@ export type Category =
 export const CATEGORY_INFO: Record<Category, { title: string; hint: string }> = {
   base: {
     title: "Base DMG",
-    hint: "Scaling stat × talent %, plus flat DMG. ATK% bonuses add together, then flat ATK goes on top; flat DMG and Aggravate/Spread are added after the talent %.",
+    hint: "Scaling stat × talent %, plus flat DMG. ATK% bonuses add together, then flat ATK goes on top; flat DMG is added after the talent %.",
   },
   dmgBonus: { title: "DMG Bonus%", hint: "Elemental, talent and universal DMG% all add into one bonus." },
   crit: { title: "CRIT", hint: "CRIT Rate and CRIT DMG." },
   def: { title: "Enemy DEF", hint: "DEF reduction and DEF ignore." },
   res: { title: "Enemy RES", hint: "RES shred for this hit's element." },
   amplify: { title: "Amplifying reaction", hint: "Vaporize / Melt multiplier: EM and the reaction's DMG bonus." },
+  additive: {
+    title: "Aggravate / Spread",
+    hint: "Flat DMG the reaction adds to this hit's base: character level, EM and the reaction's DMG bonus. DMG%, CRIT and RES then apply to it like the rest.",
+  },
   reaction: {
     title: "Reaction DMG",
     hint: "This hit's own formula: level, EM and the reaction's bonuses. ATK and DMG% don't apply.",
@@ -497,6 +518,7 @@ export const CATEGORY_ORDER: Category[] = [
   "def",
   "res",
   "amplify",
+  "additive",
   "reaction",
   "energy",
   "utility",
@@ -623,7 +645,7 @@ const toPool = (c: RawClassified, stat: string, hit: Hit): Classified => {
       if (hit.reactions?.length) return pool("reaction");
       // An ordinary hit's own reaction: Aggravate / Spread add flat DMG,
       // Vaporize / Melt multiply.
-      return pool(hit.amplify && ADDITIVE.has(hit.amplify) ? "base" : "amplify");
+      return pool(hit.amplify && ADDITIVE.has(hit.amplify) ? "additive" : "amplify");
     default:
       return pool(c.category);
   }
@@ -856,8 +878,11 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
       if (opts.includeTeam === false) continue;
     } else if (!knownSource(b)) continue;
     if (b.requires && !receives(b.requires)) continue;
-    // Needs the source on-field, so the target must be off-field when it hits.
-    if (b.field === "off" && !own && ON_FIELD_ATTACKS.has(hit.attackType)) continue;
+    // Field-bound teammate buffs: "off" needs the target off-field when it
+    // hits (the source is on-field), "on" needs the target on-field.
+    const offField = !!hit.offField && !ON_FIELD_ATTACKS.has(hit.attackType);
+    if (!own && b.field === "off" && !offField) continue;
+    if (!own && b.field === "on" && offField) continue;
 
     const classified = classify(b.stat, hit, b.variant);
     if (!classified.relevant) continue;
@@ -871,6 +896,10 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
       continue;
     }
     add(b, c, own);
+    // EM also feeds the hit's Vaporize / Melt / Aggravate / Spread, even when
+    // the hit already scales on it.
+    if (b.stat === "eleMas" && c.category === "base" && hit.amplify && !hit.reactions?.length)
+      add(b, { category: ADDITIVE.has(hit.amplify) ? "additive" : "amplify", label: c.label, relevant: true }, own);
   }
   const damageSources = new Set<string>();
   for (const [category, byKey] of groups)
@@ -900,9 +929,9 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     if (b.hexereiBonus && HEXEREI_CHARACTERS.has(target) && !finding.labels.includes(HEXEREI_BONUS_LABEL))
       finding.labels.push(HEXEREI_BONUS_LABEL);
     if (b.secretRite === "bonus" && !finding.labels.includes(SECRET_RITE_LABEL)) finding.labels.push(SECRET_RITE_LABEL);
-    // On-field hits always meet "on" / "grant", so only say it where it matters.
-    const fieldLabel = b.field && !own && !(b.field !== "off" && ON_FIELD_ATTACKS.has(hit.attackType)) ? FIELD_LABEL[b.field] : null;
-    if (fieldLabel && !finding.labels.includes(fieldLabel)) finding.labels.push(fieldLabel);
+    // A timed buff for the on-field character still counts for an off-field
+    // hit if they got it before swapping out.
+    if (b.field === "grant" && !own && hit.offField && !ON_FIELD_ATTACKS.has(hit.attackType) && !finding.labels.includes(GRANT_LABEL)) finding.labels.push(GRANT_LABEL);
   }
   const typeOrder: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3, food: 4 };
   return CATEGORY_ORDER.filter((c) => groups.has(c)).map((category) => ({

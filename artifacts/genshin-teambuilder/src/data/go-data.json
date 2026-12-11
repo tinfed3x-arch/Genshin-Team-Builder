@@ -13308,6 +13308,164 @@
    }
   }
  },
+ "hitTypes": {
+  "Chasca": {
+   "combat2": {
+    "2": "normal",
+    "3": "charged",
+    "4": "charged"
+   }
+  },
+  "Clorinde": {
+   "combat2": {
+    "1": "normal",
+    "2": "normal",
+    "4": "normal",
+    "5": "normal",
+    "7": "normal"
+   }
+  },
+  "Cyno": {
+   "combat3": {
+    "1": "normal",
+    "2": "normal",
+    "3": "normal",
+    "4": "normal",
+    "6": "normal",
+    "7": "charged"
+   }
+  },
+  "Flins": {
+   "combat2": {
+    "1": "normal",
+    "2": "normal",
+    "3": "normal",
+    "4": "normal",
+    "5": "normal",
+    "6": "charged"
+   }
+  },
+  "Gaming": {
+   "combat2": {
+    "1": "plunging"
+   }
+  },
+  "Ifa": {
+   "combat2": {
+    "1": "normal"
+   }
+  },
+  "Kamisato Ayato": {
+   "combat2": {
+    "1": "normal",
+    "2": "normal",
+    "3": "normal"
+   }
+  },
+  "Lohen": {
+   "combat2": {
+    "1": "normal",
+    "2": "normal",
+    "3": "normal",
+    "4": "normal",
+    "5": "normal",
+    "6": "normal",
+    "7": "charged",
+    "9": "plunging",
+    "10": "plunging",
+    "11": "plunging"
+   }
+  },
+  "Mavuika": {
+   "combat2": {
+    "4": "normal",
+    "5": "normal",
+    "6": "normal",
+    "7": "normal",
+    "8": "normal",
+    "10": "charged",
+    "11": "charged",
+    "12": "plunging"
+   }
+  },
+  "Mualani": {
+   "combat2": {
+    "1": "normal"
+   }
+  },
+  "Nefer": {
+   "combat2": {
+    "5": "charged",
+    "6": "charged",
+    "7": "charged",
+    "8": "charged"
+   }
+  },
+  "Skirk": {
+   "combat2": {
+    "1": "normal",
+    "2": "normal",
+    "4": "normal",
+    "6": "normal",
+    "7": "normal",
+    "8": "charged",
+    "10": "plunging",
+    "11": "plunging",
+    "12": "plunging"
+   }
+  },
+  "Tartaglia": {
+   "combat2": {
+    "2": "normal",
+    "3": "normal",
+    "4": "normal",
+    "5": "normal",
+    "6": "normal",
+    "7": "normal",
+    "8": "normal",
+    "9": "charged",
+    "10": "charged"
+   }
+  },
+  "Varesa": {
+   "combat3": {
+    "5": "plunging"
+   }
+  },
+  "Varka": {
+   "combat2": {
+    "3": "normal",
+    "4": "normal",
+    "5": "normal",
+    "6": "normal",
+    "7": "normal",
+    "8": "normal",
+    "9": "normal",
+    "10": "normal",
+    "11": "normal",
+    "12": "charged",
+    "13": "charged",
+    "16": "charged",
+    "17": "charged"
+   }
+  },
+  "Xianyun": {
+   "combat2": {
+    "2": "plunging",
+    "3": "plunging",
+    "4": "plunging"
+   }
+  },
+  "Zibai": {
+   "combat2": {
+    "6": "normal",
+    "7": "normal",
+    "9": "normal",
+    "10": "normal",
+    "12": "charged"
+   }
+  }
+ },
  "reactionEnablers": {
   "lunarcharged": [
    "Columbina",
