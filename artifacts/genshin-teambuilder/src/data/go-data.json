@@ -1539,7 +1539,7 @@
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "burst_dmg_",
-   "secretRite": "bonus",
+   "secretRite": "required",
    "hexereiBonus": true
   },
   {
@@ -1548,7 +1548,7 @@
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "charged_dmg_",
-   "secretRite": "bonus",
+   "secretRite": "required",
    "hexereiBonus": true
   },
   {
@@ -1566,7 +1566,7 @@
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "plunging_dmg_",
-   "secretRite": "bonus",
+   "secretRite": "required",
    "hexereiBonus": true
   },
   {
@@ -1575,7 +1575,7 @@
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "skill_dmg_",
-   "secretRite": "bonus",
+   "secretRite": "required",
    "hexereiBonus": true
   },
   {
@@ -3105,7 +3105,7 @@
    "constellation": null,
    "stat": "atk_",
    "notSelf": true,
-   "secretRite": "bonus"
+   "secretRite": "required"
   },
   {
    "sourceType": "character",
@@ -3114,7 +3114,7 @@
    "constellation": null,
    "stat": "atk_",
    "self": true,
-   "secretRite": "bonus"
+   "secretRite": "required"
   },
   {
    "sourceType": "character",
@@ -3123,7 +3123,7 @@
    "constellation": null,
    "stat": "eleMas",
    "notSelf": true,
-   "secretRite": "bonus"
+   "secretRite": "required"
   },
   {
    "sourceType": "character",
@@ -3132,7 +3132,7 @@
    "constellation": null,
    "stat": "eleMas",
    "self": true,
-   "secretRite": "bonus"
+   "secretRite": "required"
   },
   {
    "sourceType": "character",
@@ -4395,7 +4395,7 @@
    "constellation": null,
    "stat": "charged_dmg_",
    "self": true,
-   "secretRite": "bonus"
+   "secretRite": "required"
   },
   {
    "sourceType": "character",
@@ -4404,7 +4404,7 @@
    "constellation": null,
    "stat": "normal_dmg_",
    "self": true,
-   "secretRite": "bonus"
+   "secretRite": "required"
   },
   {
    "sourceType": "character",
@@ -4689,7 +4689,7 @@
    "constellation": null,
    "stat": "vaporize_dmg_",
    "notSelf": true,
-   "secretRite": "bonus"
+   "secretRite": "required"
   },
   {
    "sourceType": "character",
@@ -5348,7 +5348,7 @@
     ],
     "hexerei": true
    },
-   "secretRite": "bonus"
+   "secretRite": "required"
   },
   {
    "sourceType": "character",
@@ -6097,7 +6097,7 @@
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "burst_dmg_",
-   "secretRite": "bonus",
+   "secretRite": "required",
    "hexereiBonus": true
   },
   {
@@ -6106,7 +6106,7 @@
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "charged_dmg_",
-   "secretRite": "bonus",
+   "secretRite": "required",
    "hexereiBonus": true
   },
   {
@@ -6124,7 +6124,7 @@
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "plunging_dmg_",
-   "secretRite": "bonus",
+   "secretRite": "required",
    "hexereiBonus": true
   },
   {
@@ -6133,7 +6133,7 @@
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "skill_dmg_",
-   "secretRite": "bonus",
+   "secretRite": "required",
    "hexereiBonus": true
   },
   {
@@ -6736,7 +6736,7 @@
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "all_dmg_",
-   "secretRite": "bonus"
+   "secretRite": "required"
   },
   {
    "sourceType": "character",

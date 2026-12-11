@@ -488,9 +488,26 @@ const REQUIRES_OVERRIDES = {
 // bonus bigger (Disaster and Remorse's +75%).
 const riteOf = (node, decls) => {
   if (!/tally\.hexerei/.test(closureText(node, decls))) return {};
-  let n = node;
-  for (let i = 0; i < 10 && ts.isIdentifier(n) && decls.has(n.text); i++) n = decls.get(n.text);
-  return { secretRite: /^greaterEq\(tally\.hexerei/.test(n.getText().replace(/\s+/g, "")) ? "required" : "bonus" };
+  // Required when the value is only reachable through the tally check,
+  // however many other conditions wrap it (Fischl: active character →
+  // not Fischl → tally). sum / prod around it means it only adds on top.
+  const required = (n, depth = 0) => {
+    if (!n || depth > 20) return false;
+    if (ts.isIdentifier(n)) return decls.has(n.text) ? required(decls.get(n.text), depth + 1) : false;
+    if (ts.isParenthesizedExpression(n) || ts.isAsExpression(n)) return required(n.expression, depth + 1);
+    // `{ ...node }` is a plain copy (Fischl's self version).
+    if (ts.isObjectLiteralExpression(n) && n.properties.length === 1 && ts.isSpreadAssignment(n.properties[0]))
+      return required(n.properties[0].expression, depth + 1);
+    if (!ts.isCallExpression(n)) return false;
+    const name = calleeName(n);
+    const args = n.arguments;
+    if (name === "greaterEq" && args[0]?.getText().replace(/\s+/g, "") === "tally.hexerei") return true;
+    if (["equal", "unequal", "greaterEq", "lessThan", "equalStr", "greaterEqStr"].includes(name) && args.length >= 3)
+      return required(args[2], depth + 1);
+    if (name === "infoMut") return required(args[0], depth + 1);
+    return false;
+  };
+  return { secretRite: required(node) ? "required" : "bonus" };
 };
 
 // A buff everyone gets, with a bigger Hexerei-only branch (Albedo's and
