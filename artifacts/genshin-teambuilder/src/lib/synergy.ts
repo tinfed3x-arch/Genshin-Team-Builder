@@ -929,6 +929,22 @@ const collect = (items: { category: Category; finding: Finding }[]): SourceEntry
 
 const minConstellation = (e: SourceEntry) => Math.min(...e.parts.map((p) => p.constellation ?? 0));
 
+/** Every pool a source appears in, with its labels there (for "also" notes). */
+export const poolsBySource = (results: CategoryResult[]): Map<string, { category: Category; labels: string[] }[]> => {
+  const out = new Map<string, { category: Category; labels: string[] }[]>();
+  for (const { category, findings } of results) {
+    for (const f of findings) {
+      const key = `${f.sourceType}|${f.source}`;
+      const list = out.get(key) ?? [];
+      let entry = list.find((x) => x.category === category);
+      if (!entry) list.push((entry = { category, labels: [] }));
+      for (const l of f.labels) if (!entry.labels.includes(l)) entry.labels.push(l);
+      out.set(key, list);
+    }
+  }
+  return out;
+};
+
 /** "By category": each category's findings merged into one entry per source. */
 export const groupByCategory = (results: CategoryResult[]): { category: Category; entries: SourceEntry[] }[] =>
   results.map(({ category, findings }) => ({

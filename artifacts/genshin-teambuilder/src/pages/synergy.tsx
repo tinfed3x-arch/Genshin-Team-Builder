@@ -41,6 +41,8 @@ import { UTILITY_KINDS, DEFAULT_UTILITY, findFoodBuffs, type FoodFinding, AMPLIF
   type Hit,
   findSynergies,
   groupByCategory,
+  poolsBySource,
+  type Category,
   groupBySource,
   getCharacterElement,
   getHits,
@@ -154,10 +156,13 @@ function SourceRow({
   entry,
   needs,
   showCategories,
+  also,
 }: {
   entry: SourceEntry;
   needs?: string | null;
   showCategories?: boolean;
+  /** What this source also gives in other pools (pool view). */
+  also?: { category: Category; labels: string[] }[];
 }) {
   const [open, setOpen] = React.useState(false);
   return (
@@ -191,13 +196,23 @@ function SourceRow({
                   {talentTag(part)}
                 </Badge>
                 {part.labels.map((l) => (
-                  <Badge key={l} variant="secondary" className="text-[11px] px-1.5 py-0 font-normal">
+                  <Badge key={l} variant="secondary" className="max-w-full whitespace-normal break-words text-left text-[11px] px-1.5 py-0 font-normal">
                     {l}
                   </Badge>
                 ))}
               </div>
             ))}
           </div>
+          {also && also.length > 0 && (
+            <p
+              className="mt-1 text-[11px] text-muted-foreground/70"
+              title="Also helps this hit in other pools, so it's worth more than this card alone shows."
+              data-testid="source-also"
+            >
+              <span className="font-medium">Also:</span>{" "}
+              {also.map((a) => `${CATEGORY_INFO[a.category].title} · ${a.labels.join(", ")}`).join("  |  ")}
+            </p>
+          )}
           {needs && <p className="mt-1 text-[11px] text-muted-foreground">{needs}</p>}
         </div>
         <ChevronDown
@@ -687,7 +702,9 @@ export default function Synergy() {
               </Card>
             )}
             {saved.view === "category"
-              ? groupByCategory(results).map(({ category, entries }) => (
+              ? (() => {
+                  const pools = poolsBySource(results);
+                  return groupByCategory(results).map(({ category, entries }) => (
                   <ResultCard
                     key={category}
                     title={CATEGORY_INFO[category].title}
@@ -699,10 +716,12 @@ export default function Synergy() {
                         key={`${e.sourceType}|${e.source}`}
                         entry={e}
                         needs={teamNeeds(e, saved.target, targetElement)}
+                        also={(pools.get(`${e.sourceType}|${e.source}`) ?? []).filter((p) => p.category !== category)}
                       />
                     ))}
                   </ResultCard>
-                ))
+                  ));
+                })()
               : (() => {
                   const bySource = groupBySource(results);
                   return SOURCE_SECTIONS.filter((sec) => bySource[sec.type].length).map((sec) => (
