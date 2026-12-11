@@ -82,6 +82,8 @@ type Saved = {
   manekinElement: string;
   /** Element icons at the top: show only teammates of these elements (empty = all). */
   elements: DamageElement[];
+  /** Result cards the user has collapsed (pool or section keys). */
+  collapsed: string[];
 };
 
 const DEFAULTS: Saved = {
@@ -99,6 +101,7 @@ const DEFAULTS: Saved = {
   ownedOnly: false,
   manekinElement: "Anemo",
   elements: [],
+  collapsed: [],
 };
 
 const loadSaved = (): Saved => {
@@ -325,26 +328,43 @@ function ResultCard({
   title,
   hint,
   count,
+  open,
+  onToggle,
+  testId,
   children,
 }: {
   title: string;
   hint: string;
   count: number;
+  open: boolean;
+  onToggle: () => void;
+  testId: string;
   children: React.ReactNode;
 }) {
   return (
     <Card className="bg-card border-card-border shadow-lg">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-baseline justify-between gap-3 text-lg">
-          <span title={hint}>{title}</span>
-          <span className="text-xs font-normal text-muted-foreground">
+      <CardHeader className="p-0">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          className={cn("flex w-full items-center justify-between gap-3 rounded-xl p-6 text-left", open && "pb-3")}
+          data-testid={testId}
+        >
+          <CardTitle className="text-lg" title={hint}>
+            {title}
+          </CardTitle>
+          <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
             {count} source{count === 1 ? "" : "s"}
+            <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} aria-hidden />
           </span>
-        </CardTitle>
+        </button>
       </CardHeader>
-      <CardContent>
-        <ul className="grid grid-cols-[minmax(0,1fr)] items-start gap-2 md:grid-cols-2">{children}</ul>
-      </CardContent>
+      {open && (
+        <CardContent>
+          <ul className="grid grid-cols-[minmax(0,1fr)] items-start gap-2 md:grid-cols-2">{children}</ul>
+        </CardContent>
+      )}
     </Card>
   );
 }
@@ -472,6 +492,18 @@ export default function Synergy() {
       }))
       .filter((r) => r.findings.length);
   }, [results, foods, saved.view, saved.includeFood, saved.includeCharacters, elementSet, elementFiltering]);
+
+  const collapsed = React.useMemo(() => new Set(saved.collapsed), [saved.collapsed]);
+  const toggleCard = (key: string) =>
+    update({ collapsed: collapsed.has(key) ? saved.collapsed.filter((k) => k !== key) : [...saved.collapsed, key] });
+  // Keys of the cards on screen, for Collapse all / Expand all.
+  const cardKeys =
+    saved.view === "category"
+      ? shown.map((r) => r.category as string)
+      : shown.some((r) => r.findings.length)
+        ? ["source:character"]
+        : [];
+  const allCollapsed = cardKeys.length > 0 && cardKeys.every((k) => collapsed.has(k));
 
   return (
     <div className="relative isolate min-h-[100dvh] w-full overflow-hidden p-4 md:p-8">
@@ -765,6 +797,21 @@ export default function Synergy() {
                 <span className="text-xs text-muted-foreground">Characters only</span>
               )}
               <div className="flex items-center gap-2" role="group" aria-label="Group results">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-7 px-2 text-xs"
+                  onClick={() =>
+                    update({
+                      collapsed: allCollapsed
+                        ? saved.collapsed.filter((k) => !cardKeys.includes(k))
+                        : [...new Set([...saved.collapsed, ...cardKeys])],
+                    })
+                  }
+                  data-testid="synergy-collapse-all"
+                >
+                  {allCollapsed ? "Expand all" : "Collapse all"}
+                </Button>
                 <span className="text-xs text-muted-foreground">Group by</span>
                 {(
                   [
@@ -809,6 +856,9 @@ export default function Synergy() {
                     title={CATEGORY_INFO[category].title}
                     hint={CATEGORY_INFO[category].hint}
                     count={entries.length}
+                    open={!collapsed.has(category)}
+                    onToggle={() => toggleCard(category)}
+                    testId={`synergy-card-${category}`}
                   >
                     {entries.map((e) => (
                       <SourceRow
@@ -825,7 +875,15 @@ export default function Synergy() {
               : (() => {
                   const bySource = groupBySource(shown);
                   return SOURCE_SECTIONS.filter((sec) => bySource[sec.type].length).map((sec) => (
-                    <ResultCard key={sec.type} title={sec.title} hint={sec.hint} count={bySource[sec.type].length}>
+                    <ResultCard
+                      key={sec.type}
+                      title={sec.title}
+                      hint={sec.hint}
+                      count={bySource[sec.type].length}
+                      open={!collapsed.has(`source:${sec.type}`)}
+                      onToggle={() => toggleCard(`source:${sec.type}`)}
+                      testId={`synergy-card-source-${sec.type}`}
+                    >
                       {bySource[sec.type].map((e) => (
                         <SourceRow
                           key={`${e.sourceType}|${e.source}`}
