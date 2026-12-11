@@ -16,8 +16,9 @@ export function GettingStarted({ onStart }: { onStart: () => void }) {
           <h2 className="font-semibold">Plan a team</h2>
         </div>
         <p className="flex-1 text-sm text-muted-foreground">
-          Pick four characters with their weapons, artifacts and constellations. See resonances, which Lunar or
-          Stellar reactions the team can trigger, and share or save the build.
+          Pick four characters with their weapons, artifacts and constellations. The pickers filter by element,
+          weapon type, region, reaction, Moonsign, Hexerei and more. See resonances and which Lunar or Stellar
+          reactions the team can trigger, then share or save the build.
         </p>
         <Button onClick={onStart} data-testid="start-team">
           Pick the first character
@@ -45,8 +46,8 @@ export function GettingStarted({ onStart }: { onStart: () => void }) {
         </div>
         <p className="flex-1 text-sm text-muted-foreground">
           {hasInventory
-            ? `${ownedChars.size} characters and ${ownedWeapons.size} weapons saved. Synergy results can be limited to what you own.`
-            : "Scan screenshots of your character and weapon screens, or import a GOOD file, so suggestions only use what you own."}
+            ? `${ownedChars.size} characters and ${ownedWeapons.size} weapons saved. Use "Owned only" in the character and weapon pickers, and in the Synergy Finder, to see just what you have.`
+            : "Scan screenshots of your character and weapon screens, or import a GOOD file. Then \"Owned only\" in the pickers and the Synergy Finder shows just what you have."}
         </p>
         <Button asChild variant="outline">
           <Link href="/inventory" data-testid="start-inventory">
