@@ -336,12 +336,11 @@ function ResultCard({
     <Card className="bg-card border-card-border shadow-lg">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-baseline justify-between gap-3 text-lg">
-          <span>{title}</span>
+          <span title={hint}>{title}</span>
           <span className="text-xs font-normal text-muted-foreground">
             {count} source{count === 1 ? "" : "s"}
           </span>
         </CardTitle>
-        <p className="text-xs text-muted-foreground">{hint}</p>
       </CardHeader>
       <CardContent>
         <ul className="grid grid-cols-[minmax(0,1fr)] items-start gap-2 md:grid-cols-2">{children}</ul>
@@ -490,8 +489,7 @@ export default function Synergy() {
               Synergy Finder
             </h1>
             <p className="text-muted-foreground text-sm md:text-base">
-              Pick a character and the hit you're building around to see which teammates, weapons,
-              artifact sets and team bonuses buff it.
+              Find what buffs a character's hit.
             </p>
           </div>
           <ElementFilter value={saved.elements} onChange={(elements) => update({ elements })} />
@@ -528,10 +526,6 @@ export default function Synergy() {
                         ))}
                       </SelectContent>
                     </Select>
-                    <p className="text-[11px] text-muted-foreground">
-                      Matches your Traveler's element in game. Their Normal, Charged and Plunging Attacks
-                      take this element for a while after their Skill; set "Element" below for those.
-                    </p>
                   </div>
                 )}
                 {saved.target && hits.length === 0 && (
@@ -613,14 +607,10 @@ export default function Synergy() {
                       </div>
                     )}
                     {canBeOffField && (
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <Label htmlFor="synergy-off-field">Lands while this character is off-field</Label>
-                          <p className="text-[11px] text-muted-foreground">
-                            Turn on for hits that keep going after you swap out (Oz, Pyronado, Rain Swords). Off-field
-                            hits get buffs like Lohen's but lose ones for the on-field character, like Yelan's.
-                          </p>
-                        </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <Label htmlFor="synergy-off-field" title="e.g. Oz, Pyronado, Rain Swords">
+                          Lands while off-field
+                        </Label>
                         <Switch
                           id="synergy-off-field"
                           checked={offField}
@@ -634,8 +624,14 @@ export default function Synergy() {
                       {hit.scalings.map((s) => (
                         <Badge key={s} variant="secondary">
                           Scales on {STAT_LABEL[s]}
+                          {s === "eleMas" && hit.amplify ? ` + ${reactionLabel(hit.amplify)}` : ""}
                         </Badge>
                       ))}
+                      {hit.amplify && !hit.scalings.includes("eleMas") && (
+                        <Badge variant="secondary" data-testid="synergy-amplify-scaling">
+                          Scales on Elemental Mastery ({reactionLabel(hit.amplify)})
+                        </Badge>
+                      )}
                       <Badge
                         variant="outline"
                         style={{ borderColor: elementColor(hit.element), color: elementColor(hit.element) }}
@@ -662,11 +658,6 @@ export default function Synergy() {
                         </p>
                       ) : null;
                     })}
-                    <p className="text-[11px] text-muted-foreground">
-                      {hit.triggered
-                        ? "Reaction DMG this character triggers: only EM and that reaction's own bonuses count."
-                        : 'Change "Counts as" or "Element" when a kit converts the hit, e.g. an infused Normal Attack. Pick a Reaction to include Vaporize / Melt / Aggravate / Spread bonuses; Swirl, Overloaded, Bloom and the rest are listed as their own hits under Reactions.'}
-                    </p>
                   </>
                 )}
               </CardContent>
@@ -700,9 +691,7 @@ export default function Synergy() {
                   {
                     id: "owned",
                     label: "Only my inventory",
-                    hint: hasInventory
-                      ? "Uses your owned characters, their constellations, and owned weapons."
-                      : "Mark characters in My Inventory to use this.",
+                    hint: hasInventory ? null : "Mark characters in My Inventory first.",
                     checked: ownedOnly,
                     disabled: !hasInventory,
                     set: (v: boolean) => update({ ownedOnly: v }),
@@ -710,7 +699,7 @@ export default function Synergy() {
                   {
                     id: "own",
                     label: "Own kit",
-                    hint: "What this character's own talents already add to each pool. Uses their saved constellation if you own them, otherwise the constellation filter above.",
+                    hint: null,
                     checked: saved.includeOwn,
                     set: (v: boolean) => update({ includeOwn: v }),
                   },
@@ -738,8 +727,7 @@ export default function Synergy() {
               <div className="flex flex-wrap items-center justify-between gap-2">
               {elementFiltering ? (
                 <span className="text-xs text-muted-foreground" data-testid="synergy-element-note">
-                  {saved.elements.map((e) => ELEMENT_LABEL[e]).join(", ")} teammates only. Weapons, artifacts, food and
-                  team bonuses are hidden; clear the element icons to see them.
+                  {saved.elements.map((e) => ELEMENT_LABEL[e]).join(", ")} teammates only
                 </span>
               ) : saved.view === "category" ? (
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Show sources">
@@ -774,7 +762,7 @@ export default function Synergy() {
                   ))}
                 </div>
               ) : (
-                <span className="text-xs text-muted-foreground">Characters only. Switch to Formula pool for weapons, artifacts and food.</span>
+                <span className="text-xs text-muted-foreground">Characters only</span>
               )}
               <div className="flex items-center gap-2" role="group" aria-label="Group results">
                 <span className="text-xs text-muted-foreground">Group by</span>
@@ -851,12 +839,11 @@ export default function Synergy() {
                   ));
                 })()}
             <p className="text-[11px] text-muted-foreground">
-              Buff data from{" "}
+              Buff data:{" "}
               <a className="underline" href={GO_SOURCE.repo} target="_blank" rel="noreferrer">
                 Genshin Optimizer
               </a>{" "}
-              (MIT), snapshot {GO_SOURCE.commit.slice(0, 7)} from {GO_SOURCE.commitDate.slice(0, 10)}. Lists
-              which stats each source buffs; check the text for conditions and values.
+              (MIT), {GO_SOURCE.commit.slice(0, 7)}, {GO_SOURCE.commitDate.slice(0, 10)}
             </p>
           </div>
         </div>

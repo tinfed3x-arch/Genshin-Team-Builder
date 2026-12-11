@@ -334,7 +334,7 @@ export type GoBuff = {
   field?: "off" | "on" | "grant";
 };
 
-const GRANT_LABEL = "Given while on-field, before swapping out";
+const GRANT_LABEL = "If gained before swapping out";
 
 export type BuffRequirement = {
   elements?: string[];
@@ -485,7 +485,6 @@ export type Category =
   | "def"
   | "res"
   | "amplify"
-  | "additive"
   | "reaction"
   | "energy"
   | "utility";
@@ -499,11 +498,7 @@ export const CATEGORY_INFO: Record<Category, { title: string; hint: string }> = 
   crit: { title: "CRIT", hint: "CRIT Rate and CRIT DMG." },
   def: { title: "Enemy DEF", hint: "DEF reduction and DEF ignore." },
   res: { title: "Enemy RES", hint: "RES shred for this hit's element." },
-  amplify: { title: "Amplifying reaction", hint: "Vaporize / Melt multiplier: EM and the reaction's DMG bonus." },
-  additive: {
-    title: "Aggravate / Spread",
-    hint: "Flat DMG the reaction adds to this hit's base: character level, EM and the reaction's DMG bonus. DMG%, CRIT and RES then apply to it like the rest.",
-  },
+  amplify: { title: "Vaporize / Melt", hint: "The reaction's own multiplier: EM and its DMG bonus." },
   reaction: {
     title: "Reaction DMG",
     hint: "This hit's own formula: level, EM and the reaction's bonuses. ATK and DMG% don't apply.",
@@ -518,7 +513,6 @@ export const CATEGORY_ORDER: Category[] = [
   "def",
   "res",
   "amplify",
-  "additive",
   "reaction",
   "energy",
   "utility",
@@ -626,7 +620,7 @@ export const utilityKind = (stat: string): UtilityKind => {
 export type Classified = { category: Category; label: string; relevant: boolean };
 type RawClassified = { category: StatKind; label: string; relevant: boolean };
 
-const ADDITIVE = new Set(["aggravate", "spread"]);
+const MULTIPLYING = new Set(["vaporize", "melt"]);
 
 /** Which formula pool a classified stat lands in for this hit. */
 const toPool = (c: RawClassified, stat: string, hit: Hit): Classified => {
@@ -643,9 +637,9 @@ const toPool = (c: RawClassified, stat: string, hit: Hit): Classified => {
       return pool(/enemyRes_$/.test(stat) ? "res" : "def");
     case "reaction":
       if (hit.reactions?.length) return pool("reaction");
-      // An ordinary hit's own reaction: Aggravate / Spread add flat DMG,
-      // Vaporize / Melt multiply.
-      return pool(hit.amplify && ADDITIVE.has(hit.amplify) ? "additive" : "amplify");
+      // An ordinary hit's picked reaction, as the formula groups it: Aggravate
+      // / Spread add flat DMG to the base, Vaporize / Melt are a multiplier.
+      return pool(hit.amplify && MULTIPLYING.has(hit.amplify) ? "amplify" : "base");
     default:
       return pool(c.category);
   }
@@ -896,10 +890,9 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
       continue;
     }
     add(b, c, own);
-    // EM also feeds the hit's Vaporize / Melt / Aggravate / Spread, even when
-    // the hit already scales on it.
-    if (b.stat === "eleMas" && c.category === "base" && hit.amplify && !hit.reactions?.length)
-      add(b, { category: ADDITIVE.has(hit.amplify) ? "additive" : "amplify", label: c.label, relevant: true }, own);
+    // EM a hit scales on also feeds its Vaporize / Melt multiplier.
+    if (b.stat === "eleMas" && c.category === "base" && hit.amplify && MULTIPLYING.has(hit.amplify) && !hit.reactions?.length)
+      add(b, { ...c, category: "amplify" }, own);
   }
   const damageSources = new Set<string>();
   for (const [category, byKey] of groups)
