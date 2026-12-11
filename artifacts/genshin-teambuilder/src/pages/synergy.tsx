@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { RichPickerDialog } from "@/components/RichPickerDialog";
+import { AddToTeamMenu } from "@/components/AddToTeamMenu";
 import { cn } from "@/lib/utils";
 import {
   ELEMENT_COLORS,
@@ -166,11 +167,13 @@ const teamNeeds = (f: { sourceType: SourceType; source: string }, target: string
 
 function SourceRow({
   entry,
+  target,
   needs,
   showCategories,
   also,
 }: {
   entry: SourceEntry;
+  target: string | null;
   needs?: string | null;
   showCategories?: boolean;
   /** What this source also gives in other pools (pool view). */
@@ -179,10 +182,11 @@ function SourceRow({
   const [open, setOpen] = React.useState(false);
   return (
     <li className="rounded-md border border-border/50 bg-background/40">
+      <div className="flex items-start">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-start gap-3 p-2 text-left"
+        className="flex min-w-0 flex-1 items-start gap-3 p-2 text-left"
         aria-expanded={open}
         data-testid={`source-${entry.source}`}
       >
@@ -232,6 +236,12 @@ function SourceRow({
           aria-hidden
         />
       </button>
+      {!entry.own && (entry.sourceType === "character" || entry.sourceType === "weapon" || entry.sourceType === "artifact") && (
+        <div className="py-1.5 pr-1.5">
+          <AddToTeamMenu kind={entry.sourceType} name={entry.source} target={target} />
+        </div>
+      )}
+      </div>
       {open && (
         <div className="space-y-2 border-t border-border/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground whitespace-pre-line">
           {entry.parts.map((part) => {
@@ -432,6 +442,7 @@ export default function Synergy() {
                   placeholder="Choose a character"
                   testId="synergy-target"
                 />
+                {saved.target && <AddToTeamMenu kind="character" name={saved.target} target={saved.target} variant="button" />}
                 {targetIsManekin && (
                   <div className="space-y-1.5">
                     <Label>Manekin element</Label>
@@ -723,6 +734,7 @@ export default function Synergy() {
                       <SourceRow
                         key={`${e.sourceType}|${e.source}`}
                         entry={e}
+                        target={saved.target}
                         needs={teamNeeds(e, saved.target, targetElement)}
                         also={(pools.get(`${e.sourceType}|${e.source}`) ?? []).filter((p) => p.category !== category)}
                       />
@@ -738,6 +750,7 @@ export default function Synergy() {
                         <SourceRow
                           key={`${e.sourceType}|${e.source}`}
                           entry={e}
+                          target={saved.target}
                           needs={teamNeeds(e, saved.target, targetElement)}
                           showCategories
                         />

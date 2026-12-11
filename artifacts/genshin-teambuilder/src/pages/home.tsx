@@ -1,30 +1,33 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import CharacterSlot from "@/components/CharacterSlot";
 import TeamToolbar from "@/components/TeamToolbar";
 import { TeamCheck } from "@/components/TeamCheck";
 import { GettingStarted } from "@/components/GettingStarted";
-import {
-  type TeamState,
-  type SlotState,
-  defaultTeam,
-} from "@/lib/teamState";
+import { type SlotState } from "@/lib/teamState";
+import { setCurrentTeam, useCurrentTeam } from "@/lib/currentTeam";
 import { decodeShareHash } from "@/lib/shareCode";
 import { getTeamTravelerElement } from "@/lib/manekin";
 
 const mondstadtBackground = `${import.meta.env.BASE_URL}images/mondstadt-aerial.jpg`;
 
 export default function Home() {
-  const [team, setTeam] = useState<TeamState>(defaultTeam);
+  // The team is shared with the Synergy Finder and kept across visits.
+  const team = useCurrentTeam();
+  const setTeam = setCurrentTeam;
 
+  // A share link replaces the current team once, then leaves the address
+  // so a reload doesn't undo edits made since.
   useEffect(() => {
     const decoded = decodeShareHash(window.location.hash);
-    if (decoded) setTeam(decoded);
+    if (!decoded) return;
+    setTeam(decoded);
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
   }, []);
 
   const updateSlot = (index: number, updater: (prev: SlotState) => SlotState) => {
     setTeam((prev) => {
-      const next = [...prev] as TeamState;
+      const next = [...prev] as typeof prev;
       next[index] = updater(prev[index]);
       return next;
     });

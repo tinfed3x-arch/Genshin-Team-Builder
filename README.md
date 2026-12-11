@@ -13,6 +13,9 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
 - Team check: Elemental Resonances, Moonsign / Hexerei, and which Lunar or
   Stellar reactions the team can trigger (or which enabler it's missing).
   Each filled slot links to the Synergy Finder for that character.
+- The Synergy Finder works on the same team: add a teammate to a slot, or
+  equip a weapon or artifact set on a team member, straight from the results.
+  The team is kept between pages and visits.
 - Four character slots with element, weapon, rarity, ascension stat, talents,
   and constellation details.
 - Valid artifact mainstats per slot (sands / goblet / circlet).
