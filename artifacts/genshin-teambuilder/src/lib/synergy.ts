@@ -279,7 +279,7 @@ export const getHits = (character: string, elementOverride?: DamageElement | nul
 // Buff side
 // ---------------------------------------------------------------------------
 
-export type SourceType = "character" | "weapon" | "artifact" | "team";
+export type SourceType = "character" | "weapon" | "artifact" | "team" | "food";
 export type GoBuff = {
   sourceType: SourceType;
   source: string;
@@ -866,7 +866,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
       finding.labels.push(HEXEREI_BONUS_LABEL);
     if (b.secretRite === "bonus" && !finding.labels.includes(SECRET_RITE_LABEL)) finding.labels.push(SECRET_RITE_LABEL);
   }
-  const typeOrder: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3 };
+  const typeOrder: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3, food: 4 };
   return CATEGORY_ORDER.filter((c) => groups.has(c)).map((category) => ({
     category,
     findings: [...groups.get(category)!.values()].sort(
@@ -895,7 +895,7 @@ export type SourceEntry = {
   own?: boolean;
 };
 
-const TYPE_ORDER: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3 };
+const TYPE_ORDER: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3, food: 4 };
 const TALENT_ORDER = ["kit", "auto", "skill", "burst", "passive1", "passive2", "passive3", "lockedPassive", "weapon", "set2", "set4"];
 const talentRank = (f: Finding) => (f.constellation ?? 0) * 100 + Math.max(0, TALENT_ORDER.indexOf(f.talent));
 
@@ -973,7 +973,7 @@ export const groupBySource = (results: CategoryResult[]): Record<SourceType, Sou
       minConstellation(a) - minConstellation(b) ||
       a.source.localeCompare(b.source),
   );
-  const out: Record<SourceType, SourceEntry[]> = { team: [], character: [], weapon: [], artifact: [] };
+  const out: Record<SourceType, SourceEntry[]> = { team: [], character: [], weapon: [], artifact: [], food: [] };
   for (const e of entries) out[e.sourceType].push(e);
   return out;
 };
@@ -992,6 +992,7 @@ const GO_TALENT_TO_DB: Record<string, string> = {
 };
 
 export const talentTag = (ref: SourceRef): string => {
+  if (ref.sourceType === "food") return "Food";
   if (ref.sourceType === "weapon") return ref.self ? "Wielder only" : "Weapon";
   if (ref.sourceType === "artifact")
     return `${ref.talent === "set2" ? "2-piece" : "4-piece"}${ref.self ? " · wearer only" : ""}`;
@@ -1021,6 +1022,15 @@ export const sourceText = (ref: SourceRef): { title: string; text: string } | nu
 };
 
 const rawSourceText = (ref: SourceRef): { title: string; text: string } | null => {
+  if (ref.sourceType === "food") {
+    const f = FOOD_BY_SOURCE.get(ref.source);
+    return f
+      ? {
+          title: f.effect,
+          text: `Party buff from any of: ${f.dishes.join(", ")}. Only one dish of this kind is active at a time.`,
+        }
+      : null;
+  }
   if (ref.sourceType === "team") {
     const t = getTeamBonus(ref.source);
     return t ? { title: "Effect", text: t.description } : null;
@@ -1059,7 +1069,30 @@ export type FoodFinding = {
   /** "ATK +372, CRIT Rate +12%" for the stats that help this hit. */
   effect: string;
   labels: string[];
+  /** The pool each label lands in. */
+  categories: Category[];
   dishes: string[];
+};
+
+// Food findings by their card name, for the expanded text.
+const FOOD_BY_SOURCE = new Map<string, FoodFinding>();
+const foodSourceName = (f: FoodFinding) => (f.dishes.length > 1 ? `${f.dishes[0]} +${f.dishes.length - 1} more` : f.dishes[0]);
+
+/** Adds food to the results as sources, each stat in its own pool. */
+export const withFood = (results: CategoryResult[], foods: FoodFinding[]): CategoryResult[] => {
+  const byCategory = new Map(results.map((r) => [r.category, [...r.findings]]));
+  for (const f of foods) {
+    const source = foodSourceName(f);
+    FOOD_BY_SOURCE.set(source, f);
+    const labelsByCategory = new Map<Category, string[]>();
+    f.labels.forEach((l, i) => labelsByCategory.set(f.categories[i], [...(labelsByCategory.get(f.categories[i]) ?? []), l]));
+    for (const [category, labels] of labelsByCategory) {
+      const list = byCategory.get(category) ?? [];
+      list.push({ sourceType: "food", source, talent: "food", constellation: null, labels });
+      byCategory.set(category, list);
+    }
+  }
+  return CATEGORY_ORDER.filter((c) => byCategory.has(c)).map((category) => ({ category, findings: byCategory.get(category)! }));
 };
 
 /**
@@ -1071,13 +1104,13 @@ export const findFoodBuffs = (hit: Hit, utility: ReadonlySet<string>): FoodFindi
   type Entry = FoodFinding & { score: number; values: Map<string, number> };
   const byEffect = new Map<string, Entry>();
   for (const f of getFoods()) {
-    const parts: { label: string; text: string; value: number }[] = [];
+    const parts: { label: string; text: string; value: number; category: Category }[] = [];
     for (const e of f.effects) {
       const c = classify(e.stat, hit);
       if (!c.relevant || ((c.category === "utility" || c.category === "energy") && !utility.has(utilityKind(e.stat))))
         continue;
       const label = e.stat === "atk" || e.stat === "def" ? STAT_LABEL[e.stat as ScalingStat] : c.label;
-      parts.push({ label, text: `${label.replace(/%$/, "")} +${e.value}${e.pct ? "%" : ""}`, value: e.value });
+      parts.push({ label, text: `${label.replace(/%$/, "")} +${e.value}${e.pct ? "%" : ""}`, value: e.value, category: c.category });
     }
     if (!parts.length) continue;
     const effect = parts.map((p) => p.text).join(", ");
@@ -1088,6 +1121,7 @@ export const findFoodBuffs = (hit: Hit, utility: ReadonlySet<string>): FoodFindi
         (entry = {
           effect,
           labels: parts.map((p) => p.label),
+          categories: parts.map((p) => p.category),
           dishes: [],
           score: 0,
           values: new Map(parts.map((p) => [p.label, p.value])),

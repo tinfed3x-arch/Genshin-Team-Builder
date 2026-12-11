@@ -48,7 +48,9 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   (flat Energy restores such as Raiden's burst or Scholar, Raiden C6's
   Burst CD cut, Wriothesley C4's ATK SPD, Kachina C4's DEF) are added by
   hand from the game text in `scripts/sync-go-data.mjs`.
-  Group results by formula pool or by teammate (one card per character with
+  Group results by formula pool (characters, weapons, artifact sets, food
+  and team bonuses, each switchable, with food dishes placed in the pools
+  their stats belong to) or by teammate (characters only) (one card per character with
   everything they give the hit, broadest first).
   Filters for teammate constellations and your inventory. Kits that infuse
   their own attacks (Arlecchino, Yoimiya, Navia...) default to their element.

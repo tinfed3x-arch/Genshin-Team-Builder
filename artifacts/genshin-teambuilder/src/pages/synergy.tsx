@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "wouter";
-import { ChevronDown, Moon, Zap } from "lucide-react";
+import { ChevronDown, Moon, UtensilsCrossed, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -25,7 +25,7 @@ import {
   getWeaponIcon,
 } from "@/lib/genshin";
 import { getCharacterConstellation, useInventory } from "@/lib/inventory";
-import { UTILITY_KINDS, DEFAULT_UTILITY, findFoodBuffs, type FoodFinding, AMPLIFY_OPTIONS, type AmplifyReaction, reactionLabel,
+import { UTILITY_KINDS, DEFAULT_UTILITY, findFoodBuffs, AMPLIFY_OPTIONS, type AmplifyReaction, reactionLabel,
   ATTACK_TYPES,
   ATTACK_TYPE_LABEL,
   CATEGORY_INFO,
@@ -42,6 +42,7 @@ import { UTILITY_KINDS, DEFAULT_UTILITY, findFoodBuffs, type FoodFinding, AMPLIF
   findSynergies,
   groupByCategory,
   poolsBySource,
+  withFood,
   type Category,
   groupBySource,
   getCharacterElement,
@@ -66,6 +67,9 @@ type Saved = {
   /** Old on/off switch for all utility buffs; read once to seed `utility`. */
   showUtility?: boolean;
   includeTeam: boolean;
+  /** Pool view: show teammates' buffs, and food. */
+  includeCharacters: boolean;
+  includeFood: boolean;
   /** Show what the target's own kit gives them. */
   includeOwn: boolean;
   /** Results grouped by damage-formula pool, or by teammate / source. */
@@ -83,6 +87,8 @@ const DEFAULTS: Saved = {
   includeArtifacts: true,
   utility: DEFAULT_UTILITY,
   includeTeam: true,
+  includeCharacters: true,
+  includeFood: true,
   includeOwn: true,
   view: "category",
   maxConstellation: 0,
@@ -112,6 +118,12 @@ const hitLabel = (h: Hit) =>
   `${h.talentName} · ${h.label} (${h.triggered ? "Level + Elemental Mastery" : h.scalings.map((s) => STAT_LABEL[s]).join(" + ")})`;
 
 function SourceIcon({ f }: { f: { sourceType: SourceType; source: string } }) {
+  if (f.sourceType === "food")
+    return (
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted/40" aria-hidden>
+        <UtensilsCrossed className="h-5 w-5 text-amber-300" />
+      </div>
+    );
   if (f.sourceType === "team") {
     const t = getTeamBonus(f.source);
     const Icon = t?.id === "moonsign" ? Moon : Zap;
@@ -277,49 +289,6 @@ function ResultCard({
   );
 }
 
-function FoodCard({ foods }: { foods: FoodFinding[] }) {
-  const [open, setOpen] = React.useState(false);
-  return (
-    <Card className="bg-card border-card-border shadow-lg">
-      <CardHeader className="pb-3">
-        <button
-          type="button"
-          className="flex w-full items-baseline justify-between gap-3 text-left"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          data-testid="synergy-food-toggle"
-        >
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <ChevronDown className={`h-4 w-4 transition-transform ${open ? "" : "-rotate-90"}`} aria-hidden />
-            Food
-          </CardTitle>
-          <span className="text-xs font-normal text-muted-foreground">
-            {foods.length} effect{foods.length === 1 ? "" : "s"}
-          </span>
-        </button>
-        <p className="text-xs text-muted-foreground">
-          Dishes whose party buff helps this hit, at Delicious quality. Potions aren't in the game data this app uses.
-        </p>
-      </CardHeader>
-      {open && (
-        <CardContent>
-          <ul className="grid grid-cols-[minmax(0,1fr)] items-start gap-2 md:grid-cols-2">
-            {foods.map((f) => (
-              <li key={f.effect} className="rounded-md border border-border/60 bg-muted/20 p-2.5">
-                <div className="text-sm font-medium">{f.effect}</div>
-                <div className="mt-1 text-xs text-muted-foreground">
-                  {f.dishes.slice(0, 4).join(", ")}
-                  {f.dishes.length > 4 ? ` and ${f.dishes.length - 4} more` : ""}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      )}
-    </Card>
-  );
-}
-
 export default function Synergy() {
   const [saved, setSaved] = React.useState<Saved>(loadSaved);
   const update = (patch: Partial<Saved>) => setSaved((s) => ({ ...s, ...patch }));
@@ -399,6 +368,21 @@ export default function Synergy() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [saved.target, utilitySet, hit?.id, hit?.element, hit?.attackType, hit?.amplify],
   );
+
+  // Pool view: every source type, each switchable. Teammate view: characters only.
+  const shown = React.useMemo(() => {
+    if (saved.view === "source")
+      return results
+        .map((r) => ({ ...r, findings: r.findings.filter((f) => f.sourceType === "character") }))
+        .filter((r) => r.findings.length);
+    const all = saved.includeFood ? withFood(results, foods) : results;
+    return all
+      .map((r) => ({
+        ...r,
+        findings: r.findings.filter((f) => f.sourceType !== "character" || f.own || saved.includeCharacters),
+      }))
+      .filter((r) => r.findings.length);
+  }, [results, foods, saved.view, saved.includeFood, saved.includeCharacters]);
 
   return (
     <div className="relative isolate min-h-[100dvh] w-full overflow-hidden p-4 md:p-8">
@@ -620,30 +604,11 @@ export default function Synergy() {
                     set: (v: boolean) => update({ ownedOnly: v }),
                   },
                   {
-                    id: "weapons",
-                    label: "Weapons",
-                    checked: saved.includeWeapons,
-                    set: (v: boolean) => update({ includeWeapons: v }),
-                  },
-                  {
-                    id: "artifacts",
-                    label: "Artifact sets",
-                    checked: saved.includeArtifacts,
-                    set: (v: boolean) => update({ includeArtifacts: v }),
-                  },
-                  {
                     id: "own",
                     label: "Own kit",
                     hint: "What this character's own talents already add to each pool. Uses their saved constellation if you own them, otherwise the constellation filter above.",
                     checked: saved.includeOwn,
                     set: (v: boolean) => update({ includeOwn: v }),
-                  },
-                  {
-                    id: "team",
-                    label: "Resonance & team bonuses",
-                    hint: "Elemental Resonance, Moonsign and reaction effects like Superconduct. Each lists what the party needs.",
-                    checked: saved.includeTeam,
-                    set: (v: boolean) => update({ includeTeam: v }),
                   },
                 ].map((s) => (
                   <div key={s.id} className="flex items-start justify-between gap-3">
@@ -666,7 +631,43 @@ export default function Synergy() {
 
           <div className="min-w-0 space-y-4" data-testid="synergy-results">
             {saved.target && results.length > 0 && (
-              <div className="flex items-center justify-end gap-2" role="group" aria-label="Group results">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+              {saved.view === "category" ? (
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Show sources">
+                  <span className="text-xs text-muted-foreground">Show</span>
+                  {(
+                    [
+                      ["includeCharacters", "Characters"],
+                      ["includeWeapons", "Weapons"],
+                      ["includeArtifacts", "Artifacts"],
+                      ["includeFood", "Food"],
+                      ["includeTeam", "Team bonuses"],
+                    ] as const
+                  ).map(([k, label]) => (
+                    <Button
+                      key={k}
+                      size="sm"
+                      variant={saved[k] ? "secondary" : "ghost"}
+                      className={cn("h-7 px-2 text-xs", !saved[k] && "text-muted-foreground line-through")}
+                      aria-pressed={saved[k]}
+                      onClick={() => update({ [k]: !saved[k] })}
+                      data-testid={`synergy-show-${k}`}
+                      title={
+                        k === "includeTeam"
+                          ? "Elemental Resonance, Moonsign and reaction effects like Superconduct"
+                          : k === "includeCharacters"
+                            ? "Teammates' buffs (this character's own kit stays)"
+                            : undefined
+                      }
+                    >
+                      {label}
+                    </Button>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-xs text-muted-foreground">Characters only. Switch to Formula pool for weapons, artifacts and food.</span>
+              )}
+              <div className="flex items-center gap-2" role="group" aria-label="Group results">
                 <span className="text-xs text-muted-foreground">Group by</span>
                 {(
                   [
@@ -686,6 +687,7 @@ export default function Synergy() {
                   </Button>
                 ))}
               </div>
+              </div>
             )}
             {!saved.target && (
               <Card className="bg-card/80 border-card-border">
@@ -694,7 +696,7 @@ export default function Synergy() {
                 </CardContent>
               </Card>
             )}
-            {saved.target && hit && results.length === 0 && (
+            {saved.target && hit && shown.length === 0 && (
               <Card className="bg-card/80 border-card-border">
                 <CardContent className="py-10 text-center text-muted-foreground">
                   No matching buffs with the current filters.
@@ -703,8 +705,8 @@ export default function Synergy() {
             )}
             {saved.view === "category"
               ? (() => {
-                  const pools = poolsBySource(results);
-                  return groupByCategory(results).map(({ category, entries }) => (
+                  const pools = poolsBySource(shown);
+                  return groupByCategory(shown).map(({ category, entries }) => (
                   <ResultCard
                     key={category}
                     title={CATEGORY_INFO[category].title}
@@ -723,7 +725,7 @@ export default function Synergy() {
                   ));
                 })()
               : (() => {
-                  const bySource = groupBySource(results);
+                  const bySource = groupBySource(shown);
                   return SOURCE_SECTIONS.filter((sec) => bySource[sec.type].length).map((sec) => (
                     <ResultCard key={sec.type} title={sec.title} hint={sec.hint} count={bySource[sec.type].length}>
                       {bySource[sec.type].map((e) => (
@@ -737,7 +739,6 @@ export default function Synergy() {
                     </ResultCard>
                   ));
                 })()}
-            {foods.length > 0 && <FoodCard foods={foods} />}
             <p className="text-[11px] text-muted-foreground">
               Buff data from{" "}
               <a className="underline" href={GO_SOURCE.repo} target="_blank" rel="noreferrer">
