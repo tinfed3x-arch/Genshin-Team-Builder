@@ -302,6 +302,22 @@ export type GoBuff = {
    * when the bonus needs it, "bonus" when it only makes the bonus bigger.
    */
   secretRite?: "required" | "bonus";
+  /**
+   * Who gets it, by field position ("active character" = the on-field one):
+   * "off": only a teammate's off-field hits (the source must be on-field, e.g.
+   * Lohen's A4 needs Masterstroke, which ends when he swaps off); "on": only
+   * the on-field character; "grant": given to whoever is on-field when it
+   * triggers, for a set time.
+   */
+  field?: "off" | "on" | "grant";
+};
+
+/** Hits the unit can only deal on-field. */
+const ON_FIELD_ATTACKS: ReadonlySet<AttackType> = new Set(["normal", "charged", "plunging"]);
+const FIELD_LABEL: Record<NonNullable<GoBuff["field"]>, string> = {
+  off: "Off-field hits only",
+  on: "On-field hits only",
+  grant: "Goes to the on-field character",
 };
 
 export type BuffRequirement = {
@@ -840,6 +856,8 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
       if (opts.includeTeam === false) continue;
     } else if (!knownSource(b)) continue;
     if (b.requires && !receives(b.requires)) continue;
+    // Needs the source on-field, so the target must be off-field when it hits.
+    if (b.field === "off" && !own && ON_FIELD_ATTACKS.has(hit.attackType)) continue;
 
     const classified = classify(b.stat, hit, b.variant);
     if (!classified.relevant) continue;
@@ -882,6 +900,9 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     if (b.hexereiBonus && HEXEREI_CHARACTERS.has(target) && !finding.labels.includes(HEXEREI_BONUS_LABEL))
       finding.labels.push(HEXEREI_BONUS_LABEL);
     if (b.secretRite === "bonus" && !finding.labels.includes(SECRET_RITE_LABEL)) finding.labels.push(SECRET_RITE_LABEL);
+    // On-field hits always meet "on" / "grant", so only say it where it matters.
+    const fieldLabel = b.field && !own && !(b.field !== "off" && ON_FIELD_ATTACKS.has(hit.attackType)) ? FIELD_LABEL[b.field] : null;
+    if (fieldLabel && !finding.labels.includes(fieldLabel)) finding.labels.push(fieldLabel);
   }
   const typeOrder: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3, food: 4 };
   return CATEGORY_ORDER.filter((c) => groups.has(c)).map((category) => ({

@@ -1436,7 +1436,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "eleMas",
-   "notSelf": true
+   "notSelf": true,
+   "field": "grant"
   },
   {
    "sourceType": "character",
@@ -1451,35 +1452,40 @@
    "source": "Aino",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "bloom_dmg_"
+   "stat": "bloom_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Aino",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "electrocharged_dmg_"
+   "stat": "electrocharged_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Aino",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "lunarbloom_dmg_"
+   "stat": "lunarbloom_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Aino",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "lunarcharged_dmg_"
+   "stat": "lunarcharged_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Aino",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "lunarcrystallize_dmg_"
+   "stat": "lunarcrystallize_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -1517,21 +1523,24 @@
    "source": "Albedo",
    "talent": "constellation4",
    "constellation": 4,
-   "stat": "plunging_dmg_"
+   "stat": "plunging_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Albedo",
    "talent": "constellation4",
    "constellation": 4,
-   "stat": "plunging_impact_dmg_"
+   "stat": "plunging_impact_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Albedo",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "all_dmg_"
+   "stat": "all_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2070,7 +2079,8 @@
    "source": "Barbara",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "hydro_dmg_"
+   "stat": "hydro_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2215,14 +2225,16 @@
      "claymore",
      "polearm"
     ]
-   }
+   },
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Candace",
    "talent": "burst",
    "constellation": null,
-   "stat": "normalEle_dmg_"
+   "stat": "normalEle_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2319,7 +2331,8 @@
      "pyro",
      "electro"
     ]
-   }
+   },
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2441,7 +2454,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "anemo_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2449,7 +2463,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "cryo_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2457,7 +2472,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "dendro_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2465,7 +2481,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "electro_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2473,7 +2490,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "geo_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2481,7 +2499,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "hydro_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2489,7 +2508,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "pyro_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2697,21 +2717,24 @@
    "source": "Columbina",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "atk"
+   "stat": "atk",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Columbina",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "def"
+   "stat": "def",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Columbina",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "eleMas"
+   "stat": "eleMas",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -2842,14 +2865,16 @@
    "source": "Dahlia",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "atkSPD_"
+   "stat": "atkSPD_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Dahlia",
    "talent": "passive2",
    "constellation": null,
-   "stat": "atkSPD_"
+   "stat": "atkSPD_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -3075,7 +3100,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "burst_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -3091,7 +3117,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "charged_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -3099,7 +3126,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "normal_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -3107,7 +3135,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "plunging_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -3115,7 +3144,8 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "skill_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -3298,7 +3328,8 @@
    "talent": "constellation2",
    "constellation": 2,
    "stat": "cryo_dmgInc",
-   "notSelf": true
+   "notSelf": true,
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -3659,7 +3690,8 @@
    "source": "Ganyu",
    "talent": "passive2",
    "constellation": null,
-   "stat": "cryo_dmg_"
+   "stat": "cryo_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -3710,21 +3742,24 @@
    "source": "Gorou",
    "talent": "skill",
    "constellation": null,
-   "stat": "def"
+   "stat": "def",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Gorou",
    "talent": "skill",
    "constellation": null,
-   "stat": "geo_dmg_"
+   "stat": "geo_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Gorou",
    "talent": "skill",
    "constellation": null,
-   "stat": "interruptionRes"
+   "stat": "interruptionRes",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -3859,21 +3894,24 @@
    "source": "Iansan",
    "talent": "burst",
    "constellation": null,
-   "stat": "atk"
+   "stat": "atk",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Iansan",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "atk_"
+   "stat": "atk_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Iansan",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "all_dmg_"
+   "stat": "all_dmg_",
+   "field": "grant"
   },
   {
    "sourceType": "character",
@@ -3946,21 +3984,24 @@
    "source": "Illuga",
    "talent": "burst",
    "constellation": null,
-   "stat": "geo_dmgInc"
+   "stat": "geo_dmgInc",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Illuga",
    "talent": "burst",
    "constellation": null,
-   "stat": "lunarcrystallize_directDmgInc"
+   "stat": "lunarcrystallize_directDmgInc",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Illuga",
    "talent": "constellation4",
    "constellation": 4,
-   "stat": "def"
+   "stat": "def",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -4012,7 +4053,8 @@
    "source": "Ineffa",
    "talent": "passive2",
    "constellation": null,
-   "stat": "eleMas"
+   "stat": "eleMas",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -4124,7 +4166,8 @@
    "source": "Kachina",
    "talent": "constellation4",
    "constellation": 4,
-   "stat": "def_"
+   "stat": "def_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -4337,7 +4380,8 @@
    "source": "Kaveh",
    "talent": "burst",
    "constellation": null,
-   "stat": "bloom_dmg_"
+   "stat": "bloom_dmg_",
+   "field": "off"
   },
   {
    "sourceType": "character",
@@ -4562,7 +4606,8 @@
    "source": "Kujou Sara",
    "talent": "skill",
    "constellation": null,
-   "stat": "atk"
+   "stat": "atk",
+   "field": "grant"
   },
   {
    "sourceType": "character",
@@ -4862,7 +4907,8 @@
    "source": "Linnea",
    "talent": "constellation4",
    "constellation": 4,
-   "stat": "def_"
+   "stat": "def_",
+   "field": "grant"
   },
   {
    "sourceType": "character",
@@ -4894,7 +4940,8 @@
    "stat": "eleMas",
    "requires": {
     "moonsign": true
-   }
+   },
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -4985,7 +5032,8 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "atk_",
-   "notSelf": true
+   "notSelf": true,
+   "field": "off"
   },
   {
    "sourceType": "character",
@@ -5145,7 +5193,8 @@
    "source": "Mavuika",
    "talent": "passive2",
    "constellation": null,
-   "stat": "all_dmg_"
+   "stat": "all_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -5159,7 +5208,8 @@
    "source": "Mika",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "physical_critDMG_"
+   "stat": "physical_critDMG_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -5180,7 +5230,8 @@
    "source": "Mitya",
    "talent": "constellation1",
    "constellation": 1,
-   "stat": "critDMG_"
+   "stat": "critDMG_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -5424,7 +5475,8 @@
    "source": "Nahida",
    "talent": "passive1",
    "constellation": null,
-   "stat": "eleMas"
+   "stat": "eleMas",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -6010,7 +6062,8 @@
    "source": "Ororon",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "atk_"
+   "stat": "atk_",
+   "field": "grant"
   },
   {
    "sourceType": "character",
@@ -6032,7 +6085,8 @@
    "source": "Prune",
    "talent": "constellation6",
    "constellation": 6,
-   "stat": "atk"
+   "stat": "atk",
+   "field": "grant"
   },
   {
    "sourceType": "character",
@@ -6546,7 +6600,8 @@
    "source": "Shenhe",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "cryo_critDMG_"
+   "stat": "cryo_critDMG_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -6561,7 +6616,8 @@
    "source": "Shenhe",
    "talent": "passive1",
    "constellation": null,
-   "stat": "cryo_dmg_"
+   "stat": "cryo_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -6687,7 +6743,8 @@
    "source": "Sigewinne",
    "talent": "passive1",
    "constellation": null,
-   "stat": "skill_dmgInc"
+   "stat": "skill_dmgInc",
+   "field": "off"
   },
   {
    "sourceType": "character",
@@ -7119,7 +7176,8 @@
    "source": "Traveler (Cryo)",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "eleMas"
+   "stat": "eleMas",
+   "field": "grant"
   },
   {
    "sourceType": "character",
@@ -7242,7 +7300,8 @@
    "source": "Traveler (Dendro)",
    "talent": "passive1",
    "constellation": null,
-   "stat": "eleMas"
+   "stat": "eleMas",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -7329,7 +7388,8 @@
    "source": "Traveler (Pyro)",
    "talent": "constellation1",
    "constellation": 1,
-   "stat": "all_dmg_"
+   "stat": "all_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -7738,21 +7798,24 @@
    "source": "Vodyanitsa",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "cryo_critDMG_"
+   "stat": "cryo_critDMG_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Vodyanitsa",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "hydro_critDMG_"
+   "stat": "hydro_critDMG_",
+   "field": "on"
   },
   {
    "sourceType": "character",
    "source": "Vodyanitsa",
    "talent": "constellation2",
    "constellation": 2,
-   "stat": "stellarswirl_critDMG_"
+   "stat": "stellarswirl_critDMG_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -7972,7 +8035,8 @@
    "source": "Xianyun",
    "talent": "passive2",
    "constellation": null,
-   "stat": "plunging_impact_dmgInc"
+   "stat": "plunging_impact_dmgInc",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -8374,7 +8438,8 @@
    "source": "Yaoyao",
    "talent": "constellation1",
    "constellation": 1,
-   "stat": "dendro_dmg_"
+   "stat": "dendro_dmg_",
+   "field": "grant"
   },
   {
    "sourceType": "character",
@@ -8411,7 +8476,8 @@
    "source": "Yelan",
    "talent": "passive2",
    "constellation": null,
-   "stat": "all_dmg_"
+   "stat": "all_dmg_",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -8601,14 +8667,16 @@
    "source": "Yumemizuki Mizuki",
    "talent": "skill",
    "constellation": null,
-   "stat": "stellarswirl_dmg_"
+   "stat": "stellarswirl_dmg_",
+   "field": "off"
   },
   {
    "sourceType": "character",
    "source": "Yumemizuki Mizuki",
    "talent": "skill",
    "constellation": null,
-   "stat": "swirl_dmg_"
+   "stat": "swirl_dmg_",
+   "field": "off"
   },
   {
    "sourceType": "character",

@@ -547,7 +547,64 @@ const SWIRL_ELEMENT = {
   "Mona|constellation1|swirl_dmg_": "hydro",
 };
 
+// Party buffs tied to who is on-field (kit text says "active character",
+// which means the on-field one, or the source has to stay on-field):
+//   off   - only a teammate's off-field hits get it, because the source must
+//           be on-field (Lohen's A4 needs Masterstroke, which ends when he
+//           swaps off). Left out for Normal / Charged / Plunging hits.
+//   on    - only the on-field character gets it, for as long as they're out.
+//   grant - handed to whoever is on-field when it triggers, for a set time.
+// Keyed source|talent; the source's own self buffs are never marked.
+const FIELD_RULES = {
+  "Lohen|passive2": "off",
+  "Kaveh|burst": "off",
+  "Yumemizuki Mizuki|skill": "off",
+  "Sigewinne|passive1": "off",
+  "Aino|constellation6": "on",
+  "Albedo|constellation4": "on",
+  "Albedo|constellation6": "on",
+  "Barbara|constellation2": "on",
+  "Candace|burst": "on",
+  "Chevreuse|constellation1": "on",
+  "Citlali|constellation1": "on",
+  "Columbina|constellation2": "on",
+  "Dahlia|passive2": "on",
+  "Dahlia|constellation6": "on",
+  "Durin|constellation1": "on",
+  "Escoffier|constellation2": "on",
+  "Ganyu|passive2": "on",
+  "Gorou|skill": "on",
+  "Iansan|burst": "on",
+  "Iansan|constellation2": "on",
+  "Illuga|burst": "on",
+  "Illuga|constellation4": "on",
+  "Ineffa|passive2": "on",
+  "Kachina|constellation4": "on",
+  "Linnea|passive2": "on",
+  "Mavuika|passive2": "on",
+  "Mika|constellation6": "on",
+  "Mitya|constellation1": "on",
+  "Nahida|passive1": "on",
+  "Shenhe|passive1": "on",
+  "Shenhe|constellation2": "on",
+  "Traveler (Dendro)|passive1": "on",
+  "Traveler (Pyro)|constellation1": "on",
+  "Vodyanitsa|constellation2": "on",
+  "Xianyun|passive2": "on",
+  "Yelan|passive2": "on",
+  "Aino|constellation1": "grant",
+  "Iansan|constellation6": "grant",
+  "Kujou Sara|skill": "grant",
+  "Linnea|constellation4": "grant",
+  "Ororon|constellation6": "grant",
+  "Prune|constellation6": "grant",
+  "Traveler (Cryo)|constellation2": "grant",
+  "Yaoyao|constellation1": "grant",
+};
+
 const pushBuff = (b) => {
+  const field = b.sourceType === "character" && !b.self && FIELD_RULES[`${b.source}|${b.talent}`];
+  if (field) b.field = field;
   const swirlEl = SWIRL_ELEMENT[[b.source, b.talent, b.stat].join("|")];
   if (swirlEl) b.variant = swirlEl;
   if (HEXEREI_BONUS_OVERRIDES.has(`${b.source}|${b.talent}`)) b.hexereiBonus = true;
