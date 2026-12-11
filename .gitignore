@@ -50,3 +50,6 @@ Thumbs.db
 
 # Genshin Optimizer checkout used by scripts/sync-go-data.mjs
 .cache
+
+# Claude Code local settings (dev-server launch config)
+.claude/
