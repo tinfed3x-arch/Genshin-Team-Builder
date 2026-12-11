@@ -3096,6 +3096,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Dori",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
    "source": "Durin",
    "talent": "constellation1",
    "constellation": 1,
@@ -3923,6 +3930,14 @@
   },
   {
    "sourceType": "character",
+   "source": "Iansan",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "heals",
+   "field": "on"
+  },
+  {
+   "sourceType": "character",
    "source": "Ifa",
    "talent": "burst",
    "constellation": null,
@@ -4146,6 +4161,13 @@
    "talent": "constellation6",
    "constellation": 6,
    "stat": "dmgRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jean",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -6561,6 +6583,13 @@
   {
    "sourceType": "character",
    "source": "Sayu",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sayu",
    "talent": "skill",
    "constellation": null,
    "stat": "interruptionRes",
@@ -8182,6 +8211,13 @@
    "source": "Xilonen",
    "talent": "constellation6",
    "constellation": 6,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "constellation6",
+   "constellation": 6,
    "stat": "normal_dmgInc",
    "self": true
   },
@@ -8448,6 +8484,14 @@
    "constellation": 4,
    "stat": "eleMas",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Yaoyao",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "heals",
+   "field": "on"
   },
   {
    "sourceType": "character",
@@ -11467,6 +11511,13 @@
    "constellation": null,
    "stat": "lunarcharged_dmg_",
    "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "Prototype Amber",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "weapon",

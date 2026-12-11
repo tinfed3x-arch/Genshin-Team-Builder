@@ -576,6 +576,7 @@ const FIELD_RULES = {
   "Gorou|skill": "on",
   "Iansan|burst": "on",
   "Iansan|constellation2": "on",
+  "Iansan|passive2": "on",
   "Illuga|burst": "on",
   "Illuga|constellation4": "on",
   "Ineffa|passive2": "on",
@@ -592,6 +593,7 @@ const FIELD_RULES = {
   "Vodyanitsa|constellation2": "on",
   "Xianyun|passive2": "on",
   "Yelan|passive2": "on",
+  "Yaoyao|constellation6": "on",
   "Aino|constellation1": "grant",
   "Iansan|constellation6": "grant",
   "Kujou Sara|skill": "grant",
@@ -1100,10 +1102,26 @@ const EXTRA_BUFFS = [
   ["character", "Wriothesley", "constellation4", 4, "atkSPD_"],
   // C4: the active character in the Turbo Drill Field gains up to 20% DEF.
   ["character", "Kachina", "constellation4", 4, "def_"],
+  // Heals GO doesn't model as party buffs.
+  // A4: during Warming Up (after a Nightsoul Burst), heals the active character
+  // for 60% of her ATK when she restores Nightsoul points.
+  ["character", "Iansan", "passive2", null, "heals"],
+  // A1: Normal Attack hits have a 50% chance to heal all party members.
+  ["character", "Jean", "passive1", null, "heals"],
+  // A1: heals all characters for 300 HP when she triggers Swirl while active.
+  ["character", "Sayu", "passive1", null, "heals"],
+  // C6: Normal Attack hits heal all nearby party members for 4% of Dori's Max HP.
+  ["character", "Dori", "constellation6", 6, "heals"],
+  // C6: heals nearby party members for 120% of her DEF every 1.5s.
+  ["character", "Xilonen", "constellation6", 6, "heals"],
+  // C6: restores HP for the active character based on 7.5% of Yaoyao's Max HP.
+  ["character", "Yaoyao", "constellation6", 6, "heals"],
   // 4pc: 2 Energy every 2s for 6s to all party members except the wearer after a Burst.
   ["artifact", "The Exile", "set4", null, "energyRestore"],
   // 4pc: 3 Energy to Bow and Catalyst users on picking up particles.
   ["artifact", "Scholar", "set4", null, "energyRestore", { weapons: ["bow", "catalyst"] }],
+  // Passive: after a Burst, all party members regenerate 4% HP every 2s for 6s.
+  ["weapon", "Prototype Amber", "weapon", null, "heals"],
   // Passive: 6 Energy to the other party members after a Cryo/Hydro-related reaction.
   ["weapon", "Frostbreath", "weapon", null, "energyRestore"],
   // A4: characters healed by Seamless Shields gain Burning/Bloom/Hyperbloom/Burgeon,
