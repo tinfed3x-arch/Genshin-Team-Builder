@@ -528,6 +528,8 @@ const UTILITY_LABEL: Record<string, string> = {
   dmgRed_: "DMG Reduction",
   staminaDec_: "Stamina cost",
   staminaSprintDec_: "Sprint stamina cost",
+  staminaChargedDec_: "Charged Attack stamina cost",
+  staminaGlidingDec_: "Gliding stamina cost",
   moveSPD_: "Move SPD",
   cdRed_: "CD Reduction",
 };
@@ -792,6 +794,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     (!r.nightsoul || hasNightsoul(target)) &&
     (!r.characters || r.characters.includes(target));
   const targetIsTraveler = target.startsWith("Traveler (");
+  const deferred: { b: GoBuff; c: Classified; own: boolean }[] = [];
   for (const b of ALL_BUFFS) {
     const own = b.sourceType === "character" && b.source === target;
     if (own) {
@@ -826,7 +829,21 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     // A bonus that needs Secret Rite says so on its own label.
     const c =
       b.secretRite === "required" ? { ...classified, label: `${classified.label} (needs 2+ Hexerei in party)` } : classified;
-    if ((c.category === "utility" || c.category === "energy") && !opts.utility.has(utilityKind(b.stat))) continue;
+    // An unticked energy / utility kind still shows for a source that already
+    // helps the hit's damage (decided once every buff has been seen).
+    if ((c.category === "utility" || c.category === "energy") && !opts.utility.has(utilityKind(b.stat))) {
+      deferred.push({ b, c, own });
+      continue;
+    }
+    add(b, c, own);
+  }
+  const damageSources = new Set<string>();
+  for (const [category, byKey] of groups)
+    if (category !== "utility" && category !== "energy")
+      for (const f of byKey.values()) damageSources.add(`${f.sourceType}|${f.source}`);
+  for (const { b, c, own } of deferred) if (damageSources.has(`${b.sourceType}|${b.source}`)) add(b, c, own);
+
+  function add(b: GoBuff, c: Classified, own: boolean) {
     let byKey = groups.get(c.category);
     if (!byKey) groups.set(c.category, (byKey = new Map()));
     const key = [b.sourceType, b.source, b.talent, b.self && !own ? "self" : ""].join("|");
