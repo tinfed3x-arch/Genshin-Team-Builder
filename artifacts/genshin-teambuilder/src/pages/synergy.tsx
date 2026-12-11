@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ChevronDown, Moon, UtensilsCrossed, Zap } from "lucide-react";
+import { ChevronDown, Droplet, Flame, Gem, Leaf, Moon, Snowflake, UtensilsCrossed, Wind, X, Zap, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -79,6 +79,8 @@ type Saved = {
   ownedOnly: boolean;
   /** Element for a Manekin / Manekina target (follows the Traveler in game). */
   manekinElement: string;
+  /** Element icons at the top: show only teammates of these elements (empty = all). */
+  elements: DamageElement[];
 };
 
 const DEFAULTS: Saved = {
@@ -95,6 +97,7 @@ const DEFAULTS: Saved = {
   maxConstellation: 0,
   ownedOnly: false,
   manekinElement: "Anemo",
+  elements: [],
 };
 
 const loadSaved = (): Saved => {
@@ -114,6 +117,53 @@ const loadSaved = (): Saved => {
 
 const elementColor = (el: DamageElement): string =>
   el === "physical" ? "#B8B8B8" : ELEMENT_COLORS[ELEMENT_LABEL[el]] ?? "#B8B8B8";
+
+/** Element filter buttons, in the game's usual order. */
+const ELEMENT_FILTERS: { el: DamageElement; Icon: LucideIcon }[] = [
+  { el: "pyro", Icon: Flame },
+  { el: "hydro", Icon: Droplet },
+  { el: "anemo", Icon: Wind },
+  { el: "electro", Icon: Zap },
+  { el: "dendro", Icon: Leaf },
+  { el: "cryo", Icon: Snowflake },
+  { el: "geo", Icon: Gem },
+];
+
+function ElementFilter({ value, onChange }: { value: DamageElement[]; onChange: (v: DamageElement[]) => void }) {
+  const on = new Set(value);
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-1.5 md:shrink-0 md:flex-nowrap md:justify-end" role="group" aria-label="Filter teammates by element" data-testid="synergy-element-filter">
+      {ELEMENT_FILTERS.map(({ el, Icon }) => {
+        const active = on.has(el);
+        const color = elementColor(el);
+        return (
+          <button
+            key={el}
+            type="button"
+            aria-pressed={active}
+            aria-label={ELEMENT_LABEL[el]}
+            title={`${ELEMENT_LABEL[el]} teammates only`}
+            onClick={() => onChange(active ? value.filter((e) => e !== el) : [...value, el])}
+            className={cn(
+              "flex h-10 w-10 items-center justify-center rounded-full border-2 transition",
+              active ? "scale-105 shadow-md" : "border-transparent bg-muted/30 opacity-70 hover:opacity-100",
+            )}
+            style={active ? { borderColor: color, backgroundColor: `${color}33` } : undefined}
+            data-testid={`synergy-element-${el}`}
+          >
+            <Icon className="h-5 w-5" style={{ color }} />
+          </button>
+        );
+      })}
+      {value.length > 0 && (
+        <Button size="sm" variant="ghost" className="h-8 px-2 text-xs" onClick={() => onChange([])} data-testid="synergy-element-clear">
+          <X className="mr-1 h-3.5 w-3.5" />
+          Clear
+        </Button>
+      )}
+    </div>
+  );
+}
 
 const hitLabel = (h: Hit) =>
   `${h.talentName} · ${h.label} (${h.triggered ? "Level + Elemental Mastery" : h.scalings.map((s) => STAT_LABEL[s]).join(" + ")})`;
@@ -391,19 +441,32 @@ export default function Synergy() {
   );
 
   // Pool view: every source type, each switchable. Teammate view: characters only.
+  // Element icons: only teammates of those elements (plus the target's own
+  // kit); weapons, artifacts, food and team bonuses are hidden while on.
+  const elementSet = React.useMemo(() => new Set(saved.elements), [saved.elements]);
+  const elementFiltering = elementSet.size > 0;
   const shown = React.useMemo(() => {
+    const byElement = (f: Finding) => {
+      if (!elementFiltering) return true;
+      if (f.sourceType !== "character") return false;
+      if (f.own) return true;
+      const el = getCharacterElement(f.source);
+      return el !== null && elementSet.has(el);
+    };
     if (saved.view === "source")
       return results
-        .map((r) => ({ ...r, findings: r.findings.filter((f) => f.sourceType === "character") }))
+        .map((r) => ({ ...r, findings: r.findings.filter((f) => f.sourceType === "character" && byElement(f)) }))
         .filter((r) => r.findings.length);
-    const all = saved.includeFood ? withFood(results, foods) : results;
+    const all = saved.includeFood && !elementFiltering ? withFood(results, foods) : results;
     return all
       .map((r) => ({
         ...r,
-        findings: r.findings.filter((f) => f.sourceType !== "character" || f.own || saved.includeCharacters),
+        findings: r.findings.filter(
+          (f) => (f.sourceType !== "character" || f.own || saved.includeCharacters || elementFiltering) && byElement(f),
+        ),
       }))
       .filter((r) => r.findings.length);
-  }, [results, foods, saved.view, saved.includeFood, saved.includeCharacters]);
+  }, [results, foods, saved.view, saved.includeFood, saved.includeCharacters, elementSet, elementFiltering]);
 
   return (
     <div className="relative isolate min-h-[100dvh] w-full overflow-hidden p-4 md:p-8">
@@ -425,6 +488,7 @@ export default function Synergy() {
               artifact sets and team bonuses buff it.
             </p>
           </div>
+          <ElementFilter value={saved.elements} onChange={(elements) => update({ elements })} />
         </header>
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
@@ -649,7 +713,12 @@ export default function Synergy() {
           <div className="min-w-0 space-y-4" data-testid="synergy-results">
             {saved.target && results.length > 0 && (
               <div className="flex flex-wrap items-center justify-between gap-2">
-              {saved.view === "category" ? (
+              {elementFiltering ? (
+                <span className="text-xs text-muted-foreground" data-testid="synergy-element-note">
+                  {saved.elements.map((e) => ELEMENT_LABEL[e]).join(", ")} teammates only. Weapons, artifacts, food and
+                  team bonuses are hidden; clear the element icons to see them.
+                </span>
+              ) : saved.view === "category" ? (
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Show sources">
                   <span className="text-xs text-muted-foreground">Show</span>
                   {(
