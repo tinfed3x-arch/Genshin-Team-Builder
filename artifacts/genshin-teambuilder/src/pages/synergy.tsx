@@ -64,6 +64,8 @@ type Saved = {
   /** Old on/off switch for all utility buffs; read once to seed `utility`. */
   showUtility?: boolean;
   includeTeam: boolean;
+  /** Show what the target's own kit gives them. */
+  includeOwn: boolean;
   /** Results grouped by damage-formula pool, or by teammate / source. */
   view: "category" | "source";
   maxConstellation: number;
@@ -79,6 +81,7 @@ const DEFAULTS: Saved = {
   includeArtifacts: true,
   utility: DEFAULT_UTILITY,
   includeTeam: true,
+  includeOwn: true,
   view: "category",
   maxConstellation: 0,
   ownedOnly: false,
@@ -165,7 +168,14 @@ function SourceRow({
       >
         <SourceIcon f={entry} />
         <div className="min-w-0 flex-1">
-          <div className="truncate font-medium">{entry.source}</div>
+          <div className="flex items-center gap-1.5">
+            <span className="truncate font-medium">{entry.source}</span>
+            {entry.own && (
+              <Badge className="shrink-0 px-1.5 py-0 text-[10px]" title="From this character's own kit: already in the pool before any teammate.">
+                Own kit
+              </Badge>
+            )}
+          </div>
           {showCategories && (
             <p className="text-[11px] text-muted-foreground">
               {entry.categories.map((c) => CATEGORY_INFO[c].title).join(" · ")}
@@ -354,6 +364,7 @@ export default function Synergy() {
             includeArtifacts: saved.includeArtifacts,
             utility: utilitySet,
             includeTeam: saved.includeTeam,
+            includeOwn: saved.includeOwn,
             maxConstellation: saved.maxConstellation,
             ownedCharacters: ownedOnly ? ownedChars : null,
             ownedWeapons: ownedOnly && ownedWeapons.size > 0 ? ownedWeapons : null,
@@ -601,6 +612,13 @@ export default function Synergy() {
                     label: "Artifact sets",
                     checked: saved.includeArtifacts,
                     set: (v: boolean) => update({ includeArtifacts: v }),
+                  },
+                  {
+                    id: "own",
+                    label: "Own kit",
+                    hint: "What this character's own talents already add to each pool. Uses their saved constellation if you own them, otherwise the constellation filter above.",
+                    checked: saved.includeOwn,
+                    set: (v: boolean) => update({ includeOwn: v }),
                   },
                   {
                     id: "team",

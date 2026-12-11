@@ -382,7 +382,7 @@ const readTeamBuff = (sf, decls) => {
 // sections of the data object passed to dataObjFor{Weapon,Artifact}Sheet,
 // outside teamBuff (which already reaches the holder too).
 const SELF_SECTIONS = new Set(["premod", "total"]);
-const readSelfBuff = (sf, decls) => {
+const readSelfBuff = (sf, decls, callee = /^dataObjFor(Weapon|Artifact)Sheet$/) => {
   const entries = [];
   const visit = (node) => {
     if (ts.isPropertyAssignment(node) && propName(node) === "teamBuff") return;
@@ -391,7 +391,7 @@ const readSelfBuff = (sf, decls) => {
     ts.forEachChild(node, visit);
   };
   walk(sf, (n) => {
-    if (ts.isCallExpression(n) && /^dataObjFor(Weapon|Artifact)Sheet$/.test(calleeName(n))) n.arguments.forEach(visit);
+    if (ts.isCallExpression(n) && callee.test(calleeName(n))) n.arguments.forEach(visit);
   });
   return entries.filter((e) => STAT_KEY.test(e.stat));
 };
@@ -552,6 +552,7 @@ const pushBuff = (b) => {
       delete existing.requires;
     }
     if (b.hexereiBonus) existing.hexereiBonus = true;
+    if (!b.notSelf) delete existing.notSelf;
     // One branch needs Secret Rite, another doesn't: it only makes it stronger.
     if (existing.secretRite !== b.secretRite) existing.secretRite = "bonus";
     return;
@@ -745,7 +746,11 @@ for (const key of readdirSync(charDir)) {
   if (Object.keys(infusion).length) selfInfusion[name] = infusion;
   const rh = readReactionHits(sf, decls);
   if (rh) reactionHits[name] = rh;
-  for (const { stat, node } of readTeamBuff(sf, decls).flatMap((e) => splitSum(e.node, decls).map((node) => ({ ...e, node })))) {
+  // Party buffs, then what the kit gives the character themself (the premod /
+  // total sections outside teamBuff), shown when they are the target.
+  const split = (entries) => entries.flatMap((e) => splitSum(e.node, decls).map((node) => ({ ...e, node })));
+  const own = readSelfBuff(sf, decls, /^dataObjForCharacterSheet$/);
+  for (const { stat, node, self } of [...split(readTeamBuff(sf, decls)), ...split(own).map((e) => ({ ...e, self: true }))]) {
     const gate = gateOf(node, decls);
     // The talent whose numbers the buff reads (dm.passive2.x, dm.burst.y) is
     // the strongest signal when it's unambiguous.
@@ -762,7 +767,18 @@ for (const key of readdirSync(charDir)) {
     else if (gate?.asc) talent = gate.asc >= 4 ? "passive2" : "passive1";
     else talent = findSection(node, decls, sections, CHAR_SECTION_ORDER) ?? dmSection ?? "kit";
     if (!constellation && /^constellation(\d)$/.test(talent)) constellation = Number(talent.slice(-1));
-    pushBuff({ sourceType: "character", source: name, goKey: key, talent, constellation, stat, ...reqOf(node, decls), ...riteOf(node, decls) });
+    if (self) {
+      pushBuff({ sourceType: "character", source: name, goKey: key, talent, constellation, stat, self: true, ...selfReqOf(node, decls), ...riteOf(node, decls) });
+      continue;
+    }
+    // "Party members other than X" / "while X is off-field, the active
+    // character...": the buff never reaches its own source.
+    // (`unequal(..., key, 1)` is only a counter inside an either/or, as in
+    // Nahida's A1, and doesn't exclude her.)
+    const notSelf = /unequal\(\s*(?:(?:target\.charKey|input\.activeCharKey)\s*,\s*key|key\s*,\s*(?:target\.charKey|input\.activeCharKey))\s*,(?!\s*1\s*\))/.test(
+      closureText(node, decls),
+    );
+    pushBuff({ sourceType: "character", source: name, goKey: key, talent, constellation, stat, ...(notSelf ? { notSelf: true } : {}), ...reqOf(node, decls), ...riteOf(node, decls) });
   }
 }
 

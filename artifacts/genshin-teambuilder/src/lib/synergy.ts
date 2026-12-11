@@ -288,8 +288,10 @@ export type GoBuff = {
   stat: string;
   /** Only these teammates receive it (from GO's target checks). */
   requires?: BuffRequirement;
-  /** Only the weapon's wielder / the set's wearer gets it. */
+  /** Only the weapon's wielder / the set's wearer / the character themself gets it. */
   self?: boolean;
+  /** A party buff that never reaches its own source ("other party members"). */
+  notSelf?: boolean;
   /** The one swirled element a Swirl bonus covers (Qiqi: cryo). */
   variant?: string;
   /** Everyone gets it, but Hexerei characters get a bigger version. */
@@ -706,6 +708,8 @@ export type SourceRef = {
   constellation: number | null;
   /** A weapon / artifact set's bonus to its own holder (equip it on the target). */
   self?: boolean;
+  /** From the target's own kit: already in the pool before any teammate. */
+  own?: boolean;
 };
 
 export type Finding = SourceRef & { labels: string[] };
@@ -725,6 +729,8 @@ export type SynergyOptions = {
   utility: ReadonlySet<string>;
   /** Include Elemental Resonance and Moonsign bonuses. */
   includeTeam?: boolean;
+  /** Include what the target's own kit gives them (default on). */
+  includeOwn?: boolean;
   /**
    * For a Manekin / Manekina target: their element. A Traveler in the same
    * party always shares it, so other Traveler forms are left out.
@@ -753,8 +759,14 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     (!r.characters || r.characters.includes(target));
   const targetIsTraveler = target.startsWith("Traveler (");
   for (const b of ALL_BUFFS) {
-    if (b.sourceType === "character") {
-      if (b.source === target) continue;
+    const own = b.sourceType === "character" && b.source === target;
+    if (own) {
+      // The target's own kit: self buffs, and their party buffs unless those
+      // skip the source. Uses their real constellation when they're owned.
+      if (opts.includeOwn === false || b.notSelf) continue;
+      if ((b.constellation ?? 0) > (opts.constellationOf?.(target) ?? opts.maxConstellation)) continue;
+    } else if (b.sourceType === "character") {
+      if (b.self) continue; // someone else's self buff
       if (targetIsTraveler && b.source.startsWith("Traveler (")) continue; // one Traveler per party
       if (opts.manekinElement && b.source.startsWith("Traveler (") && b.source !== `Traveler (${opts.manekinElement})`)
         continue; // the Traveler matches the Manekin's element
@@ -783,7 +795,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     if ((c.category === "utility" || c.category === "energy") && !opts.utility.has(utilityKind(b.stat))) continue;
     let byKey = groups.get(c.category);
     if (!byKey) groups.set(c.category, (byKey = new Map()));
-    const key = [b.sourceType, b.source, b.talent, b.self ? "self" : ""].join("|");
+    const key = [b.sourceType, b.source, b.talent, b.self && !own ? "self" : ""].join("|");
     let finding = byKey.get(key);
     if (finding) {
       if (!finding.labels.includes(c.label)) finding.labels.push(c.label);
@@ -793,7 +805,8 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
         source: b.source,
         talent: b.talent,
         constellation: b.constellation,
-        ...(b.self ? { self: true } : {}),
+        ...(b.self && !own ? { self: true } : {}),
+        ...(own ? { own: true } : {}),
         labels: [c.label],
       };
       byKey.set(key, finding);
@@ -807,6 +820,7 @@ export const findSynergies = (target: string, hit: Hit, opts: SynergyOptions): C
     category,
     findings: [...groups.get(category)!.values()].sort(
       (a, b) =>
+        Number(!!b.own) - Number(!!a.own) ||
         typeOrder[a.sourceType] - typeOrder[b.sourceType] ||
         (a.constellation ?? 0) - (b.constellation ?? 0) ||
         a.source.localeCompare(b.source),
@@ -826,6 +840,8 @@ export type SourceEntry = {
   /** One per talent / effect, labels merged across categories. */
   parts: Finding[];
   categories: Category[];
+  /** The target's own kit. */
+  own?: boolean;
 };
 
 const TYPE_ORDER: Record<SourceType, number> = { team: 0, character: 1, weapon: 2, artifact: 3 };
@@ -837,7 +853,11 @@ const collect = (items: { category: Category; finding: Finding }[]): SourceEntry
   for (const { category, finding: f } of items) {
     const key = `${f.sourceType}|${f.source}`;
     let e = bySource.get(key);
-    if (!e) bySource.set(key, (e = { sourceType: f.sourceType, source: f.source, parts: [], categories: [], byTalent: new Map() }));
+    if (!e)
+      bySource.set(
+        key,
+        (e = { sourceType: f.sourceType, source: f.source, parts: [], categories: [], byTalent: new Map(), ...(f.own ? { own: true } : {}) }),
+      );
     if (!e.categories.includes(category)) e.categories.push(category);
     const partKey = `${f.talent}|${f.self ? "self" : ""}`;
     const part = e.byTalent.get(partKey);
@@ -864,6 +884,7 @@ export const groupByCategory = (results: CategoryResult[]): { category: Category
     category,
     entries: collect(findings.map((finding) => ({ category, finding }))).sort(
       (a, b) =>
+        Number(!!b.own) - Number(!!a.own) ||
         TYPE_ORDER[a.sourceType] - TYPE_ORDER[b.sourceType] ||
         minConstellation(a) - minConstellation(b) ||
         a.source.localeCompare(b.source),
@@ -879,6 +900,7 @@ export const groupBySource = (results: CategoryResult[]): Record<SourceType, Sou
   const labelCount = (e: SourceEntry) => e.parts.reduce((n, p) => n + p.labels.length, 0);
   entries.sort(
     (a, b) =>
+      Number(!!b.own) - Number(!!a.own) ||
       b.categories.length - a.categories.length ||
       labelCount(b) - labelCount(a) ||
       minConstellation(a) - minConstellation(b) ||
