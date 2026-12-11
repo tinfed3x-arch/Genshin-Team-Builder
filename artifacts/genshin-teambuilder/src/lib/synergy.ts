@@ -1064,11 +1064,12 @@ export type FoodFinding = {
 
 /**
  * Dishes whose party buff helps this hit, grouped by identical effect, strongest
- * first. Of effects with the same stats (ATK +384 / +372 / +320, CRIT Rate
- * +14% / +12% / +10%), only the strongest is kept.
+ * first. An effect is dropped when another gives every one of its stats at
+ * least as high (ATK +274 next to ATK +384 & CRIT Rate +14%).
  */
 export const findFoodBuffs = (hit: Hit, utility: ReadonlySet<string>): FoodFinding[] => {
-  const byEffect = new Map<string, FoodFinding & { score: number }>();
+  type Entry = FoodFinding & { score: number; values: Map<string, number> };
+  const byEffect = new Map<string, Entry>();
   for (const f of getFoods()) {
     const parts: { label: string; text: string; value: number }[] = [];
     for (const e of f.effects) {
@@ -1081,17 +1082,25 @@ export const findFoodBuffs = (hit: Hit, utility: ReadonlySet<string>): FoodFindi
     if (!parts.length) continue;
     const effect = parts.map((p) => p.text).join(", ");
     let entry = byEffect.get(effect);
-    if (!entry) byEffect.set(effect, (entry = { effect, labels: parts.map((p) => p.label), dishes: [], score: 0 }));
+    if (!entry)
+      byEffect.set(
+        effect,
+        (entry = {
+          effect,
+          labels: parts.map((p) => p.label),
+          dishes: [],
+          score: 0,
+          values: new Map(parts.map((p) => [p.label, p.value])),
+        }),
+      );
     entry.dishes.push(f.name);
     entry.score = parts.length * 1000 + parts.reduce((n, p) => n + p.value, 0);
   }
-  const bestByStats = new Map<string, FoodFinding & { score: number }>();
-  for (const e of byEffect.values()) {
-    const key = [...e.labels].sort().join("|");
-    const prev = bestByStats.get(key);
-    if (!prev || e.score > prev.score) bestByStats.set(key, e);
-  }
-  return [...bestByStats.values()]
+  const entries = [...byEffect.values()];
+  const beats = (a: Entry, b: Entry) =>
+    a !== b && [...b.values].every(([label, v]) => (a.values.get(label) ?? -Infinity) >= v);
+  return entries
+    .filter((e) => !entries.some((other) => beats(other, e) && (!beats(e, other) || other.score > e.score)))
     .sort((a, b) => b.score - a.score)
-    .map(({ score: _, ...e }) => e);
+    .map(({ score: _, values: __, ...e }) => e);
 };
