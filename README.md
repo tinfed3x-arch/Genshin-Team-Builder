@@ -31,13 +31,13 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   Lunar and Stellar reactions are character-locked: they only happen with an
   enabler in the party, whose passive converts the ordinary reaction. The
   sync reads these from the game text ("...it will be converted into the
-  Lunar-Charged reaction") into `reactionEnablers` in go-data.json, and the
+  Lunar-Charged reaction", "...it will be changed to Stellar-Conduct") into `reactionEnablers` in go-data.json, and the
   finder notes them on those targets. Currently:
   - Lunar-Charged (from Electro-Charged): Columbina, Flins, Ineffa
   - Lunar-Bloom (from Bloom): Columbina, Lauma, Nefer
   - Lunar-Crystallize (from Hydro Crystallize): Columbina, Linnea, Zibai
-  - Stellar-Conduct (from Superconduct) and Stellar Swirl (from Cryo Swirl):
-    Odette, Sandrone, Traveler (Cryo)
+  - Stellar-Conduct (from Superconduct): Mitya, Odette, Sandrone, Traveler (Cryo)
+  - Stellar Swirl (from Cryo Swirl): Odette, Sandrone, Traveler (Cryo), Vesna
   Other characters' "Radiance" states (Beidou, Yae Miko, Diona...) only
   activate inside a Polestar Field or after a Stellar Swirl; they don't
   create one.

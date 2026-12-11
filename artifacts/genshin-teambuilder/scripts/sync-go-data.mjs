@@ -1028,8 +1028,10 @@ const reactionEnablers = {};
 for (const [name, talents] of Object.entries(genshinData.talents ?? {})) {
   for (const t of Object.values(talents ?? {})) {
     for (const sentence of plainText(t?.description).split(/(?<=\.)\s+/)) {
-      if (!/party member/i.test(sentence) || !/(converted into|becomes)/i.test(sentence)) continue;
-      const after = sentence.split(/converted into|becomes/i)[1] ?? "";
+      // "converted into" (Flins), "becomes" (Odette), "changed to" (Mitya, Vesna).
+      const CONVERTS = /converted into|converted to|becomes|changed into|changed to|turned into|turns into/i;
+      if (!/party member/i.test(sentence) || !CONVERTS.test(sentence)) continue;
+      const after = sentence.split(CONVERTS)[1] ?? "";
       for (const m of after.matchAll(/Lunar-(Charged|Bloom|Crystallize)|Stellar-Conduct|Stellar Swirl/gi)) {
         const key = SPECIAL_REACTION_NAMES[m[0].toLowerCase()];
         if (!key) continue;
