@@ -753,6 +753,16 @@ const PARTY_WORDS =
 // A shield always protects whoever is on the field, so shields are party
 // support, except ones that only exist while their maker holds a Skill.
 const SELF_SHIELDS = new Set(["Beidou|skill", "Candace|skill", "Yun Jin|skill", "Kaeya|constellation4"]);
+// Grouping: talents that pull enemies together ("pulls in nearby objects
+// and opponents", "sucks in opponents"). Matches the wiki's Vacuum Field
+// list; "Gathering the might of..." plunge texts and "pulling back" aren't it.
+const GROUPING_VERB = /\b(pull(s|ing)?|suck(s|ing)?|draw(s|ing)? in|attract(s|ing)?)\b/i;
+const isTaunt = (sentence) => /\btaunt/i.test(sentence) && /\b(opponents?|enem(y|ies))\b/i.test(sentence);
+const isGrouping = (sentence) =>
+  !isTaunt(sentence) &&
+  GROUPING_VERB.test(sentence) &&
+  /\b(opponents|enemies)\b/i.test(sentence) &&
+  !/pulling back|^\s*Gathering/i.test(sentence);
 const INTERRUPT = /[^.]*(interruption resistance|resistance to interruption|resistance against interruption|interruption RES)[^.]*\./gi;
 const supportRoles = (name, sf) => {
   const out = [];
@@ -777,7 +787,18 @@ const supportRoles = (name, sf) => {
     const m = txt.match(/\bdm\.(skill|burst|passive[123]|lockedPassive|constellation[1-6])\b/) ?? txt.match(/'(skill|burst)'\s*\)?\s*$/);
     if (m) add(stat, m[1]);
   });
-  for (const section of ["skill", "burst", "passive1", "passive2", "passive3", ...[1, 2, 3, 4, 5, 6].map((c) => `constellation${c}`)]) {
+  for (const section of ["auto", "skill", "burst", "passive1", "passive2", "passive3", ...[1, 2, 3, 4, 5, 6].map((c) => `constellation${c}`)]) {
+    // Description only (labels don't describe effects).
+    const m = section.match(/^constellation(\d)$/);
+    const desc = m
+      ? plainText(genshinData.constellations?.[name]?.[`c${m[1]}`]?.description)
+      : plainText(genshinData.talents?.[name]?.[TALENT_DB_KEY[section]]?.description);
+    const sentences = desc.split(/(?<=\.)\s+/);
+    for (const [stat, test] of [["grouping", isGrouping], ["taunt", isTaunt]]) {
+      if (!sentences.some(test) || seen.has(`${stat}|${section}`)) continue;
+      seen.add(`${stat}|${section}`);
+      out.push({ stat, talent: section, constellation: m ? Number(m[1]) : null, party: true });
+    }
     for (const sentence of sectionText(name, section).match(INTERRUPT) ?? []) {
       const k = `interruptionRes|${section}`;
       if (seen.has(k)) continue;
@@ -878,6 +899,10 @@ for (const type of readdirSync(weaponDir)) {
     const decls = collectDecls(sf);
     for (const { stat, node } of readTeamBuff(sf, decls))
       pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, ...reqOf(node, decls), ...riteOf(node, decls) });
+    // A weapon that groups enemies (The Viridescent Hunt's Cyclone).
+    const wText = plainText(genshinData.weapons?.[name]?.r1?.description ?? genshinData.weapons?.[name]?.effect);
+    if (wText.split(/(?<=\.)\s+/).some(isGrouping))
+      pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat: "grouping" });
     for (const { stat, node } of readSelfBuff(sf, decls))
       pushBuff({ sourceType: "weapon", source: name, goKey: key, talent: "weapon", constellation: null, stat, self: true, ...selfReqOf(node, decls), ...riteOf(node, decls) });
   }

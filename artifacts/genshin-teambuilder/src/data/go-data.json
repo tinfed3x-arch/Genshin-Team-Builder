@@ -1660,6 +1660,13 @@
   {
    "sourceType": "character",
    "source": "Alyosha",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "taunt"
+  },
+  {
+   "sourceType": "character",
+   "source": "Alyosha",
    "talent": "constellation4",
    "constellation": 4,
    "stat": "heals"
@@ -1745,6 +1752,13 @@
    "constellation": null,
    "stat": "atk_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Amber",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "taunt"
   },
   {
    "sourceType": "character",
@@ -1863,6 +1877,13 @@
    "constellation": null,
    "stat": "interruptionRes",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Arataki Itto",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "taunt"
   },
   {
    "sourceType": "character",
@@ -3378,6 +3399,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Faruzan",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "grouping"
+  },
+  {
+   "sourceType": "character",
    "source": "Fischl",
    "talent": "lockedPassive",
    "constellation": null,
@@ -3635,6 +3663,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Ganyu",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "taunt"
+  },
+  {
+   "sourceType": "character",
    "source": "Gorou",
    "talent": "constellation4",
    "constellation": 4,
@@ -3847,6 +3882,13 @@
    "constellation": null,
    "stat": "atk_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Ifa",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "grouping"
   },
   {
    "sourceType": "character",
@@ -4065,6 +4107,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Jean",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "grouping"
+  },
+  {
+   "sourceType": "character",
    "source": "Kachina",
    "talent": "burst",
    "constellation": null,
@@ -4092,6 +4141,13 @@
    "constellation": null,
    "stat": "skill_dmgInc",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaedehara Kazuha",
+   "talent": "auto",
+   "constellation": null,
+   "stat": "grouping"
   },
   {
    "sourceType": "character",
@@ -4167,6 +4223,13 @@
    "talent": "passive3",
    "constellation": null,
    "stat": "staminaSprintDec_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaedehara Kazuha",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "grouping"
   },
   {
    "sourceType": "character",
@@ -4535,6 +4598,13 @@
   {
    "sourceType": "character",
    "source": "Lan Yan",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "grouping"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lan Yan",
    "talent": "constellation4",
    "constellation": 4,
    "stat": "eleMas"
@@ -4561,6 +4631,14 @@
    "talent": "skill",
    "constellation": null,
    "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "auto",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -4920,6 +4998,20 @@
   {
    "sourceType": "character",
    "source": "Lynette",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "taunt"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lynette",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "grouping"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lynette",
    "talent": "constellation6",
    "constellation": 6,
    "stat": "anemo_dmg_",
@@ -4947,6 +5039,13 @@
    "constellation": null,
    "stat": "heals",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Lyney",
+   "talent": "auto",
+   "constellation": null,
+   "stat": "taunt"
   },
   {
    "sourceType": "character",
@@ -5224,6 +5323,13 @@
    "constellation": null,
    "stat": "hydro_dmg_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Mona",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "taunt"
   },
   {
    "sourceType": "character",
@@ -5887,6 +5993,13 @@
   {
    "sourceType": "character",
    "source": "Ororon",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "taunt"
+  },
+  {
+   "sourceType": "character",
+   "source": "Ororon",
    "talent": "constellation2",
    "constellation": 2,
    "stat": "electro_dmg_",
@@ -6495,6 +6608,13 @@
   {
    "sourceType": "character",
    "source": "Shikanoin Heizou",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "grouping"
+  },
+  {
+   "sourceType": "character",
+   "source": "Shikanoin Heizou",
    "talent": "constellation1",
    "constellation": 1,
    "stat": "atkSPD_",
@@ -6737,6 +6857,13 @@
   {
    "sourceType": "character",
    "source": "Sucrose",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "grouping"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sucrose",
    "talent": "constellation6",
    "constellation": 6,
    "stat": "cryo_dmg_",
@@ -6829,6 +6956,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Sucrose",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "grouping"
+  },
+  {
+   "sourceType": "character",
    "source": "Thoma",
    "talent": "burst",
    "constellation": null,
@@ -6915,6 +7049,27 @@
    "constellation": null,
    "stat": "charged_dmg_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Tighnari",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "taunt"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Anemo)",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "grouping"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Anemo)",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "grouping"
   },
   {
    "sourceType": "character",
@@ -7412,6 +7567,13 @@
    "constellation": null,
    "stat": "pyro_dmg_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Venti",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "grouping"
   },
   {
    "sourceType": "character",
@@ -8290,6 +8452,13 @@
    "constellation": null,
    "stat": "atk_",
    "notSelf": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "grouping"
   },
   {
    "sourceType": "character",
@@ -12167,6 +12336,13 @@
    "constellation": null,
    "stat": "shield_",
    "self": true
+  },
+  {
+   "sourceType": "weapon",
+   "source": "The Viridescent Hunt",
+   "talent": "weapon",
+   "constellation": null,
+   "stat": "grouping"
   },
   {
    "sourceType": "weapon",

@@ -566,6 +566,8 @@ export const UTILITY_KINDS = [
   { id: "healing", label: "Healing bonuses", hint: "Healing Bonus and Incoming Healing %" },
   { id: "shield", label: "Shields", hint: "Characters who shield the team, and Shield Strength" },
   { id: "interruption", label: "Interruption resistance" },
+  { id: "grouping", label: "Grouping", hint: "Pulls enemies together (Venti, Kazuha, Sucrose...)" },
+  { id: "taunt", label: "Taunt", hint: "Draws enemy attacks (Baron Bunny, Ushi...)" },
   { id: "defense", label: "DMG reduction & RES" },
   { id: "stamina", label: "Stamina" },
   { id: "moveSpd", label: "Move SPD" },
@@ -583,6 +585,8 @@ export const utilityKind = (stat: string): UtilityKind => {
   if (stat === "shield_" || stat === "shields") return "shield";
   if (stat === "heals") return "heals";
   if (stat === "interruptionRes") return "interruption";
+  if (stat === "grouping") return "grouping";
+  if (stat === "taunt") return "taunt";
   if (stat === "heal_" || stat === "incHeal_") return "healing";
   if (stat === "dmgRed_" || stat === "allRes_" || /^[a-z]+_res_$/.test(stat)) return "defense";
   if (stat.startsWith("stamina")) return "stamina";
@@ -689,6 +693,8 @@ const classifyStat = (stat: string, hit: Hit, variant?: string): RawClassified =
   if (stat === "heals") return { category: "utility", label: "Heals", relevant: true };
   if (stat === "shields") return { category: "utility", label: "Shield", relevant: true };
   if (stat === "interruptionRes") return { category: "utility", label: "Interruption resistance", relevant: true };
+  if (stat === "grouping") return { category: "utility", label: "Groups enemies", relevant: true };
+  if (stat === "taunt") return { category: "utility", label: "Taunts enemies", relevant: true };
   if (stat === "critRate_" || stat === "critDMG_")
     return { category: "crit", label: stat === "critRate_" ? "CRIT Rate" : "CRIT DMG", relevant: true };
   if (stat === "all_dmg_") return { category: "universal", label: "DMG%", relevant: true };

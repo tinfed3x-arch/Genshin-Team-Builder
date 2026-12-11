@@ -43,9 +43,11 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   create one.
   Energy and utility buffs are filtered by kind from an expandable
   checklist (Energy, ATK SPD, infusion, CD reduction, heals, healing
-  bonuses, shields, interruption resistance, DMG reduction & RES, stamina,
-  Move SPD). Heals and shields come from GO's heal and shield formulas,
-  interruption resistance from the game text.
+  bonuses, shields, interruption resistance, grouping, taunt, DMG
+  reduction & RES, stamina, Move SPD). Heals and shields come from GO's heal
+  and shield formulas; interruption resistance, grouping ("pulls in nearby
+  opponents", checked against the wiki's Vacuum Field list) and taunts come
+  from the game text.
   Buffs that only reach some teammates (an element, weapon type, Hexerei
   or Moonsign characters, per Genshin Optimizer) are hidden when the target
   does not qualify. Buffs with a bigger Hexerei-only version (Albedo's and
