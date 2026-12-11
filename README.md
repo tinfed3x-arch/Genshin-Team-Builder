@@ -20,8 +20,11 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
 - Synergy Finder (`/synergy`): pick a character and one of their hits; it
   reads what the hit scales on (ATK / HP / DEF / EM, attack type, element)
   and lists the teammates, weapons, artifact sets, Elemental Resonances and
-  Moonsign bonus whose party buffs help it, grouped by category (scaling
-  stat, elemental DMG%, talent DMG%, universal DMG%, CRIT, flat DMG, RES/DEF shred, reactions, energy, utility). Energy and utility buffs are filtered by kind (Energy, ATK SPD, infusion, CD reduction, shields, healing, DMG reduction & RES, stamina, Move SPD) from an expandable checklist.
+  Moonsign bonus whose party buffs help it, grouped by damage-formula pool:
+  bonuses in a pool add together and the pools multiply (Base DMG: scaling
+  stat and flat DMG; DMG Bonus%: elemental, talent and universal; CRIT;
+  enemy DEF; enemy RES; amplifying reaction; Reaction DMG for reaction
+  targets), plus energy and utility. Energy and utility buffs are filtered by kind (Energy, ATK SPD, infusion, CD reduction, shields, healing, DMG reduction & RES, stamina, Move SPD) from an expandable checklist.
   Buffs that only reach some teammates (an element, weapon type, Hexerei
   or Moonsign characters, per Genshin Optimizer) are hidden when the target
   does not qualify. Buffs with a bigger Hexerei-only version (Albedo's and
@@ -42,7 +45,7 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   (flat Energy restores such as Raiden's burst or Scholar, Raiden C6's
   Burst CD cut, Wriothesley C4's ATK SPD, Kachina C4's DEF) are added by
   hand from the game text in `scripts/sync-go-data.mjs`.
-  Group results by category or by teammate (one card per character with
+  Group results by formula pool or by teammate (one card per character with
   everything they give the hit, broadest first).
   Filters for teammate constellations and your inventory. Kits that infuse
   their own attacks (Arlecchino, Yoimiya, Navia...) default to their element.

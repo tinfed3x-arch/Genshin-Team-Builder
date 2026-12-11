@@ -64,7 +64,7 @@ type Saved = {
   /** Old on/off switch for all utility buffs; read once to seed `utility`. */
   showUtility?: boolean;
   includeTeam: boolean;
-  /** Results grouped by buff category, or by teammate / source. */
+  /** Results grouped by damage-formula pool, or by teammate / source. */
   view: "category" | "source";
   maxConstellation: number;
   ownedOnly: boolean;
@@ -634,7 +634,7 @@ export default function Synergy() {
                 <span className="text-xs text-muted-foreground">Group by</span>
                 {(
                   [
-                    ["category", "Category"],
+                    ["category", "Formula pool"],
                     ["source", "Teammate"],
                   ] as const
                 ).map(([v, label]) => (

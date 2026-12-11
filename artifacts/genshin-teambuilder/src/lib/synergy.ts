@@ -387,7 +387,8 @@ export const getTeamBonus = (name: string): TeamBonus | undefined => TEAM_BONUSE
 
 export const ALL_BUFFS: GoBuff[] = [...(goData.buffs as GoBuff[]), ...TEAM_BUFFS];
 
-export type Category =
+// What a stat is, before it's placed in a formula pool.
+type StatKind =
   | "scaling"
   | "element"
   | "talent"
@@ -399,26 +400,47 @@ export type Category =
   | "energy"
   | "utility";
 
+/**
+ * Results are grouped by the damage formula's pools. Bonuses in one pool add
+ * together; the pools multiply:
+ *   DMG = Base × (1 + DMG Bonus) × CRIT × DEF × RES × Amplifying
+ * Reaction targets (Swirl, Lunar-Charged...) use their own formula instead.
+ */
+export type Category =
+  | "base"
+  | "dmgBonus"
+  | "crit"
+  | "def"
+  | "res"
+  | "amplify"
+  | "reaction"
+  | "energy"
+  | "utility";
+
 export const CATEGORY_INFO: Record<Category, { title: string; hint: string }> = {
-  scaling: { title: "Scaling stat", hint: "Raises the stat this hit scales on." },
-  element: { title: "Elemental / Physical DMG%", hint: "DMG Bonus for this hit's element." },
-  talent: { title: "Talent DMG%", hint: "DMG Bonus for this attack type." },
-  universal: { title: "Universal DMG%", hint: "Applies to every hit." },
+  base: {
+    title: "Base DMG",
+    hint: "Scaling stat × talent %, plus flat DMG. ATK% bonuses add together, then flat ATK goes on top; flat DMG and Aggravate/Spread are added after the talent %.",
+  },
+  dmgBonus: { title: "DMG Bonus%", hint: "Elemental, talent and universal DMG% all add into one bonus." },
   crit: { title: "CRIT", hint: "CRIT Rate and CRIT DMG." },
-  flat: { title: "Flat & base DMG", hint: "Adds damage on top of the hit's own scaling, or raises its base." },
-  shred: { title: "RES / DEF shred", hint: "Lowers the enemy's RES or DEF." },
-  reaction: { title: "Reactions", hint: "EM and bonuses for the reaction this hit applies or deals." },
+  def: { title: "Enemy DEF", hint: "DEF reduction and DEF ignore." },
+  res: { title: "Enemy RES", hint: "RES shred for this hit's element." },
+  amplify: { title: "Amplifying reaction", hint: "Vaporize / Melt multiplier: EM and the reaction's DMG bonus." },
+  reaction: {
+    title: "Reaction DMG",
+    hint: "This hit's own formula: level, EM and the reaction's bonuses. ATK and DMG% don't apply.",
+  },
   energy: { title: "Energy", hint: "Energy Recharge helps you burst on rotation." },
   utility: { title: "Utility", hint: "Infusion, ATK SPD, shields, healing and similar." },
 };
 export const CATEGORY_ORDER: Category[] = [
-  "scaling",
-  "element",
-  "talent",
-  "universal",
+  "base",
+  "dmgBonus",
   "crit",
-  "flat",
-  "shred",
+  "def",
+  "res",
+  "amplify",
   "reaction",
   "energy",
   "utility",
@@ -514,6 +536,32 @@ export const utilityKind = (stat: string): UtilityKind => {
 };
 
 export type Classified = { category: Category; label: string; relevant: boolean };
+type RawClassified = { category: StatKind; label: string; relevant: boolean };
+
+const ADDITIVE = new Set(["aggravate", "spread"]);
+
+/** Which formula pool a classified stat lands in for this hit. */
+const toPool = (c: RawClassified, stat: string, hit: Hit): Classified => {
+  const pool = (category: Category): Classified => ({ ...c, category });
+  switch (c.category) {
+    case "scaling":
+    case "flat":
+      return pool("base");
+    case "element":
+    case "talent":
+    case "universal":
+      return pool("dmgBonus");
+    case "shred":
+      return pool(/enemyRes_$/.test(stat) ? "res" : "def");
+    case "reaction":
+      if (hit.reactions?.length) return pool("reaction");
+      // An ordinary hit's own reaction: Aggravate / Spread add flat DMG,
+      // Vaporize / Melt multiply.
+      return pool(hit.amplify && ADDITIVE.has(hit.amplify) ? "base" : "amplify");
+    default:
+      return pool(c.category);
+  }
+};
 
 const REACTION_STAT = /^([a-z]+?)(?:_([a-z]+))?_(dmg_|baseDmg_|critRate_|critDMG_|dmgInc|specialDmg_|directDmgInc)$/;
 
@@ -521,7 +569,10 @@ const REACTION_STAT = /^([a-z]+?)(?:_([a-z]+))?_(dmg_|baseDmg_|critRate_|critDMG
  * Classify a GO stat key and decide whether it helps this hit. `variant` is
  * the one swirled element a Swirl bonus is limited to (Qiqi: Cryo).
  */
-export const classify = (stat: string, hit: Hit, variant?: string): Classified => {
+export const classify = (stat: string, hit: Hit, variant?: string): Classified =>
+  toPool(classifyRaw(stat, hit, variant), stat, hit);
+
+const classifyRaw = (stat: string, hit: Hit, variant?: string): RawClassified => {
   const c = classifyStat(stat, hit, variant);
   const m = stat.match(REACTION_STAT);
   const family = m && REACTIONS[m[1]] ? m[1] : null;
@@ -556,7 +607,7 @@ export const classify = (stat: string, hit: Hit, variant?: string): Classified =
   return { ...c, relevant: false };
 };
 
-const classifyStat = (stat: string, hit: Hit, variant?: string): Classified => {
+const classifyStat = (stat: string, hit: Hit, variant?: string): RawClassified => {
   const el = hit.element;
   const type = hit.attackType;
   let m: RegExpMatchArray | null;
