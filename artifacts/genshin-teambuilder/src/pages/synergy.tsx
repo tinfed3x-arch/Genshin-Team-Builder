@@ -1,4 +1,5 @@
 import * as React from "react";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Link } from "wouter";
 import { ChevronDown, Moon, UtensilsCrossed, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -758,6 +759,7 @@ export default function Synergy() {
             </p>
           </div>
         </div>
+        <SiteFooter />
       </div>
     </div>
   );

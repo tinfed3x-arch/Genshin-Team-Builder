@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SiteFooter } from "@/components/SiteFooter";
 import CharacterSlot from "@/components/CharacterSlot";
 import TeamToolbar from "@/components/TeamToolbar";
 import ResonanceTracker from "@/components/ResonanceTracker";
@@ -71,6 +72,7 @@ export default function Home() {
             />
           ))}
         </div>
+        <SiteFooter />
       </div>
     </div>
   );

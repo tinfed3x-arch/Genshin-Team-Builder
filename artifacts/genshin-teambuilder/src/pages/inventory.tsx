@@ -1,4 +1,5 @@
 import * as React from "react";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Link } from "wouter";
 import { ProfileSwitcher } from "@/components/ProfileSwitcher";
 import { ScreenshotScanDialog } from "@/components/ScreenshotScanDialog";
@@ -498,6 +499,7 @@ export default function InventoryPage() {
             </Tabs>
           </CardContent>
         </Card>
+        <SiteFooter />
       </div>
     </div>
   );
