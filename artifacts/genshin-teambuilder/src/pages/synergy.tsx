@@ -1,6 +1,5 @@
 import * as React from "react";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Link } from "wouter";
 import { ChevronDown, Moon, UtensilsCrossed, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -16,7 +15,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { RichPickerDialog } from "@/components/RichPickerDialog";
-import { ProfileSwitcher } from "@/components/ProfileSwitcher";
 import { cn } from "@/lib/utils";
 import {
   ELEMENT_COLORS,
@@ -294,6 +292,17 @@ function ResultCard({
 export default function Synergy() {
   const [saved, setSaved] = React.useState<Saved>(loadSaved);
   const update = (patch: Partial<Saved>) => setSaved((s) => ({ ...s, ...patch }));
+  // "Find buffs" from a team slot opens this page with ?target=<character>.
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get("target");
+    if (!target) return;
+    if (getCharacterNames().includes(target)) update({ target, hitId: null });
+    params.delete("target");
+    const rest = params.toString();
+    window.history.replaceState(null, "", window.location.pathname + (rest ? `?${rest}` : "") + window.location.hash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   React.useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
@@ -405,18 +414,6 @@ export default function Synergy() {
               Pick a character and the hit you're building around to see which teammates, weapons,
               artifact sets and team bonuses buff it.
             </p>
-          </div>
-          <div className="flex flex-wrap justify-center md:justify-end gap-2">
-            <Link href="/inventory">
-              <Button variant="outline" data-testid="link-inventory">
-                My Inventory
-              </Button>
-            </Link>
-            <Link href="/">
-              <Button variant="outline" data-testid="link-back-to-builder">
-                Back to Builder
-              </Button>
-            </Link>
           </div>
         </header>
 
@@ -583,7 +580,6 @@ export default function Synergy() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-1.5">
-                  <ProfileSwitcher compact className="mb-3" />
                   <Label>Teammate constellations</Label>
                   <Select
                     value={String(saved.maxConstellation)}

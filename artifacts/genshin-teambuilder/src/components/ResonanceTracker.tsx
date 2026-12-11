@@ -87,7 +87,7 @@ export default function ResonanceTracker({ team }: ResonanceTrackerProps) {
     return (
       <div className="rounded-lg border border-border/40 bg-secondary/20 px-4 py-3">
         <p className="text-sm text-muted-foreground">
-          Select at least 2 characters with matching elements to see active resonances.
+          No Elemental Resonance yet: two characters of the same element give one.
         </p>
       </div>
     );
@@ -95,12 +95,6 @@ export default function ResonanceTracker({ team }: ResonanceTrackerProps) {
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 mb-1">
-        <Zap className="h-4 w-4 text-yellow-500" />
-        <span className="text-sm font-semibold text-foreground">
-          Team Bonuses
-        </span>
-      </div>
       {hasTeamBonuses && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {moonsign.count > 0 && (

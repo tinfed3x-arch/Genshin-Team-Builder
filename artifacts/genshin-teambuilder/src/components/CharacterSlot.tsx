@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { Star, ExternalLink } from "lucide-react";
+import { Star, ExternalLink, Sparkles } from "lucide-react";
+import { Link } from "wouter";
 import type { SlotState, LevelableTalentKey } from "@/lib/teamState";
 import { LEVELABLE_TALENT_KEYS, defaultSlot } from "@/lib/teamState";
 import { cn } from "@/lib/utils";
@@ -333,6 +334,15 @@ export default function CharacterSlot({ slotIndex, state, onChange, travelerElem
                       </a>
                     );
                   })()}
+                  <Link
+                    href={`/synergy?target=${encodeURIComponent(characterName)}`}
+                    className="ml-3 mt-1 inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                    title="Open the Synergy Finder for this character"
+                    data-testid={`link-synergy-${slotIndex}`}
+                  >
+                    <Sparkles className="h-3 w-3" aria-hidden />
+                    Find buffs
+                  </Link>
                 </div>
               </div>
             )}

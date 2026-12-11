@@ -2,6 +2,7 @@
 // labels) and matches them against party buffs extracted from Genshin
 // Optimizer (src/data/go-data.json, produced by scripts/sync-go-data.mjs).
 import goData from "../data/go-data.json";
+import { REACTION_ENABLERS, orList } from "./reactions";
 import {
   getArtifactData,
   getConstellationData,
@@ -330,17 +331,7 @@ const GO_WEAPON: Record<string, string> = {
 
 export const GO_SOURCE = goData.source;
 
-/**
- * Lunar and Stellar reactions only happen with an enabler in the party: a
- * character whose passive converts the ordinary reaction (Flins: Electro-
- * Charged → Lunar-Charged; Odette: Superconduct / Cryo Swirl → Stellar-
- * Conduct / Stellar Swirl). Read from the game text by sync-go-data.mjs.
- */
-export const REACTION_ENABLERS: Record<string, string[]> =
-  (goData as { reactionEnablers?: Record<string, string[]> }).reactionEnablers ?? {};
-
-const orList = (names: string[]) =>
-  names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}`;
+export { REACTION_ENABLERS } from "./reactions";
 
 /** "Needs Columbina, Flins or Ineffa in the party", or null for an ordinary reaction. */
 export const enablerNote = (reaction: string, target?: string | null): string | null => {

@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import CharacterSlot from "@/components/CharacterSlot";
 import TeamToolbar from "@/components/TeamToolbar";
-import ResonanceTracker from "@/components/ResonanceTracker";
+import { TeamCheck } from "@/components/TeamCheck";
+import { GettingStarted } from "@/components/GettingStarted";
 import {
   type TeamState,
   type SlotState,
@@ -34,6 +35,10 @@ export default function Home() {
   };
 
   const travelerElement = getTeamTravelerElement(team);
+  const isEmpty = team.every((slot) => !slot.characterName);
+  // "Pick the first character" opens Slot 1's character picker.
+  const startTeam = () =>
+    (document.querySelector('[data-testid="select-character-1"]') as HTMLElement | null)?.click();
 
   return (
     <div className="relative isolate min-h-[100dvh] w-full overflow-hidden p-4 md:p-8">
@@ -45,20 +50,18 @@ export default function Home() {
         }}
       />
       <div className="max-w-[1600px] mx-auto">
-        <header className="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <header className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="text-center md:text-left">
-            <h1 className="text-3xl md:text-4xl font-bold text-primary mb-2 tracking-tight">
-              Genshin Team Builder
-            </h1>
-            <p className="text-muted-foreground text-sm md:text-base">
-              Plan your ultimate party. Select characters, weapons, and artifacts.
+            <h1 className="mb-1 text-3xl font-bold tracking-tight text-primary md:text-4xl">Team Builder</h1>
+            <p className="text-sm text-muted-foreground md:text-base">
+              Plan a party of four: characters, weapons, artifacts and constellations.
             </p>
           </div>
           <TeamToolbar team={team} onLoad={setTeam} />
         </header>
 
         <div className="mb-6">
-          <ResonanceTracker team={team} />
+          {isEmpty ? <GettingStarted onStart={startTeam} /> : <TeamCheck team={team} />}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">

@@ -8,13 +8,19 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
 
 ## Features
 
+- Three tools under one navigation bar: Team Builder, Synergy Finder and
+  Inventory. An empty Team Builder introduces all three.
+- Team check: Elemental Resonances, Moonsign / Hexerei, and which Lunar or
+  Stellar reactions the team can trigger (or which enabler it's missing).
+  Each filled slot links to the Synergy Finder for that character.
 - Four character slots with element, weapon, rarity, ascension stat, talents,
   and constellation details.
 - Valid artifact mainstats per slot (sands / goblet / circlet).
 - 4-piece or 2 × 2-piece set bonus configuration with the right bonus text
   shown for each mode.
 - Weapon picker filtered by the selected character's weapon type.
-- Save teams locally and share them via a short URL.
+- Save teams locally and share them via a short URL. "More" has a farming
+  list export (CSV: each character's weapon, artifact sets and main stats).
 - Direct link out to the matching [KeqingMains](https://keqingmains.com/)
   community guide for each character.
 - Synergy Finder (`/synergy`): pick a character and one of their hits; it

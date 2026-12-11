@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "wouter";
-import { ProfileSwitcher } from "@/components/ProfileSwitcher";
-import { Download } from "lucide-react";
+import { ChevronsDownUp, ChevronsUpDown, Download, Eraser, MoreHorizontal, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -157,10 +155,15 @@ export default function TeamToolbar({ team, onLoad }: TeamToolbarProps) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
+      <Button onClick={handleShare} data-testid="button-share-team">
+        <Share2 className="mr-2 h-4 w-4" aria-hidden />
+        Share link
+      </Button>
+
       <Dialog open={saveOpen} onOpenChange={setSaveOpen}>
         <DialogTrigger asChild>
-          <Button variant="default" data-testid="button-save-team">
-            Save Team
+          <Button variant="outline" data-testid="button-save-team">
+            Save
           </Button>
         </DialogTrigger>
         <DialogContent>
@@ -193,7 +196,7 @@ export default function TeamToolbar({ team, onLoad }: TeamToolbarProps) {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" data-testid="button-load-team">
-            Load Team
+            Load
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-64">
@@ -230,55 +233,39 @@ export default function TeamToolbar({ team, onLoad }: TeamToolbarProps) {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <Button variant="outline" onClick={handleShare} data-testid="button-share-team">
-        Share Link
-      </Button>
-
-      <Button
-        variant="outline"
-        onClick={() => dispatchSetAllSections(false)}
-        data-testid="button-collapse-all"
-        title="Collapse all detail sections across every slot"
-      >
-        Collapse All
-      </Button>
-
-      <Button
-        variant="outline"
-        onClick={() => dispatchSetAllSections(true)}
-        data-testid="button-expand-all"
-        title="Expand all detail sections across every slot"
-      >
-        Expand All
-      </Button>
-
-      <Button variant="ghost" onClick={handleClear} data-testid="button-clear-team">
-        Clear
-      </Button>
-
-      <Button
-        variant="outline"
-        onClick={handleExportFarmingList}
-        data-testid="button-export-farming-list"
-        title="Download weapons and artifact main stats for this team as CSV"
-      >
-        <Download className="mr-2 h-4 w-4" aria-hidden />
-        Export Farming CSV
-      </Button>
-
-      <ProfileSwitcher compact />
-
-      <Link href="/inventory">
-        <Button variant="outline" size="sm" data-testid="link-inventory">
-          My Inventory
-        </Button>
-      </Link>
-
-      <Link href="/synergy">
-        <Button variant="outline" size="sm" data-testid="link-synergy">
-          Synergy Finder
-        </Button>
-      </Link>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" data-testid="button-team-more" aria-label="More team actions">
+            <MoreHorizontal className="mr-1 h-4 w-4" aria-hidden />
+            More
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-72">
+          <DropdownMenuItem onSelect={handleExportFarmingList} data-testid="button-export-farming-list">
+            <Download className="mr-2 h-4 w-4" aria-hidden />
+            <div>
+              <div>Export farming list (CSV)</div>
+              <div className="text-[11px] text-muted-foreground">
+                Each character's weapon, artifact sets and main stats
+              </div>
+            </div>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={() => dispatchSetAllSections(true)} data-testid="button-expand-all">
+            <ChevronsUpDown className="mr-2 h-4 w-4" aria-hidden />
+            Expand all details
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => dispatchSetAllSections(false)} data-testid="button-collapse-all">
+            <ChevronsDownUp className="mr-2 h-4 w-4" aria-hidden />
+            Collapse all details
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={handleClear} className="text-destructive" data-testid="button-clear-team">
+            <Eraser className="mr-2 h-4 w-4" aria-hidden />
+            Clear team
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       <Dialog open={shareOpen} onOpenChange={setShareOpen}>
         <DialogContent>

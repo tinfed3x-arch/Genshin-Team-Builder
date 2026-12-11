@@ -1,6 +1,5 @@
 import * as React from "react";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Link } from "wouter";
 import { ProfileSwitcher } from "@/components/ProfileSwitcher";
 import { ScreenshotScanDialog } from "@/components/ScreenshotScanDialog";
 import { Button } from "@/components/ui/button";
@@ -455,16 +454,6 @@ export default function InventoryPage() {
               Scan screenshots
             </Button>
             <ScreenshotScanDialog open={scanOpen} onOpenChange={setScanOpen} />
-            <Link href="/synergy">
-              <Button variant="outline" data-testid="link-synergy">
-                Synergy Finder
-              </Button>
-            </Link>
-            <Link href="/">
-              <Button variant="outline" data-testid="link-back-to-builder">
-                Back to Builder
-              </Button>
-            </Link>
           </div>
         </header>
 
