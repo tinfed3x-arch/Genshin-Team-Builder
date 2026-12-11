@@ -144,6 +144,9 @@ const teamNeeds = (f: { sourceType: SourceType; source: string }, target: string
   if (!t) return null;
   const counts =
     (t.element && t.element === targetElement) || (t.id === "moonsign" && target && MOONSIGN_CHARACTERS.has(target));
+  // Reaction effects need one of each element; the target can be one of them.
+  if (t.elements && targetElement && t.elements.includes(targetElement))
+    return `Needs ${t.needs} (this character covers ${ELEMENT_LABEL[targetElement]})`;
   return `Needs ${t.needs}${counts ? " (this character counts as one)" : ""}`;
 };
 
@@ -183,7 +186,7 @@ function SourceRow({
           )}
           <div className="mt-1 space-y-1">
             {entry.parts.map((part) => (
-              <div key={part.talent} className="flex flex-wrap items-center gap-1">
+              <div key={`${part.talent}|${part.self ? "self" : ""}`} className="flex flex-wrap items-center gap-1">
                 <Badge variant="outline" className="text-[10px] px-1.5 py-0">
                   {talentTag(part)}
                 </Badge>
@@ -207,7 +210,7 @@ function SourceRow({
           {entry.parts.map((part) => {
             const text = sourceText(part);
             return (
-              <div key={part.talent}>
+              <div key={`${part.talent}|${part.self ? "self" : ""}`}>
                 <div className="mb-0.5 font-medium text-foreground">
                   {entry.parts.length > 1 || part.sourceType === "character"
                     ? `${talentTag(part)}${text ? ` · ${text.title}` : ""}`
@@ -623,7 +626,7 @@ export default function Synergy() {
                   {
                     id: "team",
                     label: "Resonance & team bonuses",
-                    hint: "Elemental Resonance and Moonsign. Each lists what the party needs.",
+                    hint: "Elemental Resonance, Moonsign and reaction effects like Superconduct. Each lists what the party needs.",
                     checked: saved.includeTeam,
                     set: (v: boolean) => update({ includeTeam: v }),
                   },

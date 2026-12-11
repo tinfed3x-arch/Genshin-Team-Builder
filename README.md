@@ -25,7 +25,9 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   stat and flat DMG; DMG Bonus%: elemental, talent and universal; CRIT;
   enemy DEF; enemy RES; amplifying reaction; Reaction DMG for reaction
   targets), plus energy and utility. The target's own kit is listed first in
-  each pool ("Own kit"), so you can see what is already there. Energy and utility buffs are filtered by kind (Energy, ATK SPD, infusion, CD reduction, shields, healing, DMG reduction & RES, stamina, Move SPD) from an expandable checklist.
+  each pool ("Own kit"), so you can see what is already there. Reaction side
+  effects from Genshin Optimizer's Reaction sheet are listed as team bonuses:
+  Superconduct's Physical RES shred and Stellar-Conduct's Polestar Field. Energy and utility buffs are filtered by kind (Energy, ATK SPD, infusion, CD reduction, shields, healing, DMG reduction & RES, stamina, Move SPD) from an expandable checklist.
   Buffs that only reach some teammates (an element, weapon type, Hexerei
   or Moonsign characters, per Genshin Optimizer) are hidden when the target
   does not qualify. Buffs with a bigger Hexerei-only version (Albedo's and

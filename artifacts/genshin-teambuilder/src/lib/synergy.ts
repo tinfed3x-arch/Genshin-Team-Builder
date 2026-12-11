@@ -332,17 +332,22 @@ export const GO_SOURCE = goData.source;
 
 // ---------------------------------------------------------------------------
 // Team bonuses: Elemental Resonance and Moonsign (values from GO's
-// Resonance sheet and Moonsign data; text from src/lib/resonance.ts)
+// Resonance sheet and Moonsign data; text from src/lib/resonance.ts), and
+// the side effects of reactions (GO's Reaction sheet): Superconduct's
+// Physical RES shred and Stellar-Conduct's Polestar Field.
 // ---------------------------------------------------------------------------
 
 export type TeamBonus = {
-  /** Resonance id from src/lib/resonance.ts, or "moonsign". */
+  /** Resonance id from src/lib/resonance.ts, "moonsign", or a reaction effect's id. */
   id: string;
+  kind?: "reaction";
   name: string;
   /** What the party needs, e.g. "2 Pyro characters". */
   needs: string;
   /** Element the party needs two of (resonances only). */
   element?: DamageElement;
+  /** Elements the party needs one of each (reaction effects). */
+  elements?: DamageElement[];
   color: string;
   description: string;
   stats: string[];
@@ -373,13 +378,35 @@ export const TEAM_BONUSES: TeamBonus[] = [
       ") the party gains Ascendant Gleam. After a non-Moonsign character casts an Elemental Skill or Burst, Lunar Reaction DMG for the party rises based on that character's ATK, HP, DEF or Elemental Mastery (up to 36%).",
     stats: ["lunarcharged_dmg_", "lunarbloom_dmg_", "lunarcrystallize_dmg_"],
   },
+  {
+    id: "superconduct",
+    kind: "reaction",
+    name: "Superconduct",
+    needs: "Cryo and Electro in the party",
+    elements: ["cryo", "electro"],
+    color: "#C4B5FD",
+    description:
+      "When Cryo meets Electro, Superconduct deals AoE Cryo DMG and lowers the Physical RES of enemies it hits by 40% for 12s.",
+    stats: ["physical_enemyRes_"],
+  },
+  {
+    id: "polestar",
+    kind: "reaction",
+    name: "Polestar Field (Stellar-Conduct)",
+    needs: "Cryo and Electro in a party that can trigger Stellar-Conduct",
+    elements: ["cryo", "electro"],
+    color: "#A5F3FC",
+    description:
+      "When Cryo meets Electro under Stellar-Conduct's conditions, a Polestar Field appears for a short time. Characters inside gain a Cryo and Electro DMG Bonus (20%, rising to 40% as enemies inside are hit by Cryo or Electro attacks), Stellar-Conduct's base DMG rises with it, and enemies inside have their Physical RES lowered by 40%. The Physical RES reduction does not stack with Superconduct's.",
+    stats: ["cryo_dmg_", "electro_dmg_", "physical_enemyRes_", "stellarconduct_baseDmg_"],
+  },
 ];
 
 const TEAM_BUFFS: GoBuff[] = TEAM_BONUSES.flatMap((t) =>
   t.stats.map((stat) => ({
     sourceType: "team" as const,
     source: t.name,
-    talent: t.id === "moonsign" ? "moonsign" : "resonance",
+    talent: t.kind === "reaction" ? "reaction" : t.id === "moonsign" ? "moonsign" : "resonance",
     constellation: null,
     stat,
   })),
@@ -928,7 +955,8 @@ export const talentTag = (ref: SourceRef): string => {
   if (ref.sourceType === "weapon") return ref.self ? "Wielder only" : "Weapon";
   if (ref.sourceType === "artifact")
     return `${ref.talent === "set2" ? "2-piece" : "4-piece"}${ref.self ? " · wearer only" : ""}`;
-  if (ref.sourceType === "team") return ref.talent === "moonsign" ? "Team bonus" : "Resonance";
+  if (ref.sourceType === "team")
+    return ref.talent === "reaction" ? "Reaction effect" : ref.talent === "moonsign" ? "Team bonus" : "Resonance";
   const t = ref.talent;
   if (t.startsWith("constellation")) return `C${t.slice(-1)}`;
   if (t === "lockedPassive" && ref.source.startsWith("Traveler (")) return "Traveler passive";
