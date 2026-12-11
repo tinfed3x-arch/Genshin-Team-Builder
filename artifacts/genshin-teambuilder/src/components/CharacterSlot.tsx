@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Star, ExternalLink, Sparkles } from "lucide-react";
 import { Link } from "wouter";
+import { kqmLinks } from "@/lib/kqm";
 import type { SlotState, LevelableTalentKey } from "@/lib/teamState";
 import { LEVELABLE_TALENT_KEYS, defaultSlot } from "@/lib/teamState";
 import { cn } from "@/lib/utils";
@@ -292,48 +293,20 @@ export default function CharacterSlot({ slotIndex, state, onChange, travelerElem
                   <div className="text-xs text-yellow-500">
                     {renderStars(charData.rarity)}
                   </div>
-                  {(() => {
-                    // KQM quick-guide URLs follow `/q/<slug>-quickguide/`,
-                    // e.g. Aino → /q/aino-quickguide/. Most characters
-                    // slugify cleanly from their full name, but KQM filed
-                    // many Inazuman characters under the given name only,
-                    // so we override those explicitly.
-                    const KQM_SLUG_OVERRIDES: Record<string, string> = {
-                      "Yae Miko": "yae",
-                      "Raiden Shogun": "raiden",
-                      "Kamisato Ayaka": "ayaka",
-                      "Kamisato Ayato": "ayato",
-                      "Kaedehara Kazuha": "kazuha",
-                      "Sangonomiya Kokomi": "kokomi",
-                      "Arataki Itto": "itto",
-                      "Shikanoin Heizou": "heizou",
-                      "Kujou Sara": "sara",
-                      "Yumemizuki Mizuki": "mizuki",
-                      "Yun Jin": "yunjin",
-                    };
-                    const slug =
-                      KQM_SLUG_OVERRIDES[charData.name] ??
-                      charData.name
-                        .toLowerCase()
-                        .normalize("NFD")
-                        .replace(/[\u0300-\u036f]/g, "")
-                        .replace(/[^a-z0-9]+/g, "-")
-                        .replace(/^-+|-+$/g, "");
-                    const href = `https://keqingmains.com/q/${slug}-quickguide/`;
-                    return (
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary hover:underline transition-colors"
-                        title="Open KeqingMains quick guide in a new tab"
-                        data-testid={`link-kqm-${slotIndex}`}
-                      >
-                        KQM guide
-                        <ExternalLink className="h-3 w-3" aria-hidden />
-                      </a>
-                    );
-                  })()}
+                  {kqmLinks(charData.name).map((l, i) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-primary hover:underline ${i ? "ml-2" : ""}`}
+                      title="Open on KeqingMains in a new tab"
+                      data-testid={i ? `link-kqm-${slotIndex}-${i}` : `link-kqm-${slotIndex}`}
+                    >
+                      {l.label}
+                      <ExternalLink className="h-3 w-3" aria-hidden />
+                    </a>
+                  ))}
                   <Link
                     href={`/synergy?target=${encodeURIComponent(characterName)}`}
                     className="ml-3 mt-1 inline-flex items-center gap-1 text-xs text-primary hover:underline"
