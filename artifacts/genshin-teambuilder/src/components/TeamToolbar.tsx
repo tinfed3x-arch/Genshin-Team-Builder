@@ -23,13 +23,13 @@ import { useToast } from "@/hooks/use-toast";
 import {
   type TeamState,
   defaultTeam,
-  encodeTeam,
   saveTeam,
   loadTeam,
   deleteTeam,
   getSavedTeamNames,
   teamExists,
 } from "@/lib/teamState";
+import { encodeShareHash } from "@/lib/shareCode";
 import { dispatchSetAllSections } from "@/components/CollapsibleSection";
 
 interface TeamToolbarProps {
@@ -82,8 +82,7 @@ export default function TeamToolbar({ team, onLoad }: TeamToolbarProps) {
   };
 
   const handleShare = async () => {
-    const encoded = encodeTeam(team);
-    const url = `${window.location.origin}${window.location.pathname}#team=${encoded}`;
+    const url = `${window.location.origin}${window.location.pathname}#${encodeShareHash(team)}`;
     setShareUrl(url);
     setShareOpen(true);
     try {

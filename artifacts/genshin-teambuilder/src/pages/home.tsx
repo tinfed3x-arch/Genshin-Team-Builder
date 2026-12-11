@@ -8,8 +8,8 @@ import {
   type TeamState,
   type SlotState,
   defaultTeam,
-  decodeTeam,
 } from "@/lib/teamState";
+import { decodeShareHash } from "@/lib/shareCode";
 import { getTeamTravelerElement } from "@/lib/manekin";
 
 const mondstadtBackground = `${import.meta.env.BASE_URL}images/mondstadt-aerial.jpg`;
@@ -18,12 +18,8 @@ export default function Home() {
   const [team, setTeam] = useState<TeamState>(defaultTeam);
 
   useEffect(() => {
-    const hash = window.location.hash;
-    const match = hash.match(/^#team=(.+)$/);
-    if (match) {
-      const decoded = decodeTeam(match[1]);
-      if (decoded) setTeam(decoded);
-    }
+    const decoded = decodeShareHash(window.location.hash);
+    if (decoded) setTeam(decoded);
   }, []);
 
   const updateSlot = (index: number, updater: (prev: SlotState) => SlotState) => {

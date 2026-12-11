@@ -19,7 +19,8 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
 - 4-piece or 2 × 2-piece set bonus configuration with the right bonus text
   shown for each mode.
 - Weapon picker filtered by the selected character's weapon type.
-- Save teams locally and share them via a short URL. "More" has a farming
+- Save teams locally and share them via a short URL (about 60 characters for
+  a full team; older long #team= links still open). "More" has a farming
   list export (CSV: each character's weapon, artifact sets and main stats).
 - Direct link out to the matching [KeqingMains](https://keqingmains.com/)
   community guide for each character.
