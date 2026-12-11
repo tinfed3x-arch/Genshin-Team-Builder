@@ -1012,6 +1012,35 @@ const goCharNames = new Set(Object.values(charNames));
 const missingInGo = genshinData.characterNames.filter((n) => !goCharNames.has(n) && !/^(Aether|Lumine|Manekin|Manekina)$/.test(n));
 for (const n of missingInGo) warnings.push(`genshin-db character "${n}" is not in Genshin Optimizer yet`);
 
+// Lunar and Stellar reactions only happen with an enabler in the party: a
+// character whose passive converts the ordinary reaction ("When a party
+// member triggers an Electro-Charged reaction, it will be converted into the
+// Lunar-Charged reaction"; "...Superconduct or Cryo Swirl reaction, it
+// becomes a Stellar-Conduct or Stellar Swirl reaction instead").
+const SPECIAL_REACTION_NAMES = {
+  "lunar-charged": "lunarcharged",
+  "lunar-bloom": "lunarbloom",
+  "lunar-crystallize": "lunarcrystallize",
+  "stellar-conduct": "stellarconduct",
+  "stellar swirl": "stellarswirl",
+};
+const reactionEnablers = {};
+for (const [name, talents] of Object.entries(genshinData.talents ?? {})) {
+  for (const t of Object.values(talents ?? {})) {
+    for (const sentence of plainText(t?.description).split(/(?<=\.)\s+/)) {
+      if (!/party member/i.test(sentence) || !/(converted into|becomes)/i.test(sentence)) continue;
+      const after = sentence.split(/converted into|becomes/i)[1] ?? "";
+      for (const m of after.matchAll(/Lunar-(Charged|Bloom|Crystallize)|Stellar-Conduct|Stellar Swirl/gi)) {
+        const key = SPECIAL_REACTION_NAMES[m[0].toLowerCase()];
+        if (!key) continue;
+        (reactionEnablers[key] ??= []);
+        if (!reactionEnablers[key].includes(name)) reactionEnablers[key].push(name);
+      }
+    }
+  }
+}
+for (const list of Object.values(reactionEnablers)) list.sort();
+
 buffs.sort((a, b) => a.sourceType.localeCompare(b.sourceType) || a.source.localeCompare(b.source) || a.talent.localeCompare(b.talent) || a.stat.localeCompare(b.stat));
 for (const b of buffs) delete b.goKey;
 
@@ -1022,6 +1051,7 @@ const out = {
   travelerPassives,
   selfInfusion,
   reactionHits,
+  reactionEnablers,
 };
 writeFileSync(OUT_PATH, JSON.stringify(out, null, 1) + "\n");
 
@@ -1033,6 +1063,7 @@ console.log(`Party buffs: ${buffs.length} (${new Set(buffs.map((b) => b.source))
 console.log(`Restricted buffs: ${buffs.filter((b) => b.requires).map((b) => `${b.source}/${b.talent}/${b.stat}=${JSON.stringify(b.requires)}`).join("  ")}`);
 console.log(`Reaction hits: ${Object.entries(reactionHits).map(([n, r]) => `${n}(${Object.values(r).reduce((a, x) => a + Object.keys(x).length, 0)})`).join(", ")}`);
 console.log(`Self-infusing kits: ${Object.keys(selfInfusion).length}`);
+console.log(`Reaction enablers: ${Object.entries(reactionEnablers).map(([r, n]) => `${r}=${n.join("/")}`).join("  ")}`);
 console.log(`Witch passives: ${Object.keys(hexerei).length} Hexerei, ${Object.keys(revelation).length} Revelation`);
 if (process.argv.includes("--stats"))
   console.log(Object.entries(statCounts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${v}`).join("  "));

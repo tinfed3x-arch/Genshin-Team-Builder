@@ -42,6 +42,7 @@ import { UTILITY_KINDS, DEFAULT_UTILITY, findFoodBuffs, AMPLIFY_OPTIONS, type Am
   findSynergies,
   groupByCategory,
   poolsBySource,
+  enablerNote,
   withFood,
   type Category,
   groupBySource,
@@ -557,6 +558,14 @@ export default function Synergy() {
                         </Badge>
                       )}
                     </div>
+                    {[...new Set(hit.reactions ?? [])].map((r) => {
+                      const note = enablerNote(r, saved.target);
+                      return note ? (
+                        <p key={r} className="text-[11px] text-amber-400" data-testid="synergy-enabler">
+                          {note}
+                        </p>
+                      ) : null;
+                    })}
                     <p className="text-[11px] text-muted-foreground">
                       {hit.triggered
                         ? "Reaction DMG this character triggers: only EM and that reaction's own bonuses count."

@@ -330,6 +330,26 @@ const GO_WEAPON: Record<string, string> = {
 
 export const GO_SOURCE = goData.source;
 
+/**
+ * Lunar and Stellar reactions only happen with an enabler in the party: a
+ * character whose passive converts the ordinary reaction (Flins: Electro-
+ * Charged → Lunar-Charged; Odette: Superconduct / Cryo Swirl → Stellar-
+ * Conduct / Stellar Swirl). Read from the game text by sync-go-data.mjs.
+ */
+export const REACTION_ENABLERS: Record<string, string[]> =
+  (goData as { reactionEnablers?: Record<string, string[]> }).reactionEnablers ?? {};
+
+const orList = (names: string[]) =>
+  names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}`;
+
+/** "Needs Columbina, Flins or Ineffa in the party", or null for an ordinary reaction. */
+export const enablerNote = (reaction: string, target?: string | null): string | null => {
+  const names = REACTION_ENABLERS[reaction];
+  if (!names?.length) return null;
+  if (target && names.includes(target)) return `${target} enables ${reactionLabel(reaction)} for the party.`;
+  return `Only with ${orList(names)} in the party (they turn the ordinary reaction into ${reactionLabel(reaction)}).`;
+};
+
 // ---------------------------------------------------------------------------
 // Team bonuses: Elemental Resonance and Moonsign (values from GO's
 // Resonance sheet and Moonsign data; text from src/lib/resonance.ts), and
@@ -382,7 +402,7 @@ export const TEAM_BONUSES: TeamBonus[] = [
     id: "superconduct",
     kind: "reaction",
     name: "Superconduct",
-    needs: "Cryo and Electro in the party",
+    needs: `Cryo and Electro in the party, and none of ${orList(REACTION_ENABLERS.stellarconduct ?? [])} (they turn it into Stellar-Conduct, whose Polestar Field gives the same shred)`,
     elements: ["cryo", "electro"],
     color: "#C4B5FD",
     description:
@@ -393,7 +413,7 @@ export const TEAM_BONUSES: TeamBonus[] = [
     id: "polestar",
     kind: "reaction",
     name: "Polestar Field (Stellar-Conduct)",
-    needs: "Cryo and Electro in a party that can trigger Stellar-Conduct",
+    needs: `Cryo and Electro, plus ${orList(REACTION_ENABLERS.stellarconduct ?? [])} to turn Superconduct into Stellar-Conduct`,
     elements: ["cryo", "electro"],
     color: "#A5F3FC",
     description:

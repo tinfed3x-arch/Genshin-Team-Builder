@@ -13063,5 +13063,32 @@
     }
    }
   }
+ },
+ "reactionEnablers": {
+  "lunarcharged": [
+   "Columbina",
+   "Flins",
+   "Ineffa"
+  ],
+  "lunarbloom": [
+   "Columbina",
+   "Lauma",
+   "Nefer"
+  ],
+  "lunarcrystallize": [
+   "Columbina",
+   "Linnea",
+   "Zibai"
+  ],
+  "stellarconduct": [
+   "Odette",
+   "Sandrone",
+   "Traveler (Cryo)"
+  ],
+  "stellarswirl": [
+   "Odette",
+   "Sandrone",
+   "Traveler (Cryo)"
+  ]
  }
 }
