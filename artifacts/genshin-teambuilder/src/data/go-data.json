@@ -8298,6 +8298,14 @@
   {
    "sourceType": "character",
    "source": "Xingqiu",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "heals",
+   "field": "on"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xingqiu",
    "talent": "passive2",
    "constellation": null,
    "stat": "hydro_dmg_",

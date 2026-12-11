@@ -594,6 +594,7 @@ const FIELD_RULES = {
   "Xianyun|passive2": "on",
   "Yelan|passive2": "on",
   "Yaoyao|constellation6": "on",
+  "Xingqiu|passive1": "on",
   "Aino|constellation1": "grant",
   "Iansan|constellation6": "grant",
   "Kujou Sara|skill": "grant",
@@ -1116,6 +1117,8 @@ const EXTRA_BUFFS = [
   ["character", "Xilonen", "constellation6", 6, "heals"],
   // C6: restores HP for the active character based on 7.5% of Yaoyao's Max HP.
   ["character", "Yaoyao", "constellation6", 6, "heals"],
+  // A1: a shattered or expiring Rain Sword heals the current character for 6% of Xingqiu's Max HP.
+  ["character", "Xingqiu", "passive1", null, "heals"],
   // 4pc: 2 Energy every 2s for 6s to all party members except the wearer after a Burst.
   ["artifact", "The Exile", "set4", null, "energyRestore"],
   // 4pc: 3 Energy to Bow and Catalyst users on picking up particles.
