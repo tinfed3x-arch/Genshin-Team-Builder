@@ -1660,9 +1660,23 @@
   {
    "sourceType": "character",
    "source": "Alyosha",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Alyosha",
    "talent": "constellation6",
    "constellation": 6,
    "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Alyosha",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -1693,6 +1707,14 @@
    "talent": "skill",
    "constellation": null,
    "stat": "atk_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Alyosha",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -1836,10 +1858,26 @@
   },
   {
    "sourceType": "character",
+   "source": "Arataki Itto",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Arlecchino",
    "talent": "auto",
    "constellation": null,
    "stat": "normal_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Arlecchino",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -1897,6 +1935,20 @@
    "constellation": null,
    "stat": "pyro_dmg_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "shields"
   },
   {
    "sourceType": "character",
@@ -1980,6 +2032,20 @@
   },
   {
    "sourceType": "character",
+   "source": "Baizhu",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Barbara",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
    "source": "Barbara",
    "talent": "constellation2",
    "constellation": 2,
@@ -1994,10 +2060,31 @@
   },
   {
    "sourceType": "character",
+   "source": "Barbara",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
    "source": "Beidou",
    "talent": "burst",
    "constellation": null,
    "stat": "dmgRed_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Beidou",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes"
+  },
+  {
+   "sourceType": "character",
+   "source": "Beidou",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "shields"
   },
   {
    "sourceType": "character",
@@ -2046,10 +2133,25 @@
   },
   {
    "sourceType": "character",
+   "source": "Beidou",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Bennett",
    "talent": "burst",
    "constellation": null,
    "stat": "atk"
+  },
+  {
+   "sourceType": "character",
+   "source": "Bennett",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -2118,6 +2220,28 @@
   },
   {
    "sourceType": "character",
+   "source": "Candace",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Charlotte",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Charlotte",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
    "source": "Charlotte",
    "talent": "constellation2",
    "constellation": 2,
@@ -2135,6 +2259,13 @@
   {
    "sourceType": "character",
    "source": "Charlotte",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Charlotte",
    "talent": "passive2",
    "constellation": null,
    "stat": "cryo_dmg_",
@@ -2146,6 +2277,14 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "heal_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Chasca",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -2167,6 +2306,13 @@
    "talent": "constellation6",
    "constellation": 6,
    "stat": "electro_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Chevreuse",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -2201,6 +2347,13 @@
      "electro"
     ]
    }
+  },
+  {
+   "sourceType": "character",
+   "source": "Chevreuse",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -2385,6 +2538,21 @@
   },
   {
    "sourceType": "character",
+   "source": "Citlali",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Clorinde",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Clorinde",
    "talent": "constellation4",
    "constellation": 4,
@@ -2405,6 +2573,14 @@
    "talent": "constellation6",
    "constellation": 6,
    "stat": "critRate_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Clorinde",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -2465,6 +2641,13 @@
    "source": "Columbina",
    "talent": "constellation1",
    "constellation": 1,
+   "stat": "interruptionRes"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation1",
+   "constellation": 1,
    "stat": "lunarbloom_specialDmg_"
   },
   {
@@ -2480,6 +2663,13 @@
    "talent": "constellation1",
    "constellation": 1,
    "stat": "lunarcrystallize_specialDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Columbina",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "shields"
   },
   {
    "sourceType": "character",
@@ -2578,6 +2768,14 @@
   {
    "sourceType": "character",
    "source": "Cyno",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Cyno",
    "talent": "constellation1",
    "constellation": 1,
    "stat": "eleMas"
@@ -2607,6 +2805,13 @@
   {
    "sourceType": "character",
    "source": "Dahlia",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Dahlia",
    "talent": "constellation2",
    "constellation": 2,
    "stat": "shield_"
@@ -2624,6 +2829,14 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "atkSPD_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Dehya",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -2664,6 +2877,20 @@
    "constellation": 6,
    "stat": "burst_critRate_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Dehya",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "interruptionRes"
+  },
+  {
+   "sourceType": "character",
+   "source": "Dehya",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes"
   },
   {
    "sourceType": "character",
@@ -2712,6 +2939,13 @@
    "constellation": null,
    "stat": "pyro_dmg_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -2785,6 +3019,20 @@
    "talent": "passive1",
    "constellation": null,
    "stat": "staminaDec_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Diona",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Dori",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -3012,6 +3260,13 @@
   {
    "sourceType": "character",
    "source": "Escoffier",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Escoffier",
    "talent": "constellation1",
    "constellation": 1,
    "stat": "cryo_critDMG_"
@@ -3027,6 +3282,13 @@
   {
    "sourceType": "character",
    "source": "Escoffier",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Escoffier",
    "talent": "passive2",
    "constellation": null,
    "stat": "cryo_enemyRes_"
@@ -3037,6 +3299,14 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Eula",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -3060,6 +3330,14 @@
    "talent": "skill",
    "constellation": null,
    "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Eula",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -3189,6 +3467,22 @@
   },
   {
    "sourceType": "character",
+   "source": "Flins",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Freminet",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Freminet",
    "talent": "constellation4",
    "constellation": 4,
@@ -3238,6 +3532,13 @@
    "source": "Furina",
    "talent": "constellation6",
    "constellation": 6,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Furina",
+   "talent": "constellation6",
+   "constellation": 6,
    "stat": "plunging_dmgInc",
    "self": true
   },
@@ -3251,10 +3552,56 @@
   },
   {
    "sourceType": "character",
+   "source": "Furina",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Furina",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Gaming",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Gaming",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Gaming",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "heals",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Gaming",
    "talent": "constellation2",
    "constellation": 2,
    "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Gaming",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "heals",
    "self": true
   },
   {
@@ -3285,6 +3632,13 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "cryo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Gorou",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -3329,6 +3683,13 @@
    "talent": "skill",
    "constellation": null,
    "stat": "geo_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Gorou",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes"
   },
   {
    "sourceType": "character",
@@ -3407,6 +3768,14 @@
    "source": "Hu Tao",
    "talent": "constellation6",
    "constellation": 6,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Hu Tao",
+   "talent": "constellation6",
+   "constellation": 6,
    "stat": "physical_res_",
    "self": true
   },
@@ -3440,6 +3809,14 @@
    "talent": "skill",
    "constellation": null,
    "stat": "atk",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Hu Tao",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -3514,6 +3891,13 @@
    "constellation": null,
    "stat": "eleMas",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Ifa",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -3597,6 +3981,20 @@
   },
   {
    "sourceType": "character",
+   "source": "Ineffa",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jahoda",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
    "source": "Jahoda",
    "talent": "constellation6",
    "constellation": 6,
@@ -3621,6 +4019,13 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "eleMas"
+  },
+  {
+   "sourceType": "character",
+   "source": "Jean",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -3781,6 +4186,22 @@
   },
   {
    "sourceType": "character",
+   "source": "Kaeya",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "shields",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaeya",
+   "talent": "passive2",
+   "constellation": null,
+   "stat": "heals",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Kamisato Ayaka",
    "talent": "constellation4",
    "constellation": 4,
@@ -3842,10 +4263,26 @@
   },
   {
    "sourceType": "character",
+   "source": "Kamisato Ayato",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Kaveh",
    "talent": "burst",
    "constellation": null,
    "stat": "bloom_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Kaveh",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -4001,6 +4438,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Kirara",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
    "source": "Klee",
    "talent": "constellation1",
    "constellation": 1,
@@ -4083,6 +4527,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Kuki Shinobu",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
    "source": "Lan Yan",
    "talent": "constellation4",
    "constellation": 4,
@@ -4103,6 +4554,13 @@
    "constellation": null,
    "stat": "skill_dmgInc",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Lan Yan",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
   },
   {
    "sourceType": "character",
@@ -4131,6 +4589,13 @@
    "talent": "burst",
    "constellation": null,
    "stat": "lunarbloom_dmgInc"
+  },
+  {
+   "sourceType": "character",
+   "source": "Lauma",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -4282,6 +4747,20 @@
   },
   {
    "sourceType": "character",
+   "source": "Layla",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Linnea",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
    "source": "Linnea",
    "talent": "constellation1",
    "constellation": 1,
@@ -4359,10 +4838,26 @@
   },
   {
    "sourceType": "character",
+   "source": "Linnea",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Lisa",
    "talent": "constellation2",
    "constellation": 2,
    "stat": "def_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Lisa",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -4447,6 +4942,14 @@
   },
   {
    "sourceType": "character",
+   "source": "Lynette",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Lyney",
    "talent": "constellation2",
    "constellation": 2,
@@ -4473,6 +4976,14 @@
    "source": "Lyney",
    "talent": "skill",
    "constellation": null,
+   "stat": "heals",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Lyney",
+   "talent": "skill",
+   "constellation": null,
    "stat": "skill_dmgInc",
    "self": true
   },
@@ -4482,6 +4993,14 @@
    "talent": "burst",
    "constellation": null,
    "stat": "burst_dmgInc",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Mavuika",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -4528,6 +5047,13 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Mika",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -4717,6 +5243,14 @@
   },
   {
    "sourceType": "character",
+   "source": "Mualani",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Nahida",
    "talent": "constellation2",
    "constellation": 2,
@@ -4809,6 +5343,14 @@
   },
   {
    "sourceType": "character",
+   "source": "Nahida",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Navia",
    "talent": "constellation4",
    "constellation": 4,
@@ -4891,6 +5433,22 @@
    "talent": "passive3",
    "constellation": null,
    "stat": "lunarbloom_baseDmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Nefer",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Neuvillette",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "interruptionRes",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -5023,6 +5581,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Nicole",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
    "source": "Nilou",
    "talent": "constellation2",
    "constellation": 2,
@@ -5152,6 +5717,27 @@
    "constellation": 2,
    "stat": "staminaChargedDec_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Noelle",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Noelle",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Noelle",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
   },
   {
    "sourceType": "character",
@@ -5402,6 +5988,13 @@
   {
    "sourceType": "character",
    "source": "Qiqi",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Qiqi",
    "talent": "constellation2",
    "constellation": 2,
    "stat": "atk_",
@@ -5477,10 +6070,25 @@
   },
   {
    "sourceType": "character",
+   "source": "Qiqi",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
    "source": "Raiden Shogun",
    "talent": "burst",
    "constellation": null,
    "stat": "energyRestore"
+  },
+  {
+   "sourceType": "character",
+   "source": "Raiden Shogun",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -5542,6 +6150,14 @@
    "talent": "burst",
    "constellation": null,
    "stat": "electro_res_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Razor",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -5703,6 +6319,21 @@
    "source": "Sangonomiya Kokomi",
    "talent": "burst",
    "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sangonomiya Kokomi",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Sangonomiya Kokomi",
+   "talent": "burst",
+   "constellation": null,
    "stat": "normal_dmgInc",
    "self": true
   },
@@ -5744,6 +6375,28 @@
    "talent": "kit",
    "constellation": null,
    "stat": "heal_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Sangonomiya Kokomi",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sayu",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sayu",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -5881,6 +6534,13 @@
   {
    "sourceType": "character",
    "source": "Sigewinne",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sigewinne",
    "talent": "constellation6",
    "constellation": 6,
    "stat": "burst_critDMG_",
@@ -5922,6 +6582,13 @@
    "source": "Sigewinne",
    "talent": "skill",
    "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Sigewinne",
+   "talent": "skill",
+   "constellation": null,
    "stat": "skill_dmg_",
    "self": true
   },
@@ -5947,6 +6614,14 @@
    "talent": "constellation4",
    "constellation": 4,
    "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Skirk",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -6155,6 +6830,13 @@
   {
    "sourceType": "character",
    "source": "Thoma",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Thoma",
    "talent": "constellation6",
    "constellation": 6,
    "stat": "charged_dmg_"
@@ -6179,6 +6861,13 @@
    "talent": "passive1",
    "constellation": null,
    "stat": "shield_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Thoma",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
   },
   {
    "sourceType": "character",
@@ -6440,9 +7129,45 @@
   {
    "sourceType": "character",
    "source": "Traveler (Geo)",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "interruptionRes"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Geo)",
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "shield_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Hydro)",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Hydro)",
+   "talent": "constellation6",
+   "constellation": 6,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Hydro)",
+   "talent": "lockedPassive",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Traveler (Hydro)",
+   "talent": "passive1",
+   "constellation": null,
+   "stat": "heals",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -6520,6 +7245,29 @@
   },
   {
    "sourceType": "character",
+   "source": "Valeriy",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
+  },
+  {
+   "sourceType": "character",
+   "source": "Varesa",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Varesa",
+   "talent": "constellation2",
+   "constellation": 2,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Varesa",
    "talent": "constellation4",
    "constellation": 4,
@@ -6572,6 +7320,14 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Varesa",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -6802,6 +7558,14 @@
   },
   {
    "sourceType": "character",
+   "source": "Vesna",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Vodyanitsa",
    "talent": "constellation1",
    "constellation": 1,
@@ -6897,7 +7661,21 @@
    "source": "Vodyanitsa",
    "talent": "skill",
    "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "skill",
+   "constellation": null,
    "stat": "hydro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Vodyanitsa",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes"
   },
   {
    "sourceType": "character",
@@ -6949,6 +7727,13 @@
   {
    "sourceType": "character",
    "source": "Wriothesley",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Wriothesley",
    "talent": "lockedPassive",
    "constellation": null,
    "stat": "stellarconduct_dmg_",
@@ -6960,6 +7745,14 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "atk_",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Wriothesley",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
    "self": true
   },
   {
@@ -6986,10 +7779,24 @@
   {
    "sourceType": "character",
    "source": "Xianyun",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xianyun",
    "talent": "constellation2",
    "constellation": 2,
    "stat": "atk_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Xianyun",
+   "talent": "constellation4",
+   "constellation": 4,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -7060,6 +7867,20 @@
    "constellation": null,
    "stat": "skill_dmg_",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xilonen",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "interruptionRes"
   },
   {
    "sourceType": "character",
@@ -7229,6 +8050,13 @@
   },
   {
    "sourceType": "character",
+   "source": "Xingqiu",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes"
+  },
+  {
+   "sourceType": "character",
    "source": "Xinyan",
    "talent": "constellation1",
    "constellation": 1,
@@ -7264,6 +8092,13 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "physical_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Xinyan",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
   },
   {
    "sourceType": "character",
@@ -7328,6 +8163,14 @@
   {
    "sourceType": "character",
    "source": "Yanfei",
+   "talent": "constellation1",
+   "constellation": 1,
+   "stat": "interruptionRes",
+   "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Yanfei",
    "talent": "constellation2",
    "constellation": 2,
    "stat": "charged_critRate_",
@@ -7354,6 +8197,13 @@
    "source": "Yaoyao",
    "talent": "burst",
    "constellation": null,
+   "stat": "heals"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yaoyao",
+   "talent": "burst",
+   "constellation": null,
    "stat": "moveSPD_",
    "self": true
   },
@@ -7371,6 +8221,13 @@
    "constellation": 4,
    "stat": "eleMas",
    "self": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Yaoyao",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -7393,6 +8250,14 @@
    "talent": "passive2",
    "constellation": null,
    "stat": "all_dmg_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Yelan",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "interruptionRes",
+   "self": true
   },
   {
    "sourceType": "character",
@@ -7425,6 +8290,13 @@
    "constellation": null,
    "stat": "atk_",
    "notSelf": true
+  },
+  {
+   "sourceType": "character",
+   "source": "Yumemizuki Mizuki",
+   "talent": "burst",
+   "constellation": null,
+   "stat": "heals"
   },
   {
    "sourceType": "character",
@@ -7600,6 +8472,14 @@
   },
   {
    "sourceType": "character",
+   "source": "Yun Jin",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields",
+   "self": true
+  },
+  {
+   "sourceType": "character",
    "source": "Zhongli",
    "talent": "passive1",
    "constellation": null,
@@ -7700,6 +8580,13 @@
    "talent": "skill",
    "constellation": null,
    "stat": "pyro_enemyRes_"
+  },
+  {
+   "sourceType": "character",
+   "source": "Zhongli",
+   "talent": "skill",
+   "constellation": null,
+   "stat": "shields"
   },
   {
    "sourceType": "character",

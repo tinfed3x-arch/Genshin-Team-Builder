@@ -540,8 +540,10 @@ export const UTILITY_KINDS = [
   { id: "atkSpd", label: "ATK SPD" },
   { id: "infusion", label: "Elemental infusion" },
   { id: "cdRed", label: "CD reduction" },
-  { id: "shield", label: "Shields" },
-  { id: "healing", label: "Healing" },
+  { id: "heals", label: "Heals", hint: "Characters who heal the team" },
+  { id: "healing", label: "Healing bonuses", hint: "Healing Bonus and Incoming Healing %" },
+  { id: "shield", label: "Shields", hint: "Characters who shield the team, and Shield Strength" },
+  { id: "interruption", label: "Interruption resistance" },
   { id: "defense", label: "DMG reduction & RES" },
   { id: "stamina", label: "Stamina" },
   { id: "moveSpd", label: "Move SPD" },
@@ -556,7 +558,9 @@ export const utilityKind = (stat: string): UtilityKind => {
   if (stat === "atkSPD_") return "atkSpd";
   if (stat === "infusion") return "infusion";
   if (stat === "cdRed_") return "cdRed";
-  if (stat === "shield_") return "shield";
+  if (stat === "shield_" || stat === "shields") return "shield";
+  if (stat === "heals") return "heals";
+  if (stat === "interruptionRes") return "interruption";
   if (stat === "heal_" || stat === "incHeal_") return "healing";
   if (stat === "dmgRed_" || stat === "allRes_" || /^[a-z]+_res_$/.test(stat)) return "defense";
   if (stat.startsWith("stamina")) return "stamina";
@@ -660,6 +664,9 @@ const classifyStat = (stat: string, hit: Hit, variant?: string): RawClassified =
   if (stat === "energyRestore") return { category: "energy", label: "Restores Energy", relevant: true };
   if (stat === "burstCdRed") return { category: "energy", label: "Burst CD reduction", relevant: true };
   if (stat === "allRes_") return { category: "utility", label: "All RES +15%", relevant: true };
+  if (stat === "heals") return { category: "utility", label: "Heals", relevant: true };
+  if (stat === "shields") return { category: "utility", label: "Shield", relevant: true };
+  if (stat === "interruptionRes") return { category: "utility", label: "Interruption resistance", relevant: true };
   if (stat === "critRate_" || stat === "critDMG_")
     return { category: "crit", label: stat === "critRate_" ? "CRIT Rate" : "CRIT DMG", relevant: true };
   if (stat === "all_dmg_") return { category: "universal", label: "DMG%", relevant: true };

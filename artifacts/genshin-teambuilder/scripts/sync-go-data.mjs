@@ -733,6 +733,65 @@ const readSelfInfusion = (sf, decls) => {
 };
 
 const charDir = join(SHEETS, "Characters");
+
+// Support roles that aren't stat buffs: who heals, who creates shields
+// (GO's healNode / shieldNode calls) and who grants interruption resistance
+// (not modelled by GO; read from the game text). The talent text decides
+// whether it reaches the party or only the character themself.
+const TALENT_DB_KEY = { auto: "combat1", skill: "combat2", burst: "combat3", passive1: "passive1", passive2: "passive2", passive3: "passive3" };
+const plainText = (t) => String(t ?? "").replace(/<[^>]*>/g, "").replace(/\*\*/g, "").replace(/\s+/g, " ");
+const sectionText = (name, section) => {
+  const m = section.match(/^constellation(\d)$/);
+  if (m) return plainText(genshinData.constellations?.[name]?.[`c${m[1]}`]?.description);
+  const k = TALENT_DB_KEY[section];
+  // Labels too: some texts are cut short ("Lowest HP Character Additional Healing").
+  const t = k ? genshinData.talents?.[name]?.[k] : null;
+  return t ? plainText(t.description) + " " + plainText((t.attributes?.labels ?? []).map((l) => l.split("|")[0]).join(". ")) : "";
+};
+const PARTY_WORDS =
+  /party members?|active characters?|the character's|characters within|nearby characters|all characters|teammates|other characters|\d+ \w+ characters|\b(a|the|connected|each) (nearby )?character\b|lowest HP character/i;
+// A shield always protects whoever is on the field, so shields are party
+// support, except ones that only exist while their maker holds a Skill.
+const SELF_SHIELDS = new Set(["Beidou|skill", "Candace|skill", "Yun Jin|skill", "Kaeya|constellation4"]);
+const INTERRUPT = /[^.]*(interruption resistance|resistance to interruption|resistance against interruption|interruption RES)[^.]*\./gi;
+const supportRoles = (name, sf) => {
+  const out = [];
+  const seen = new Set();
+  const add = (stat, section) => {
+    const k = `${stat}|${section}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    const constellation = /^constellation(\d)$/.test(section) ? Number(section.slice(-1)) : null;
+    const text = sectionText(name, section);
+    // Heals: party unless the text only talks about the character themself.
+    const party =
+      stat === "shields" ? !SELF_SHIELDS.has(`${name}|${section}`) : stat === "interruptionRes" || !text || PARTY_WORDS.test(text);
+    out.push({ stat, talent: section, constellation, party });
+  };
+  walk(sf, (n) => {
+    if (!ts.isCallExpression(n)) return;
+    const callee = calleeName(n);
+    const stat = /^healNode/.test(callee) ? "heals" : /^shieldNode/.test(callee) ? "shields" : null;
+    if (!stat) return;
+    const txt = n.getText();
+    const m = txt.match(/\bdm\.(skill|burst|passive[123]|lockedPassive|constellation[1-6])\b/) ?? txt.match(/'(skill|burst)'\s*\)?\s*$/);
+    if (m) add(stat, m[1]);
+  });
+  for (const section of ["skill", "burst", "passive1", "passive2", "passive3", ...[1, 2, 3, 4, 5, 6].map((c) => `constellation${c}`)]) {
+    for (const sentence of sectionText(name, section).match(INTERRUPT) ?? []) {
+      const k = `interruptionRes|${section}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push({
+        stat: "interruptionRes",
+        talent: section,
+        constellation: /^constellation(\d)$/.test(section) ? Number(section.slice(-1)) : null,
+        party: PARTY_WORDS.test(sentence),
+      });
+    }
+  }
+  return out;
+};
 const travelerName = (key) => {
   const m = key.match(/^Traveler(Anemo|Geo|Electro|Dendro|Hydro|Pyro|Cryo)F$/);
   return m ? `Traveler (${m[1]})` : null;
@@ -797,6 +856,8 @@ for (const key of readdirSync(charDir)) {
     );
     pushBuff({ sourceType: "character", source: name, goKey: key, talent, constellation, stat, ...(notSelf ? { notSelf: true } : {}), ...reqOf(node, decls), ...riteOf(node, decls) });
   }
+  for (const r of supportRoles(name, sf))
+    pushBuff({ sourceType: "character", source: name, goKey: key, talent: r.talent, constellation: r.constellation, stat: r.stat, ...(r.party ? {} : { self: true }) });
 }
 
 const weaponDir = join(SHEETS, "Weapons");

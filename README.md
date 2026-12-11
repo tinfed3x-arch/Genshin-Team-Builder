@@ -27,7 +27,7 @@ Live site: <https://tinfed3x-arch.github.io/Genshin-Team-Builder/>
   targets), plus energy and utility. The target's own kit is listed first in
   each pool ("Own kit"), so you can see what is already there. Reaction side
   effects from Genshin Optimizer's Reaction sheet are listed as team bonuses:
-  Superconduct's Physical RES shred and Stellar-Conduct's Polestar Field. Energy and utility buffs are filtered by kind (Energy, ATK SPD, infusion, CD reduction, shields, healing, DMG reduction & RES, stamina, Move SPD) from an expandable checklist.
+  Superconduct's Physical RES shred and Stellar-Conduct's Polestar Field. Energy and utility buffs are filtered by kind (Energy, ATK SPD, infusion, CD reduction, heals, healing bonuses, shields, interruption resistance, DMG reduction & RES, stamina, Move SPD); heals and shields come from GO's heal and shield formulas, interruption resistance from the game text from an expandable checklist.
   Buffs that only reach some teammates (an element, weapon type, Hexerei
   or Moonsign characters, per Genshin Optimizer) are hidden when the target
   does not qualify. Buffs with a bigger Hexerei-only version (Albedo's and
