@@ -1062,7 +1062,11 @@ export type FoodFinding = {
   dishes: string[];
 };
 
-/** Dishes whose party buff helps this hit, grouped by identical effect, strongest first. */
+/**
+ * Dishes whose party buff helps this hit, grouped by identical effect, strongest
+ * first. Of effects with the same stats (ATK +384 / +372 / +320, CRIT Rate
+ * +14% / +12% / +10%), only the strongest is kept.
+ */
 export const findFoodBuffs = (hit: Hit, utility: ReadonlySet<string>): FoodFinding[] => {
   const byEffect = new Map<string, FoodFinding & { score: number }>();
   for (const f of getFoods()) {
@@ -1081,7 +1085,13 @@ export const findFoodBuffs = (hit: Hit, utility: ReadonlySet<string>): FoodFindi
     entry.dishes.push(f.name);
     entry.score = parts.length * 1000 + parts.reduce((n, p) => n + p.value, 0);
   }
-  return [...byEffect.values()]
+  const bestByStats = new Map<string, FoodFinding & { score: number }>();
+  for (const e of byEffect.values()) {
+    const key = [...e.labels].sort().join("|");
+    const prev = bestByStats.get(key);
+    if (!prev || e.score > prev.score) bestByStats.set(key, e);
+  }
+  return [...bestByStats.values()]
     .sort((a, b) => b.score - a.score)
     .map(({ score: _, ...e }) => e);
 };
