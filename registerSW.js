@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/Genshin-Team-Builder/sw.js', { scope: '/Genshin-Team-Builder/' })})}
